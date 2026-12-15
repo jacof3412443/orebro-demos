@@ -1,67 +1,152 @@
-/* Mikrointeraktioner för demosidorna. Liten, beroendefri och tål att JS saknas. */
+/* Scroll-motorik för demosidorna. Ingen extern kod, inga bibliotek. */
 (function () {
   "use strict";
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var nav = document.querySelector("[data-nav]");
+  var hero = document.querySelector("[data-hero]");
+  var showcase = document.querySelector("[data-showcase]");
+  var shots = showcase ? Array.prototype.slice.call(showcase.querySelectorAll(".shot")) : [];
+  var shotIndex = document.querySelector("[data-shot-index]");
+  var shotCap = document.querySelector("[data-shot-cap]");
+  var currentShot = 0;
 
-  /* Sticky header: kompakt läge när sidan scrollats */
-  var header = document.querySelector("[data-header]");
-  if (header) {
-    var onScroll = function () {
-      header.classList.toggle("is-scrolled", window.scrollY > 12);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  /* Mobilmeny */
-  var toggle = document.querySelector("[data-nav-toggle]");
-  if (toggle && header) {
-    toggle.addEventListener("click", function () {
-      var open = header.classList.toggle("is-open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      toggle.setAttribute("aria-label", open ? "Stäng meny" : "Öppna meny");
+  /* ---------- Meny ---------- */
+  var burger = document.querySelector("[data-burger]");
+  if (burger && nav) {
+    burger.addEventListener("click", function () {
+      var open = nav.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      burger.setAttribute("aria-label", open ? "Stäng meny" : "Öppna meny");
+      document.body.classList.toggle("nav-open", open);
     });
-    document.querySelectorAll("#site-nav a").forEach(function (link) {
+    nav.querySelectorAll(".nav-links a").forEach(function (link) {
       link.addEventListener("click", function () {
-        header.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.setAttribute("aria-label", "Öppna meny");
+        nav.classList.remove("is-open");
+        document.body.classList.remove("nav-open");
+        burger.setAttribute("aria-expanded", "false");
       });
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && header.classList.contains("is-open")) {
-        header.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.focus();
+      if (e.key === "Escape" && nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        document.body.classList.remove("nav-open");
+        burger.setAttribute("aria-expanded", "false");
+        burger.focus();
       }
     });
   }
 
-  /* Scroll-reveal */
-  var revealItems = document.querySelectorAll(".reveal");
+  /* ---------- Scroll-driven rörelse ---------- */
+  var ticking = false;
+
+  function updateHero() {
+    if (!hero || reduce) return;
+    var y = window.scrollY || window.pageYOffset;
+    var h = hero.offsetHeight || 1;
+    if (y > h * 1.3) return;
+    hero.style.setProperty("--sy", y.toFixed(1) + "px");
+    hero.style.setProperty("--p", Math.min(1, y / h).toFixed(3));
+  }
+
+  function updateShowcase() {
+    if (!showcase || reduce || !shots.length) return;
+    var rect = showcase.getBoundingClientRect();
+    var total = showcase.offsetHeight - window.innerHeight;
+    if (total <= 0) return;
+    var p = Math.min(1, Math.max(0, -rect.top / total));
+    var i = Math.min(shots.length - 1, Math.floor(p * shots.length));
+    if (i === currentShot) return;
+    shots[currentShot].classList.remove("is-active");
+    shots[i].classList.add("is-active");
+    currentShot = i;
+    if (shotIndex) shotIndex.textContent = String(i + 1).padStart(2, "0");
+    if (shotCap) shotCap.textContent = shots[i].getAttribute("data-cap") || "";
+  }
+
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      if (nav) nav.classList.toggle("is-solid", (window.scrollY || 0) > 24);
+      updateHero();
+      updateShowcase();
+      ticking = false;
+    });
+  }
+
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+
+  /* ---------- Reveal vid scroll ---------- */
+  var revealItems = document.querySelectorAll(".rise");
   if (reduce || !("IntersectionObserver" in window)) {
     revealItems.forEach(function (el) {
-      el.classList.add("is-in");
+      el.classList.add("in");
     });
   } else {
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
+            entry.target.classList.add("in");
             io.unobserve(entry.target);
           }
         });
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.15 }
     );
     revealItems.forEach(function (el) {
       io.observe(el);
     });
   }
 
-  /* Dagens öppettider: markera rad och sätt status i hero */
+  /* ---------- Siffror som räknas upp ---------- */
+  function countUp(el) {
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
+    if (isNaN(target)) return;
+    if (reduce) {
+      el.textContent = target.toFixed(dec).replace(".", ",");
+      return;
+    }
+    var start = 0;
+    var dur = 1500;
+    var t0 = null;
+    function frame(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = (start + (target - start) * eased).toFixed(dec).replace(".", ",");
+      if (k < 1) window.requestAnimationFrame(frame);
+    }
+    window.requestAnimationFrame(frame);
+  }
+
+  var counters = document.querySelectorAll("[data-count]");
+  if (counters.length) {
+    if (!("IntersectionObserver" in window)) {
+      counters.forEach(countUp);
+    } else {
+      var cio = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              countUp(entry.target);
+              cio.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+      counters.forEach(function (el) {
+        cio.observe(el);
+      });
+    }
+  }
+
+  /* ---------- Dagens öppettider ---------- */
   var rows = document.querySelectorAll(".hours tr[data-days]");
   var pillText = document.querySelector("[data-open-text]");
   if (rows.length) {
@@ -92,13 +177,13 @@
       } else {
         var time = (todayRow.getAttribute("data-time") || "").replace(/\s/g, "");
         var parts = time.split(/[–-]/);
-        var start = parts[0] ? parts[0].split(":") : null;
-        var end = parts[1] ? parts[1].split(":") : null;
         var toMin = function (p) {
-          return p ? parseInt(p[0], 10) * 60 + (p[1] ? parseInt(p[1], 10) : 0) : null;
+          if (!p) return null;
+          var bits = p.split(":");
+          return parseInt(bits[0], 10) * 60 + (bits[1] ? parseInt(bits[1], 10) : 0);
         };
-        var s = toMin(start);
-        var e = toMin(end);
+        var s = toMin(parts[0]);
+        var e = toMin(parts[1]);
         if (s !== null && e !== null && now >= s && now < e) {
           pillText.textContent = "Öppet nu · till " + parts[1];
         } else if (s !== null && e !== null) {
@@ -108,16 +193,5 @@
         }
       }
     }
-  }
-
-  /* Spotlight-effekt på kort (pekarens position i CSS-variabler) */
-  if (!reduce && window.matchMedia("(hover: hover)").matches) {
-    document.querySelectorAll(".spot").forEach(function (card) {
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
-        card.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
-      });
-    });
   }
 })();

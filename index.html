@@ -18,8 +18,8 @@
 </head>
 <body class="overview">
   <a class="skip" href="#bolag">Hoppa till bolagen</a>
-  <header class="site-header" data-header>
-    <div class="wrap header-inner">
+  <header class="nav" data-nav>
+    <div class="wrap nav-inner">
       <a class="brand" href="/orebro-demos/">
         <span class="mark mark-round">Ö</span>
         <span class="brand-text">
@@ -27,102 +27,134 @@
           <span class="brand-sub">Säljunderlag · december 2026</span>
         </span>
       </a>
-      <div class="header-actions">
-        <a class="btn btn-primary btn-small header-cta" href="#bolag">Se bolagen</a>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="#bolag">Se bolagen</a>
       </div>
     </div>
   </header>
 
-  <section class="ov-hero">
-    <div class="wrap">
-      <span class="eyebrow reveal">Lokala bolag · Örebro</span>
-      <h1 class="reveal" style="--d:60ms">Fem demosidor för lokala bolag i Örebro</h1>
-      <p class="lead reveal" style="--d:120ms">Säljunderlag till Alvin: en färdig sida per bolag, byggd på samma grundmall men med eget innehåll, egna färger och bilder från bolagets Instagram. Inget är skickat till bolagen.</p>
-      <div class="ov-meta reveal" style="--d:180ms">
+  <section class="hero hero--overview" data-hero>
+    <div class="hero-word" aria-hidden="true">Örebro</div>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-grid hero-grid--single">
+      <div class="hero-copy">
+        <p class="hero-eyebrow"><span class="pip"></span>Lokala bolag · Örebro</p>
+        <h1 class="hero-title">
+          <span class="line"><span>Fem demosidor för</span></span>
+          <span class="line"><span>lokala bolag i <em>Örebro</em></span></span>
+        </h1>
+        <p class="hero-lead">Säljunderlag till Alvin: en färdig sida per bolag, byggd på samma grundmall men med eget innehåll, egna färger och bilder från bolagets Instagram. Inget är skickat till bolagen.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#bolag">Se de fem sidorna<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="ov-meta">
           <span class="chip">5 bolag · 2 kaféer · 3 salonger</span>
           <span class="chip">Byggda 15 december 2026</span>
           <span class="chip">Endast Instagram – ingen egen hemsida hittad</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="ribbon ribbon--soft" aria-hidden="true"><div class="ribbon-track"><div class="ribbon-group"><span class="ribbon-item">Kafé Karsbjer</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Bai Cha</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">HairbyKiiba</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">RS Barber</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Salong Drottninggatan</span><span class="ribbon-sep" aria-hidden="true">✳</span></div><div class="ribbon-group"><span class="ribbon-item">Kafé Karsbjer</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Bai Cha</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">HairbyKiiba</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">RS Barber</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Salong Drottninggatan</span><span class="ribbon-sep" aria-hidden="true">✳</span></div></div></div>
+  <div class="strip strip--words" aria-hidden="true">
+    <div class="strip-track"><div class="strip-group"><span class="strip-word">Kafé Karsbjer</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">Bai Cha</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">HairbyKiiba</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">RS Barber</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">Salong Drottninggatan</span><span class="strip-dot" aria-hidden="true">✳</span></div><div class="strip-group"><span class="strip-word">Kafé Karsbjer</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">Bai Cha</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">HairbyKiiba</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">RS Barber</span><span class="strip-dot" aria-hidden="true">✳</span><span class="strip-word">Salong Drottninggatan</span><span class="strip-dot" aria-hidden="true">✳</span></div></div>
+  </div>
 
   <main id="bolag" class="wrap">
     <div class="demo-list">
-          <a class="demo-card spot reveal" href="/orebro-demos/kafe-karsbjer/" style="--accent:#a4612d;--on-accent:#fffaf3;--d:0ms">
-            <div class="demo-top">
-              <span class="mark mark-round" style="background:#a4612d;color:#fffaf3">KK</span>
-              <div>
-                <h2>Kafé Karsbjer</h2>
-                <p class="demo-cat">Kafé &amp; hantverksbageri</p>
-              </div>
-            </div>
-            <p>Hantverksbageri i Wadköping med nybakat bröd, fika och lokalrostat kaffe. Aktivt Instagram med senaste inlägg 13 december 2026.</p>
-            <div class="demo-foot">
-              <span><strong>@kafe_karsbjer</strong><br>Bio utan hemsidelänk · kafekarsbjer.se ej registrerad</span>
-              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+          <a class="demo-card rise" href="/orebro-demos/kafe-karsbjer/" style="--accent:#a4612d;--on-accent:#fffaf3;--d:0ms">
+            <img class="demo-bg" src="/orebro-demos/assets/img/karsbjer/karsbjer-2.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <span class="demo-veil" aria-hidden="true"></span>
+            <span class="demo-content">
+              <span class="demo-top">
+                <span class="mark mark-round" style="background:#a4612d;color:#fffaf3">KK</span>
+                <span class="demo-titles">
+                  <span class="demo-name">Kafé Karsbjer</span>
+                  <span class="demo-cat">Kafé &amp; hantverksbageri</span>
+                </span>
+              </span>
+              <span class="demo-sum">Hantverksbageri i Wadköping med nybakat bröd, fika och lokalrostat kaffe. Aktivt Instagram med senaste inlägg 13 december 2026.</span>
+              <span class="demo-foot">
+                <span><strong>@kafe_karsbjer</strong><br>Bio utan hemsidelänk · kafekarsbjer.se ej registrerad</span>
+                <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
           </a>
-          <a class="demo-card spot reveal" href="/orebro-demos/bai-cha/" style="--accent:#2c5a3d;--on-accent:#fffdf4;--d:60ms">
-            <div class="demo-top">
-              <span class="mark " style="background:#2c5a3d;color:#fffdf4">BC</span>
-              <div>
-                <h2>Bai Cha</h2>
-                <p class="demo-cat">Bubble tea &amp; café</p>
-              </div>
-            </div>
-            <p>Örebros första bubble tea-café med drycker och desserter. Aktivt Instagram med senaste inlägg 29 oktober 2026.</p>
-            <div class="demo-foot">
-              <span><strong>@baicha.orebro</strong><br>Bio utan hemsidelänk · baicha.se ej registrerad</span>
-              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+          <a class="demo-card rise" href="/orebro-demos/bai-cha/" style="--accent:#2c5a3d;--on-accent:#fffdf4;--d:70ms">
+            <img class="demo-bg" src="/orebro-demos/assets/img/baicha/baicha-6.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <span class="demo-veil" aria-hidden="true"></span>
+            <span class="demo-content">
+              <span class="demo-top">
+                <span class="mark " style="background:#2c5a3d;color:#fffdf4">BC</span>
+                <span class="demo-titles">
+                  <span class="demo-name">Bai Cha</span>
+                  <span class="demo-cat">Bubble tea &amp; café</span>
+                </span>
+              </span>
+              <span class="demo-sum">Örebros första bubble tea-café med drycker och desserter. Aktivt Instagram med senaste inlägg 29 oktober 2026.</span>
+              <span class="demo-foot">
+                <span><strong>@baicha.orebro</strong><br>Bio utan hemsidelänk · baicha.se ej registrerad</span>
+                <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
           </a>
-          <a class="demo-card spot reveal" href="/orebro-demos/hairbykiiba/" style="--accent:#b07657;--on-accent:#fffaf6;--d:120ms">
-            <div class="demo-top">
-              <span class="mark mark-outline" style="background:#b07657;color:#fffaf6">K</span>
-              <div>
-                <h2>HairbyKiiba</h2>
-                <p class="demo-cat">Frisör &amp; hårfärg</p>
-              </div>
-            </div>
-            <p>Frisör med fokus på färg och balayage, verksam hos FRISÖR&CO. Aktivt Instagram med inlägg 15 december 2026.</p>
-            <div class="demo-foot">
-              <span><strong>@hairbykiiba</strong><br>Bio länkar endast till Bokadirekt · hairbykiiba.se ej registrerad</span>
-              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+          <a class="demo-card rise" href="/orebro-demos/hairbykiiba/" style="--accent:#b07657;--on-accent:#fffaf6;--d:140ms">
+            <img class="demo-bg" src="/orebro-demos/assets/img/hairbykiiba/hairbykiiba-1.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <span class="demo-veil" aria-hidden="true"></span>
+            <span class="demo-content">
+              <span class="demo-top">
+                <span class="mark mark-outline" style="background:#b07657;color:#fffaf6">K</span>
+                <span class="demo-titles">
+                  <span class="demo-name">HairbyKiiba</span>
+                  <span class="demo-cat">Frisör &amp; hårfärg</span>
+                </span>
+              </span>
+              <span class="demo-sum">Frisör med fokus på färg och balayage, verksam hos FRISÖR&CO. Aktivt Instagram med inlägg 15 december 2026.</span>
+              <span class="demo-foot">
+                <span><strong>@hairbykiiba</strong><br>Bio länkar endast till Bokadirekt · hairbykiiba.se ej registrerad</span>
+                <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
           </a>
-          <a class="demo-card spot reveal" href="/orebro-demos/rs-barber/" style="--accent:#d6b27b;--on-accent:#131313;--d:180ms">
-            <div class="demo-top">
-              <span class="mark mark-logo"><img src="/orebro-demos/assets/img/rsbarber/rs-logo.jpg" alt="RS Barber logotyp" width="48" height="48" loading="lazy"></span>
-              <div>
-                <h2>RS Barber</h2>
-                <p class="demo-cat">Barbershop</p>
-              </div>
-            </div>
-            <p>Barbershop på Jakobsgatan med klippning, skägg och rakning. Aktivt Instagram med inlägg 14 november 2026.</p>
-            <div class="demo-foot">
-              <span><strong>@rsbarber.1</strong><br>Bio länkar endast till Bokadirekt · rsbarber.se ej registrerad</span>
-              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+          <a class="demo-card rise" href="/orebro-demos/rs-barber/" style="--accent:#d6b27b;--on-accent:#131313;--d:210ms">
+            <img class="demo-bg" src="/orebro-demos/assets/img/rsbarber/rs-hero-a.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <span class="demo-veil" aria-hidden="true"></span>
+            <span class="demo-content">
+              <span class="demo-top">
+                <span class="mark mark-logo"><img src="/orebro-demos/assets/img/rsbarber/rs-logo.jpg" alt="RS Barber logotyp" width="48" height="48" loading="lazy"></span>
+                <span class="demo-titles">
+                  <span class="demo-name">RS Barber</span>
+                  <span class="demo-cat">Barbershop</span>
+                </span>
+              </span>
+              <span class="demo-sum">Barbershop på Jakobsgatan med klippning, skägg och rakning. Aktivt Instagram med inlägg 14 november 2026.</span>
+              <span class="demo-foot">
+                <span><strong>@rsbarber.1</strong><br>Bio länkar endast till Bokadirekt · rsbarber.se ej registrerad</span>
+                <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
           </a>
-          <a class="demo-card spot reveal" href="/orebro-demos/salong-drottninggatan/" style="--accent:#87673c;--on-accent:#fffaf1;--d:240ms">
-            <div class="demo-top">
-              <span class="mark mark-ink mark-square" style="background:#87673c;color:#fffaf1">SD</span>
-              <div>
-                <h2>Salong Drottninggatan</h2>
-                <p class="demo-cat">Barbershop &amp; frisör</p>
-              </div>
-            </div>
-            <p>Barbershop och frisör på Drottninggatan med herrklippning, skinfade och skägg. Aktivt Instagram med inlägg 27 november 2026.</p>
-            <div class="demo-foot">
-              <span><strong>@salong_drottninggatan</strong><br>Bio länkar endast till Bokadirekt · salongdrottninggatan.se ej registrerad</span>
-              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </div>
+          <a class="demo-card rise" href="/orebro-demos/salong-drottninggatan/" style="--accent:#87673c;--on-accent:#fffaf1;--d:280ms">
+            <img class="demo-bg" src="/orebro-demos/assets/img/salongdrottninggatan/salong-3.jpg" alt="" width="640" height="640" loading="lazy" decoding="async">
+            <span class="demo-veil" aria-hidden="true"></span>
+            <span class="demo-content">
+              <span class="demo-top">
+                <span class="mark mark-ink mark-square" style="background:#87673c;color:#fffaf1">SD</span>
+                <span class="demo-titles">
+                  <span class="demo-name">Salong Drottninggatan</span>
+                  <span class="demo-cat">Barbershop &amp; frisör</span>
+                </span>
+              </span>
+              <span class="demo-sum">Barbershop och frisör på Drottninggatan med herrklippning, skinfade och skägg. Aktivt Instagram med inlägg 27 november 2026.</span>
+              <span class="demo-foot">
+                <span><strong>@salong_drottninggatan</strong><br>Bio länkar endast till Bokadirekt · salongdrottninggatan.se ej registrerad</span>
+                <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+              </span>
+            </span>
           </a>
     </div>
 
-    <div class="ov-note reveal">
+    <div class="ov-note rise">
       <strong>Bra att granska innan sidorna visas för bolagen</strong>
       <p>Alla uppgifter är hämtade från öppna källor i december 2026: Instagram, Google Maps, Bokadirekt, Foodora, Bolagsfakta och Visit Örebro. Kontrollera öppettider, telefonnummer och priser mot bolagen själva. Kaféernas menypriser saknas och är markerade som platshållare på sidorna.</p>
       <p>Logotyperna är tillfälliga ordbilder, utom RS Barbers logotyp som är hämtad från kontots eget inlägg. Bilderna kommer från bolagens Instagram. Kontrollera att bolagen redan är kända av Com4t och att de inte har en hemsida som inte synts i sökningarna.</p>

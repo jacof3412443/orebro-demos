@@ -17,13 +17,13 @@
   <link rel="preload" as="image" href="/orebro-demos/assets/img/salongdrottninggatan/salong-3.jpg" fetchpriority="high">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="/orebro-demos/assets/css/style.css">
-  <style>:root{--bg:#f3efe8;--surface:#fbf9f5;--ink:#1e2022;--muted:#5f615f;--line:#ddd5c9;--line-strong:#c6bbb0;--accent:#87673c;--on-accent:#fffaf1;--accent-soft:#e7ddcc;--font-display:'Archivo','Inter',sans-serif;--font-body:'Inter',system-ui,sans-serif;--h1-tracking:-0.03em;--h2-tracking:-0.03em;--shadow:0 24px 60px rgba(40,35,25,.17);}.theme-salong h1{font-weight:700}.theme-salong .hero-frame{aspect-ratio:1/1.02}.theme-salongdrottninggatan h1 em{font-style:normal;color:var(--accent)}.theme-salong .mark-square{background:var(--ink);color:var(--bg);font-family:var(--font-display);font-weight:700;letter-spacing:0;border-radius:5px}</style>
+  <style>:root{--bg:#f3efe8;--surface:#fbf9f5;--ink:#1e2022;--muted:#5f615f;--line:#ddd5c9;--line-strong:#c6bbb0;--accent:#87673c;--on-accent:#fffaf1;--accent-soft:#e7ddcc;--font-display:'Archivo','Inter',sans-serif;--font-body:'Inter',system-ui,sans-serif;--h1-tracking:-0.03em;--h2-tracking:-0.03em;--shadow:0 24px 60px rgba(40,35,25,.17);}.theme-salong .hero-title{font-weight:700}.theme-salong .hero-frame{border-radius:22px}.theme-salongdrottninggatan .hero-title em{font-style:normal;color:var(--accent)}.theme-salong .mark-square{background:var(--ink);color:var(--bg);font-family:var(--font-display);font-weight:700;letter-spacing:0;border-radius:5px}</style>
 </head>
 <body class="theme-salong theme-salongdrottninggatan">
   <a class="skip" href="#main">Hoppa till innehåll</a>
 
-  <header class="site-header" data-header>
-    <div class="wrap header-inner">
+  <header class="nav" data-nav>
+    <div class="wrap nav-inner">
       <a class="brand" href="/orebro-demos/salong-drottninggatan/">
         <span class="mark mark-ink mark-square ">SD</span>
         <span class="brand-text">
@@ -31,39 +31,40 @@
           <span class="brand-sub">Barbershop · Örebro</span>
         </span>
       </a>
-      <nav class="nav" id="site-nav" aria-label="Huvudmeny">
+      <nav class="nav-links" id="nav-links" aria-label="Huvudmeny">
         <a href="#om">Om</a>
         <a href="#tjanster">Tjänster</a>
         <a href="#galleri">Galleri</a>
         <a href="#hitta-hit">Hitta hit</a>
       </nav>
-      <div class="header-actions">
-        <a class="btn btn-primary btn-small header-cta" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka tid</a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Öppna meny" data-nav-toggle>
-          <span class="nav-toggle-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
-          <span class="nav-toggle-close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener">Boka tid</a>
+        <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Öppna meny" data-burger>
+          <span class="burger-open"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span>
+          <span class="burger-close"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
+    <section class="hero" data-hero>
+      <div class="hero-word" aria-hidden="true">Salong Drottninggatan</div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow reveal">Barbershop · Drottninggatan 21</p>
-          <h1 class="reveal" style="--d:60ms">Barbershop mitt på <em>Drottninggatan</em></h1>
-          <p class="lead reveal" style="--d:120ms">Herrklippning, skinfade och skäggtrim i en lugn salong mitt i centrala Örebro. Salong Drottninggatan har 4,8 av 5 i betyg från 391 omdömen på Bokadirekt.</p>
-          <div class="hero-ctas reveal" style="--d:180ms">
-            <a class="btn btn-primary btn-lg" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka tid</a>
-            <a class="btn btn-ghost btn-lg" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Följ @salong_drottninggatan</a>
-          </div>
-          <div class="hero-meta reveal" style="--d:240ms">
-            <span class="rating-pill"><span class="stars" role="img" aria-label="4,8 av 5"><span class="stars-base"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg></span><span class="stars-fill" style="width:96%"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg></span></span><strong>4,8</strong><span>391 omdömen</span></span>
-            <a class="open-pill" href="#hitta-hit" data-open-pill><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg><span data-open-text>Se öppettider</span></a>
+          <p class="hero-eyebrow"><span class="pip"></span>Barbershop · Drottninggatan 21</p>
+          <h1 class="hero-title">
+            <span class="line"><span>Barbershop mitt på</span></span>
+            <span class="line"><span><em>Drottninggatan</em></span></span>
+          </h1>
+          <p class="hero-lead">Herrklippning, skinfade och skäggtrim i en lugn salong mitt i centrala Örebro. Salong Drottninggatan har 4,8 av 5 i betyg från 391 omdömen på Bokadirekt.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka stolen</a>
+            <a class="btn btn-line" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener">Se klippningarna<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </div>
-        <div class="hero-media reveal" style="--d:120ms">
+        <div class="hero-media">
           <figure class="hero-frame">
             <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-3.jpg" alt="Herrklippning med ljust hår stylat uppåt hos Salong Drottninggatan" width="640" height="640" fetchpriority="high" decoding="async">
           </figure>
@@ -73,202 +74,188 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <div class="ribbon " aria-hidden="true"><div class="ribbon-track"><div class="ribbon-group"><span class="ribbon-item">Herrklippning</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Skinfade</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Skäggtrimning</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Maskinklippning</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Drottninggatan 21</span><span class="ribbon-sep" aria-hidden="true">✳</span></div><div class="ribbon-group"><span class="ribbon-item">Herrklippning</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Skinfade</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Skäggtrimning</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Maskinklippning</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Drottninggatan 21</span><span class="ribbon-sep" aria-hidden="true">✳</span></div></div></div>
-
-    <section class="section" id="om">
-      <div class="wrap about-grid">
-        <div class="about-copy reveal">
-          <span class="kicker">Om salongen</span>
-          <h2>Enkel, noggrann och mitt i city</h2>
-          <p>Salong Drottninggatan Barbershop ligger på Drottninggatan 21 i centrala Örebro. Här görs herrklippning, skinfade, skäggtrimning och maskinklippning – enkelt, noggrant och utan krångel.</p>
-          <p>Frisören Rawa står bakom stolen. Boka tid via Bokadirekt eller hör av dig på Instagram.</p>
+      <div class="wrap hero-foot">
+        <div class="hero-facts">
+          <span class="hero-fact"><span class="stars" role="img" aria-label="4,8 av 5"><span class="stars-base"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg></span><span class="stars-fill" style="width:96%"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg></span></span><strong>4,8</strong><span>391 omdömen</span></span>
+          <a class="hero-fact" href="#hitta-hit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg><span data-open-text>Se öppettider</span></a>
+          <span class="hero-fact hero-fact--hide"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Drottninggatan 21</span>
         </div>
-        <div class="facts reveal" style="--d:100ms">
-            <div class="fact"><span>Adress</span><strong>Drottninggatan 21</strong></div>
-            <div class="fact"><span>Betyg</span><strong>4,8 av 5 (391)</strong></div>
-            <div class="fact"><span>Öppet</span><strong>Mån–fre 10–18</strong></div>
-            <div class="fact"><span>Instagram</span><strong>@salong_drottninggatan</strong></div>
-        </div>
+        <a class="scroll-cue" href="#om"><span>Scrolla</span><i aria-hidden="true"></i></a>
       </div>
     </section>
 
-    <section class="section section-tint" id="tjanster">
+    <section class="statement" id="om">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">Tjänster & priser</span>
-            <h2>Klippning för vardag och fest</h2>
-          </div>
-          <p>Ett urval av tjänsterna. Fler alternativ, som maskinklippning och extra långt hår, finns på bokningssidan.</p>
+        <span class="kicker rise">Om salongen</span>
+        <h2 class="statement-title rise">Enkel, noggrann och mitt i city</h2>
+        <div class="statement-body">
+          <p class="rise" style="--d:0ms">Salong Drottninggatan Barbershop ligger på Drottninggatan 21 i centrala Örebro. Här görs herrklippning, skinfade, skäggtrimning och maskinklippning – enkelt, noggrant och utan krångel.</p>
+          <p class="rise" style="--d:90ms">Frisören Rawa står bakom stolen. Boka tid via Bokadirekt eller hör av dig på Instagram.</p>
         </div>
-        <div class="menu-list menu-list--wide">
-            <article class="menu-row spot">
-              <div class="menu-head">
-                <h3>Herrklippning & styling</h3>
-                <span class="menu-leader" aria-hidden="true"></span><span class="menu-price">360 kr</span>
-              </div>
-              <p class="menu-desc">Klippning med styling, 30 minuter.</p>
-            </article>
-            <article class="menu-row spot">
-              <div class="menu-head">
-                <h3>Skinfade</h3>
-                <span class="menu-leader" aria-hidden="true"></span><span class="menu-price">Från 360 kr</span>
-              </div>
-              <p class="menu-desc">Fade med maskin och kniv, från 30 minuter.</p>
-            </article>
-            <article class="menu-row spot">
-              <div class="menu-head">
-                <h3>Skäggtrimning</h3>
-                <span class="menu-leader" aria-hidden="true"></span><span class="menu-price">290 kr</span>
-              </div>
-              <p class="menu-desc">Formning och trimning av skägg, 30 minuter.</p>
-            </article>
-            <article class="menu-row spot">
-              <div class="menu-head">
-                <h3>Hårklippning med skägg</h3>
-                <span class="menu-leader" aria-hidden="true"></span><span class="menu-price">590 kr</span>
-              </div>
-              <p class="menu-desc">Klippning och skägg i samma besök, 60 minuter.</p>
-            </article>
-            <article class="menu-row spot">
-              <div class="menu-head">
-                <h3>Pensionärer</h3>
-                <span class="menu-leader" aria-hidden="true"></span><span class="menu-price">300 kr</span>
-              </div>
-              <p class="menu-desc">Klippning för pensionärer, 30 minuter.</p>
-            </article>
-            <article class="menu-row spot">
-              <div class="menu-head">
-                <h3>Studenter & ungdomar</h3>
-                <span class="menu-leader" aria-hidden="true"></span><span class="menu-price">340 kr</span>
-              </div>
-              <p class="menu-desc">Klippning för studenter och ungdomar, 30 minuter.</p>
-            </article>
-        </div>
-        <p class="note reveal">Priser och tider enligt <a href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener">Bokadirekt</a> (december 2026). E-post: <span class="placeholder">[att komplettera]</span>.</p>
+        <dl class="facts rise">
+          <div class="fact"><dt>Adress</dt><dd>Drottninggatan 21</dd></div>
+          <div class="fact"><dt>Betyg</dt><dd>4,8 av 5 (391)</dd></div>
+          <div class="fact"><dt>Öppet</dt><dd>Mån–fre 10–18</dd></div>
+          <div class="fact"><dt>Instagram</dt><dd>@salong_drottninggatan</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="section" id="galleri">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
+    <section class="showcase" id="galleri" data-showcase style="--n:3">
+      <div class="showcase-sticky">
+        <div class="wrap showcase-grid">
+          <div class="showcase-copy">
             <span class="kicker">Från Instagram</span>
             <h2>Klippningar & produkter</h2>
+            <p>Bilderna är hämtade från kontots egna inlägg.</p>
+            <div class="showcase-meta">
+              <span class="showcase-count"><b data-shot-index>01</b> / 03</span>
+              <span class="showcase-cap" data-shot-cap>Klassisk herrklippning</span>
+            </div>
+            <a class="btn btn-line" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener">Se hela flödet<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
-          <p>Bilderna är hämtade från kontots egna inlägg.</p>
-        </div>
-        <div class="gallery-grid">
-            <figure class="g-item" style="--i:0">
-              <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-4.jpg" alt="Svartvit bild av herrklippning med volym" width="640" height="640" loading="lazy" decoding="async">
-              <figcaption class="g-cap">Klassisk herrklippning</figcaption>
-            </figure>
-            <figure class="g-item" style="--i:1">
-              <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-1.jpg" alt="Hårvårdsprodukter i hyllan på salongen" width="640" height="640" loading="lazy" decoding="async">
-              <figcaption class="g-cap">Produkter</figcaption>
-            </figure>
-            <figure class="g-item" style="--i:2">
-              <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-2.jpg" alt="Produkthylla på salongen" width="640" height="640" loading="lazy" decoding="async">
-              <figcaption class="g-cap">I salongen</figcaption>
-            </figure>
-            <figure class="g-item" style="--i:3">
-              <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-5.jpg" alt="Klippning med maskin bakifrån" width="640" height="640" loading="lazy" decoding="async">
-              <figcaption class="g-cap">Maskinklippning</figcaption>
-            </figure>
-            <figure class="g-item" style="--i:4">
-              <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-6.jpg" alt="Fade och skäggstyling" width="640" height="640" loading="lazy" decoding="async">
-              <figcaption class="g-cap">Fade</figcaption>
-            </figure>
-        </div>
-        <div class="gallery-foot reveal">
-          <span>Bilder från Instagram @salong_drottninggatan – publicerade av kontot.</span>
-          <a href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener">Se fler på Instagram <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="showcase-media">
+            <figure class="shot is-active" data-cap="Klassisk herrklippning">
+            <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-4.jpg" alt="Svartvit bild av herrklippning med volym" width="640" height="640" fetchpriority="high" decoding="async">
+          </figure>
+          <figure class="shot" data-cap="Produkter">
+            <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-1.jpg" alt="Hårvårdsprodukter i hyllan på salongen" width="640" height="640" loading="lazy" decoding="async">
+          </figure>
+          <figure class="shot" data-cap="I salongen">
+            <img src="/orebro-demos/assets/img/salongdrottninggatan/salong-2.jpg" alt="Produkthylla på salongen" width="640" height="640" loading="lazy" decoding="async">
+          </figure>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-tint" id="omdomen">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">I siffror</span>
-            <h2>Betyg &amp; fakta</h2>
+    <div class="strip" aria-hidden="true"><div class="strip-track"><div class="strip-group"><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-4.jpg" alt="Svartvit bild av herrklippning med volym" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-1.jpg" alt="Hårvårdsprodukter i hyllan på salongen" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-2.jpg" alt="Produkthylla på salongen" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-5.jpg" alt="Klippning med maskin bakifrån" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-6.jpg" alt="Fade och skäggstyling" width="640" height="640" decoding="async"></figure></div><div class="strip-group"><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-4.jpg" alt="Svartvit bild av herrklippning med volym" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-1.jpg" alt="Hårvårdsprodukter i hyllan på salongen" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-2.jpg" alt="Produkthylla på salongen" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-5.jpg" alt="Klippning med maskin bakifrån" width="640" height="640" decoding="async"></figure><figure class="strip-item"><img src="/orebro-demos/assets/img/salongdrottninggatan/salong-6.jpg" alt="Fade och skäggstyling" width="640" height="640" decoding="async"></figure></div></div></div>
+
+    <section class="stats">
+      <div class="wrap stats-grid">
+          <div class="stat rise">
+            <div class="stat-top"><span class="stat-num" data-count="4.8" data-dec="1">4,8</span><span class="stat-of">/ 5</span></div>
+            <p class="stat-label">391 omdömen på Bokadirekt</p>
           </div>
-          <p>Siffrorna är hämtade från Bokadirekt och kontots egna uppgifter i december 2026.</p>
-        </div>
-        <div class="stats-grid">
-            <article class="stat-card spot reveal">
-              <div class="stat-top"><span class="stars" role="img" aria-label="4,8 av 5"><span class="stars-base"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg></span><span class="stars-fill" style="width:96%"><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg><svg class="icon icon-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.8l5.9-.9z"/></svg></span></span><span class="stat-score">4,8</span></div>
-              <p class="stat-label">391 omdömen på Bokadirekt</p>
-            </article>
-            <article class="stat-card spot reveal">
-              <p class="stat-strong">Centralt</p>
-              <p class="stat-label">Drottninggatan 21</p>
-            </article>
-            <article class="stat-card spot reveal">
-              <p class="stat-strong">Rawa</p>
-              <p class="stat-label">Frisör</p>
-            </article>
-        </div>
+          <div class="stat rise">
+            <p class="stat-text">Centralt</p>
+            <p class="stat-label">Drottninggatan 21</p>
+          </div>
+          <div class="stat rise">
+            <p class="stat-text">Rawa</p>
+            <p class="stat-label">Frisör</p>
+          </div>
       </div>
     </section>
 
-    <section class="section" id="hitta-hit">
+    <section class="menu" id="tjanster">
       <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <span class="kicker">Hitta hit</span>
-            <h2>Öppettider & bokning</h2>
-          </div>
-          <p>Du hittar oss på Drottninggatan 21, 702 10 Örebro.</p>
+        <div class="menu-head">
+          <span class="kicker rise">Tjänster & priser</span>
+          <h2 class="rise">Klippning för vardag och fest</h2>
+          <p class="rise">Ett urval av tjänsterna. Fler alternativ, som maskinklippning och extra långt hår, finns på bokningssidan.</p>
         </div>
-        <div class="visit-grid">
-          <div class="panel reveal">
-            <h3>Öppettider</h3>
-            <table class="hours">
-              <tbody>
+        <ul class="menu-list">
+          <li class="menu-row rise" style="--d:0ms">
+            <span class="menu-idx">01</span>
+            <div class="menu-body">
+              <h3>Herrklippning & styling</h3>
+              <p>Klippning med styling, 30 minuter.</p>
+            </div>
+            <span class="menu-price">360 kr</span>
+          </li>
+          <li class="menu-row rise" style="--d:55ms">
+            <span class="menu-idx">02</span>
+            <div class="menu-body">
+              <h3>Skinfade</h3>
+              <p>Fade med maskin och kniv, från 30 minuter.</p>
+            </div>
+            <span class="menu-price">Från 360 kr</span>
+          </li>
+          <li class="menu-row rise" style="--d:110ms">
+            <span class="menu-idx">03</span>
+            <div class="menu-body">
+              <h3>Skäggtrimning</h3>
+              <p>Formning och trimning av skägg, 30 minuter.</p>
+            </div>
+            <span class="menu-price">290 kr</span>
+          </li>
+          <li class="menu-row rise" style="--d:165ms">
+            <span class="menu-idx">04</span>
+            <div class="menu-body">
+              <h3>Hårklippning med skägg</h3>
+              <p>Klippning och skägg i samma besök, 60 minuter.</p>
+            </div>
+            <span class="menu-price">590 kr</span>
+          </li>
+          <li class="menu-row rise" style="--d:220ms">
+            <span class="menu-idx">05</span>
+            <div class="menu-body">
+              <h3>Pensionärer</h3>
+              <p>Klippning för pensionärer, 30 minuter.</p>
+            </div>
+            <span class="menu-price">300 kr</span>
+          </li>
+          <li class="menu-row rise" style="--d:275ms">
+            <span class="menu-idx">06</span>
+            <div class="menu-body">
+              <h3>Studenter & ungdomar</h3>
+              <p>Klippning för studenter och ungdomar, 30 minuter.</p>
+            </div>
+            <span class="menu-price">340 kr</span>
+          </li>
+        </ul>
+        <p class="note rise">Priser och tider enligt <a href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener">Bokadirekt</a> (december 2026). E-post: <span class="placeholder">[att komplettera]</span>.</p>
+      </div>
+    </section>
+
+    <section class="visit" id="hitta-hit">
+      <div class="wrap visit-grid">
+        <div class="visit-copy">
+          <span class="kicker rise">Hitta hit</span>
+          <h2 class="rise">Öppettider & bokning</h2>
+          <p class="visit-lead rise">Du hittar oss på Drottninggatan 21, 702 10 Örebro.</p>
+          <div class="visit-actions rise">
+            <a class="btn btn-primary" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka på Bokadirekt</a>
+            <a class="btn btn-line" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Följ på Instagram</a>
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Drottninggatan+21%2C+702+10+%C3%96rebro" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Vägbeskrivning</a>
+          </div>
+          <p class="panel-note rise">Bokadirekt visar maskerat nummer; numret ovan är hämtat från Bolagsfakta och behöver bekräftas. E-post: [att komplettera].</p>
+        </div>
+        <div class="visit-panel rise">
+          <h3>Öppettider</h3>
+          <table class="hours">
+            <tbody>
               <tr data-days="1,2,3,4,5" data-time="10–18"><td>Måndag–fredag</td><td>10–18</td></tr>
               <tr data-days="6" data-time="10–16"><td>Lördag</td><td>10–16</td></tr>
               <tr data-days="0" data-time="Stängt" data-closed="1"><td>Söndag</td><td class="closed">Stängt</td></tr>
-              </tbody>
-            </table>
-            <p class="panel-note">Enligt Bokadirekt (november 2026). Kontrollera aktuella tider vid bokning.</p>
-          </div>
-          <div class="panel reveal" style="--d:100ms">
-            <h3>Kontakt &amp; bokning</h3>
-            <div class="contact-block">
-              <div class="contact-row">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
-                <div><small>Adress</small><strong>Drottninggatan 21<br>702 10 Örebro</strong></div>
-              </div>
-              <div class="contact-row">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
-                <div><small>Telefon (Bolagsfakta)</small><a href="tel:0196110066">019-611 00 66</a></div>
-              </div>
-              <div class="contact-row">
-                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
-                <div><small>Instagram</small><a href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener">@salong_drottninggatan</a></div>
-              </div>
+            </tbody>
+          </table>
+          <p class="panel-note">Enligt Bokadirekt (november 2026). Kontrollera aktuella tider vid bokning.</p>
+          <div class="contact-block">
+            <div class="contact-row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              <div><small>Adress</small><strong>Drottninggatan 21<br>702 10 Örebro</strong></div>
             </div>
-            <div class="panel-actions">
-              <a class="btn btn-primary" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka på Bokadirekt</a>
-              <a class="btn btn-ghost" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Följ på Instagram</a>
-              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Drottninggatan+21%2C+702+10+%C3%96rebro" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>Vägbeskrivning</a>
+            <div class="contact-row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h3l1.5 4-2 1.4a12 12 0 0 0 6.1 6.1l1.4-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7a2 2 0 0 1 2-2.2Z"/></svg>
+              <div><small>Telefon (Bolagsfakta)</small><a href="tel:0196110066">019-611 00 66</a></div>
             </div>
-            <p class="panel-note">Bokadirekt visar maskerat nummer; numret ovan är hämtat från Bolagsfakta och behöver bekräftas. E-post: [att komplettera].</p>
+            <div class="contact-row">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+              <div><small>Instagram</small><a href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener">@salong_drottninggatan</a></div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="cta-band">
-      <div class="wrap cta-inner reveal">
-        <h2 class="cta-title">Boka din tid i city</h2>
-        <p class="cta-text">Herrklippning, skinfade och skägg på Drottninggatan 21. Boka direkt via Bokadirekt.</p>
-        <div class="cta-actions">
-          <a class="btn btn-solid btn-lg" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka tid</a>
+    <section class="cta">
+      <div class="wrap">
+        <h2 class="cta-title rise">Boka din tid i city</h2>
+        <p class="cta-text rise">Herrklippning, skinfade och skägg på Drottninggatan 21. Boka direkt via Bokadirekt.</p>
+        <div class="cta-actions rise">
+          <a class="btn btn-solid btn-lg" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka stolen</a>
           <a class="btn btn-outline btn-lg" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>@salong_drottninggatan</a>
         </div>
       </div>
@@ -312,7 +299,7 @@
   </footer>
 
   <div class="mobile-bar">
-    <a class="btn btn-primary" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka tid</a>
+    <a class="btn btn-primary" href="https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Boka stolen</a>
     <a class="btn btn-ghost mobile-bar-icon" href="https://www.instagram.com/salong_drottninggatan/" target="_blank" rel="noopener" aria-label="Instagram @salong_drottninggatan"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
   </div>
 
