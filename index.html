@@ -6,6 +6,7 @@
   <title>Fem demosidor för lokala bolag i Örebro | Demos</title>
   <meta name="description" content="Säljunderlag till Alvin: en färdig sida per bolag, byggd på samma grundmall men med eget innehåll, egna färger och bilder från bolagets Instagram. Inget är skickat till bolagen.">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f1e9">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap">
@@ -16,7 +17,7 @@
 </head>
 <body class="overview">
   <a class="skip" href="#bolag">Hoppa till bolagen</a>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="wrap header-inner">
       <a class="brand" href="/orebro-demos/">
         <span class="mark mark-round">Ö</span>
@@ -25,16 +26,18 @@
           <span class="brand-sub">Säljunderlag · december 2026</span>
         </span>
       </a>
-      <a class="btn btn-primary btn-small" href="#bolag">Se bolagen</a>
+      <div class="header-actions">
+        <a class="btn btn-primary btn-small header-cta" href="#bolag">Se bolagen</a>
+      </div>
     </div>
   </header>
 
   <section class="ov-hero">
     <div class="wrap">
-      <span class="eyebrow">Lokala bolag · Örebro</span>
-      <h1>Fem demosidor för lokala bolag i Örebro</h1>
-      <p class="lead">Säljunderlag till Alvin: en färdig sida per bolag, byggd på samma grundmall men med eget innehåll, egna färger och bilder från bolagets Instagram. Inget är skickat till bolagen.</p>
-      <div class="ov-meta">
+      <span class="eyebrow reveal">Lokala bolag · Örebro</span>
+      <h1 class="reveal" style="--d:60ms">Fem demosidor för lokala bolag i Örebro</h1>
+      <p class="lead reveal" style="--d:120ms">Säljunderlag till Alvin: en färdig sida per bolag, byggd på samma grundmall men med eget innehåll, egna färger och bilder från bolagets Instagram. Inget är skickat till bolagen.</p>
+      <div class="ov-meta reveal" style="--d:180ms">
           <span class="chip">5 bolag · 2 kaféer · 3 salonger</span>
           <span class="chip">Byggda 15 december 2026</span>
           <span class="chip">Endast Instagram – ingen egen hemsida hittad</span>
@@ -42,9 +45,11 @@
     </div>
   </section>
 
+  <div class="ribbon ribbon--soft" aria-hidden="true"><div class="ribbon-track"><div class="ribbon-group"><span class="ribbon-item">Kafé Karsbjer</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Bai Cha</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">HairbyKiiba</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">RS Barber</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Salong Drottninggatan</span><span class="ribbon-sep" aria-hidden="true">✳</span></div><div class="ribbon-group"><span class="ribbon-item">Kafé Karsbjer</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Bai Cha</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">HairbyKiiba</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">RS Barber</span><span class="ribbon-sep" aria-hidden="true">✳</span><span class="ribbon-item">Salong Drottninggatan</span><span class="ribbon-sep" aria-hidden="true">✳</span></div></div></div>
+
   <main id="bolag" class="wrap">
     <div class="demo-list">
-          <a class="demo-card" href="/orebro-demos/kafe-karsbjer/">
+          <a class="demo-card spot reveal" href="/orebro-demos/kafe-karsbjer/" style="--accent:#a4612d;--on-accent:#fffaf3;--d:0ms">
             <div class="demo-top">
               <span class="mark mark-round" style="background:#a4612d;color:#fffaf3">KK</span>
               <div>
@@ -54,11 +59,11 @@
             </div>
             <p>Hantverksbageri i Wadköping med nybakat bröd, fika och lokalrostat kaffe. Aktivt Instagram med senaste inlägg 13 december 2026.</p>
             <div class="demo-foot">
-              <span><strong>@kafe_karsbjer</strong> · Bio utan hemsidelänk · kafekarsbjer.se ej registrerad</span>
-              <span class="go">Öppna demo →</span>
+              <span><strong>@kafe_karsbjer</strong><br>Bio utan hemsidelänk · kafekarsbjer.se ej registrerad</span>
+              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
-          <a class="demo-card" href="/orebro-demos/bai-cha/">
+          <a class="demo-card spot reveal" href="/orebro-demos/bai-cha/" style="--accent:#2c5a3d;--on-accent:#fffdf4;--d:60ms">
             <div class="demo-top">
               <span class="mark " style="background:#2c5a3d;color:#fffdf4">BC</span>
               <div>
@@ -68,11 +73,11 @@
             </div>
             <p>Örebros första bubble tea-café med drycker och desserter. Aktivt Instagram med senaste inlägg 29 oktober 2026.</p>
             <div class="demo-foot">
-              <span><strong>@baicha.orebro</strong> · Bio utan hemsidelänk · baicha.se ej registrerad</span>
-              <span class="go">Öppna demo →</span>
+              <span><strong>@baicha.orebro</strong><br>Bio utan hemsidelänk · baicha.se ej registrerad</span>
+              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
-          <a class="demo-card" href="/orebro-demos/hairbykiiba/">
+          <a class="demo-card spot reveal" href="/orebro-demos/hairbykiiba/" style="--accent:#b07657;--on-accent:#fffaf6;--d:120ms">
             <div class="demo-top">
               <span class="mark mark-outline" style="background:#b07657;color:#fffaf6">K</span>
               <div>
@@ -82,11 +87,11 @@
             </div>
             <p>Frisör med fokus på färg och balayage, verksam hos FRISÖR&CO. Aktivt Instagram med inlägg 15 december 2026.</p>
             <div class="demo-foot">
-              <span><strong>@hairbykiiba</strong> · Bio länkar endast till Bokadirekt · hairbykiiba.se ej registrerad</span>
-              <span class="go">Öppna demo →</span>
+              <span><strong>@hairbykiiba</strong><br>Bio länkar endast till Bokadirekt · hairbykiiba.se ej registrerad</span>
+              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
-          <a class="demo-card" href="/orebro-demos/rs-barber/">
+          <a class="demo-card spot reveal" href="/orebro-demos/rs-barber/" style="--accent:#d6b27b;--on-accent:#131313;--d:180ms">
             <div class="demo-top">
               <span class="mark mark-logo"><img src="/orebro-demos/assets/img/rsbarber/rs-logo.jpg" alt="RS Barber logotyp" width="48" height="48" loading="lazy"></span>
               <div>
@@ -96,11 +101,11 @@
             </div>
             <p>Barbershop på Jakobsgatan med klippning, skägg och rakning. Aktivt Instagram med inlägg 14 november 2026.</p>
             <div class="demo-foot">
-              <span><strong>@rsbarber.1</strong> · Bio länkar endast till Bokadirekt · rsbarber.se ej registrerad</span>
-              <span class="go">Öppna demo →</span>
+              <span><strong>@rsbarber.1</strong><br>Bio länkar endast till Bokadirekt · rsbarber.se ej registrerad</span>
+              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
-          <a class="demo-card" href="/orebro-demos/salong-drottninggatan/">
+          <a class="demo-card spot reveal" href="/orebro-demos/salong-drottninggatan/" style="--accent:#87673c;--on-accent:#fffaf1;--d:240ms">
             <div class="demo-top">
               <span class="mark mark-ink mark-square" style="background:#87673c;color:#fffaf1">SD</span>
               <div>
@@ -110,13 +115,13 @@
             </div>
             <p>Barbershop och frisör på Drottninggatan med herrklippning, skinfade och skägg. Aktivt Instagram med inlägg 27 november 2026.</p>
             <div class="demo-foot">
-              <span><strong>@salong_drottninggatan</strong> · Bio länkar endast till Bokadirekt · salongdrottninggatan.se ej registrerad</span>
-              <span class="go">Öppna demo →</span>
+              <span><strong>@salong_drottninggatan</strong><br>Bio länkar endast till Bokadirekt · salongdrottninggatan.se ej registrerad</span>
+              <span class="go">Öppna demo <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
             </div>
           </a>
     </div>
 
-    <div class="ov-note">
+    <div class="ov-note reveal">
       <strong>Bra att granska innan sidorna visas för bolagen</strong>
       <p>Alla uppgifter är hämtade från öppna källor i december 2026: Instagram, Google Maps, Bokadirekt, Foodora, Bolagsfakta och Visit Örebro. Kontrollera öppettider, telefonnummer och priser mot bolagen själva. Kaféernas menypriser saknas och är markerade som platshållare på sidorna.</p>
       <p>Logotyperna är tillfälliga ordbilder, utom RS Barbers logotyp som är hämtad från kontots eget inlägg. Bilderna kommer från bolagens Instagram. Kontrollera att bolagen redan är kända av Com4t och att de inte har en hemsida som inte synts i sökningarna.</p>
@@ -124,12 +129,14 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <p class="demo-note">Demosidor byggda som säljunderlag till Alvin. Inget är skickat till bolagen. Sidorna är märkta med noindex.</p>
-      <div class="footer-links">
-        <a href="#bolag">Till toppen ↑</a>
+    <div class="wrap footer-bottom">
+      <span>Demosidor byggda som säljunderlag till Alvin. Inget är skickat till bolagen. Sidorna är märkta med noindex.</span>
+      <div class="footer-bottom-links">
+        <a href="#bolag">Till toppen <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
       </div>
     </div>
   </footer>
+
+  <script src="/orebro-demos/assets/js/site.js" defer></script>
 </body>
 </html>
