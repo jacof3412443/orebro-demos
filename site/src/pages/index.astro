@@ -1,0 +1,293 @@
+---
+import '../styles/global.css';
+import '../styles/brands.css';
+import { fontFaces } from '../data/fonts';
+import { businesses } from '../data/index';
+import { url, absoluteUrl } from '../utils/url';
+import OverviewCard from '../components/OverviewCard.astro';
+
+const fontCss = fontFaces
+  .map(
+    (f) =>
+      `@font-face{font-family:'${f.family}';src:url('${url('/fonts/' + f.file)}') format('woff2');font-weight:${f.weight};font-style:${f.style};font-display:swap}`
+  )
+  .join('');
+
+const canonical = absoluteUrl('/');
+const title = 'Örebro-demos – fem demosajter för lokala bolag i Örebro';
+const description =
+  'Säljunderlag till Alvin: fem demosajter för lokala bolag i Örebro, byggda med Astro. Eget innehåll, egna typsnitt, färger och bilder per bolag.';
+
+const method = [
+  {
+    title: 'Brand-pack per bolag',
+    text: 'Namn, tagline, färgpalett, typsnitt, bilder, tjänster, öppettider och kontakt finns samlat i en brand-pack och i typade datafiler. Sajten byggs utifrån den.'
+  },
+  {
+    title: 'Astro och noll JavaScript',
+    text: 'Statiska sidor som byggs i förväg på GitHub. Inga ramverk i webbläsaren, inga spårskript. Varje bolag har sina egna typsnitt och färger, självhostade.'
+  },
+  {
+    title: 'Kontroll före publicering',
+    text: 'Innehållet är faktakontrollerat mot de källor som står i underlaget. Varje sida är körd genom en WCAG-kontroll (axe). Priser och tider som inte är bekräftade står som tydliga platshållare.'
+  }
+];
+
+---
+
+<!doctype html>
+<html lang="sv" data-brand="oversikt">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f6f3ec" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <style is:inline set:html={fontCss}></style>
+  </head>
+  <body data-brand="oversikt">
+    <a class="skip-link" href="#main">Hoppa till innehållet</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={url('/')}>
+          <span class="mark" aria-hidden="true">Ö</span>
+          <span class="brand-text">
+            <span class="brand-name">Örebro-demos</span>
+            <span class="brand-sub">Säljunderlag · december 2026</span>
+          </span>
+        </a>
+        <a class="btn btn-primary" href="#sajter">Se sajterna</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="intro wrap">
+        <p class="eyebrow">Lokala bolag · Örebro</p>
+        <h1>Fem demosajter för lokala bolag i Örebro</h1>
+        <p class="lead">
+          En färdig sajt per bolag, byggd utifrån varje bolags egen brand-pack: egna typsnitt, egna färger,
+          egna bilder från Instagram och ett innehåll som utgår från det bolaget redan har publicerat. Inget är
+          skickat till bolagen.
+        </p>
+        <ul class="meta" role="list">
+          <li>5 bolag · 2 kaféer · 3 salonger</li>
+          <li>Byggda 15 december 2026</li>
+          <li>Endast Instagram – ingen egen sajt hittad</li>
+        </ul>
+      </section>
+
+      <section id="sajter" class="wrap section" aria-labelledby="sajter-titel">
+        <div class="section-head">
+          <p class="eyebrow">Sajterna</p>
+          <h2 id="sajter-titel">Välj ett bolag</h2>
+        </div>
+        <ul class="cards" role="list">
+          {businesses.map((b) => <OverviewCard b={b} />)}
+        </ul>
+      </section>
+
+      <section class="section-alt wrap-full" aria-labelledby="metod-titel">
+        <div class="wrap section">
+          <div class="section-head">
+            <p class="eyebrow">Så är de byggda</p>
+            <h2 id="metod-titel">Innehållet först, sedan formen</h2>
+          </div>
+          <ul class="method" role="list">
+            {method.map((m) => (
+              <li>
+                <h3>{m.title}</h3>
+                <p>{m.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-bottom">
+        <p class="small">
+          Demosajter framtagna till Alvin som säljunderlag. Bilderna kommer från bolagens egna Instagram-konton.
+          Uppgifter om öppettider, priser och telefonnummer är hämtade från Instagram, Google Maps, Bokadirekt,
+          Foodora och Bolagsfakta i december 2026 och behöver bekräftas av respektive ägare. Logotyperna är
+          tillfälliga ordbilder, utom RS Barbers logotyp som är hämtad från bolagets eget inlägg.
+        </p>
+        <p class="small">© 2026 Örebro-demos · Demosida</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.6rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--display);
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .brand-name {
+    font-family: var(--display);
+    font-size: 1.3rem;
+  }
+
+  .brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .intro {
+    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
+    max-width: 52rem;
+  }
+
+  .intro h1 {
+    margin-top: 1rem;
+  }
+
+  .intro .lead {
+    margin-top: 1.4rem;
+    max-width: 40rem;
+  }
+
+  .meta {
+    list-style: none;
+    padding: 0;
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .meta li {
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.5rem 0.95rem;
+  }
+
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .wrap-full {
+    margin-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .method {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .method h3 {
+    font-family: var(--body);
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.005em;
+  }
+
+  .method p {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .site-footer {
+    padding-block: clamp(2rem, 4vw, 3rem);
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 3rem;
+  }
+
+  .footer-bottom .small {
+    max-width: 64ch;
+    flex: 1 1 30rem;
+  }
+
+  .footer-bottom .small:last-child {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 960px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .method {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 620px) {
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .brand-sub {
+      display: none;
+    }
+  }
+</style>

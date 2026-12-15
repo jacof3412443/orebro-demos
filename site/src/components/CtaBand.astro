@@ -1,0 +1,83 @@
+---
+import type { Business } from '../data/types';
+import Button from './Button.astro';
+
+interface Props {
+  business: Business;
+}
+
+const { business: b } = Astro.props;
+const c = b.cta;
+---
+
+<section class="cta-band" aria-labelledby="cta-titel">
+  <div class="wrap cta-inner">
+    <div class="cta-copy">
+      <h2 id="cta-titel">{c.title}</h2>
+      <p>{c.text}</p>
+    </div>
+    <div class="cta-actions">
+      {c.actions.map((a) => <Button action={a} variant="outline" />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background: var(--accent);
+    color: var(--on-accent);
+    padding-block: clamp(2.75rem, 2rem + 3.5vw, 5rem);
+  }
+
+  .cta-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.75rem 3rem;
+  }
+
+  .cta-copy {
+    max-width: 38rem;
+  }
+
+  h2 {
+    color: var(--on-accent);
+  }
+
+  p {
+    margin-top: 0.7rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+    color: var(--on-accent);
+  }
+
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .cta-actions :global(.btn) {
+    background: var(--on-accent);
+    color: var(--accent-text);
+    border-color: var(--on-accent);
+    font-weight: 700;
+  }
+
+  .cta-actions :global(.btn:hover) {
+    background: var(--card);
+    border-color: var(--card);
+  }
+
+  :global([data-brand='rsbarber']) .cta-actions :global(.btn) {
+    color: var(--ink);
+    background: var(--bg);
+    border-color: var(--bg);
+  }
+
+  :global([data-brand='rsbarber']) .cta-actions :global(.btn:hover) {
+    background: var(--surface);
+    border-color: var(--surface);
+  }
+</style>

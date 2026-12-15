@@ -1,0 +1,109 @@
+---
+import type { Business } from '../data/types';
+import { url } from '../utils/url';
+
+interface Props {
+  business: Business;
+}
+
+const { business: b } = Astro.props;
+const g = b.gallery;
+---
+
+<section id={g.id} class="section gallery" aria-labelledby="galleri-titel">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">{g.kicker}</p>
+      <h2 id="galleri-titel">{g.title}</h2>
+      <p>{g.intro}</p>
+    </header>
+
+    <ul class="gallery-grid" role="list">
+      {g.items.map((item) => (
+        <li>
+          <figure>
+            <div class="photo shot">
+              <img
+                src={url(item.src)}
+                alt={item.alt}
+                width="640"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .gallery-grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  .shot {
+    aspect-ratio: 1 / 1;
+  }
+
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--t);
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  li:hover .shot img {
+    transform: scale(1.03);
+  }
+
+  figcaption {
+    font-size: var(--step--1);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  :global([data-brand='salong']) .gallery-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  :global([data-brand='salong']) .shot {
+    aspect-ratio: 4 / 5;
+  }
+
+  @media (max-width: 900px) {
+    :global([data-brand='salong']) .gallery-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    :global([data-brand='salong']) .shot {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .gallery-grid,
+    :global([data-brand='salong']) .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li:hover .shot img {
+      transform: none;
+    }
+  }
+</style>

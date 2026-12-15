@@ -1,0 +1,19 @@
+---
+import type { Action } from '../data/types';
+import { url } from '../utils/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  action: Action;
+  variant?: 'primary' | 'outline';
+}
+
+const { action: a, variant } = Astro.props;
+const style = variant ?? (a.primary ? 'primary' : 'outline');
+const external = a.external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
+---
+
+<a class={`btn btn-${style}`} href={url(a.href)} {...external}>
+  {a.icon && <Icon name={a.icon} />}
+  <span>{a.label}{a.external && <span class="sr-only"> (öppnas i ny flik)</span>}</span>
+</a>

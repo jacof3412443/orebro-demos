@@ -1,0 +1,65 @@
+---
+import '../styles/global.css';
+import '../styles/brands.css';
+import type { Business } from '../data/types';
+import { fontFaces } from '../data/fonts';
+import { url, absoluteUrl } from '../utils/url';
+import { localBusinessSchema } from '../utils/schema';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  business: Business;
+}
+
+const { business: b } = Astro.props;
+
+const fontCss = fontFaces
+  .map(
+    (f) =>
+      `@font-face{font-family:'${f.family}';src:url('${url('/fonts/' + f.file)}') format('woff2');font-weight:${f.weight};font-style:${f.style};font-display:swap}`
+  )
+  .join('');
+
+const canonical = absoluteUrl(`/${b.slug}/`);
+const ogImage = absoluteUrl(b.hero.image.src);
+const schema = localBusinessSchema(b, canonical, ogImage);
+---
+
+<!doctype html>
+<html lang="sv" data-brand={b.brand}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{b.seo.title}</title>
+    <meta name="description" content={b.seo.description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content={b.brand === 'rsbarber' ? '#191713' : '#fbf5ea'} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content={b.name} />
+    <meta property="og:title" content={b.seo.title} />
+    <meta property="og:description" content={b.seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={b.seo.title} />
+    <meta name="twitter:description" content={b.seo.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <link rel="preload" as="image" href={url(b.hero.image.src)} />
+    <style is:inline set:html={fontCss}></style>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Hoppa till innehållet</a>
+    <Header business={b} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer business={b} />
+  </body>
+</html>
