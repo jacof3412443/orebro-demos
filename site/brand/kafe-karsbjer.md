@@ -64,3 +64,15 @@ Telefon 072-157 48 73 (Google Maps). Instagram @kafe_karsbjer. E-post saknas.
 
 Öppettider: Instagram-bio och Google Maps. Telefon: Google Maps. Betyg: 4,7 av 5, 18 omdömen på Google.
 Allt behöver bekräftas av ägaren. Logotypen är en tillfällig ordbild (initialerna KK).
+## Designreferenser
+
+Nära hållplatser i samma bransch, lästa i december 2026:
+
+- **Bakery on the Hill** (bakeryonthehill.co.uk), bybagarstuga i en gammal by. Varm serif med kursiv betoning,
+  gräddvita och honungsfärgade toner. Avslutande "Plan your visit"-panel med adress, öppet och telefon.
+  *Lånat:* den praktiska raden under hero (betyg, öppet, adress) och den varma pappersbottnen.
+- **Bakeriet i Lom** (bakerietilom.no), hantverksbageri i en norsk by. Tyst nordisk editorial, mycket luft,
+  namngivna lokala leverantörer som innehåll. *Lånat:* Pennybridge Roasters står som ett eget faktum i "Om",
+  och öppettiderna ligger i ett eget kort bredvid kontaktblocken.
+- **Lagoni Kaffebar** (lagonikaffebar.dk), kafé i ett 1690-talshus. Kort, rak rubrik och praktisk information
+  som etikett/värde-lista. *Lånat:* faktalistan i "Om" och det korta avståndet mellan rubrik och ingress.

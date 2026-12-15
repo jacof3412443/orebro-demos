@@ -64,3 +64,11 @@ Telefon 073-646 25 38 (Foodora, Bubble Bee AB). Instagram @baicha.orebro. E-post
 Öppettider: Google Maps och Vågen & Krämaren. Foodora visar andra tider – kontrollera med stället.
 Telefon: Foodora. Betyg: 4,2 av 5, 169 omdömen på Google. Öppnade 2020 enligt Instagram-bion.
 Logotypen är en tillfällig ordbild (initialerna BC).
+## Designreferenser
+
+- **Min Tea & Coffee** (minteacoffee.fr), bubble tea-café i Strasbourg. Signaturdrycker som kort med namn och
+  en rad smakbeskrivning, utan priser. *Lånat:* hero-objektet där man växlar mellan fyra namngivna smaker.
+- **JIANGTEA** (jiangtea.co.uk), bubble tea i Sheffield. Meny grupperad i kategorier och en "gör din dryck"-ruta.
+  *Lånat:* menysektionen med tre rader (bubble tea, milkshake, säsong) i stället för en lång lista.
+- **Moya Bubble Tea** (moyabubbletea.com), bubble tea i Norwich. Kort, glad hero och produktbilder som
+  huvudgrafik. *Lånat:* att porträttet i hero är produkten, med runda pill-knappar för valen.

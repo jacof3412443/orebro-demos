@@ -5,7 +5,7 @@ export const baiCha: Business = {
   brand: 'baicha',
   name: 'Bai Cha',
   displayName: 'Bai Cha',
-  sub: 'Bubble tea · Örebro',
+  sub: 'Bubble tea, Örebro',
   category: 'Bubble tea & café',
   mark: { kind: 'text', text: 'BC', alt: 'Bai Cha' },
   seo: {
@@ -27,7 +27,7 @@ export const baiCha: Business = {
     external: true
   },
   hero: {
-    eyebrow: 'Bubble tea & café · Drottninggatan 27',
+    eyebrow: 'Bubble tea-café, Drottninggatan 27',
     title: 'Örebros första',
     titleAccent: 'bubble tea-café',
     lead:
@@ -35,6 +35,15 @@ export const baiCha: Business = {
     image: {
       src: '/images/baicha/baicha-6.webp',
       alt: 'Dulce de Leche Milkshake med vispad grädde och kolasås från Bai Cha'
+    },
+    showcase: {
+      label: 'Välj en smak',
+      items: [
+        { label: 'Dulce de Leche', src: '/images/baicha/baicha-6.webp', alt: 'Dulce de Leche Milkshake med vispad grädde och kolasås' },
+        { label: 'Crème Brûlée', src: '/images/baicha/baicha-2.webp', alt: 'Crème Brûlée i en mugg från Bai Cha' },
+        { label: 'Mango Sticky Rice', src: '/images/baicha/baicha-4.webp', alt: 'Mango Sticky Rice i en mugg från Bai Cha' },
+        { label: 'Grönt te', src: '/images/baicha/baicha-5.webp', alt: 'Grönt te med vattenmelon i en genomskinlig mugg' }
+      ]
     },
     primary: {
       label: 'Se veckans smaker',
@@ -173,6 +182,6 @@ export const baiCha: Business = {
   overview: {
     summary:
       'Örebros första bubble tea-café med drycker och desserter. Aktivt Instagram med senaste inlägg 29 oktober 2026.',
-    proof: 'Bio utan hemsidelänk · baicha.se ej registrerad'
+    proof: 'Ingen hemsidelänk i bion. baicha.se är inte registrerad.'
   }
 };

@@ -64,3 +64,12 @@ Telefon 070-047 62 36 (Google Maps). Boka via Bokadirekt. Instagram @rsbarber.1.
 
 Betyg 5,0 av 5, 226 betyg på Bokadirekt. "Över sex års erfarenhet" från salongens beskrivning.
 Logotypen är bolagets egen, hämtad från kontots inlägg – kontrollera varumärkesrätten.
+## Designreferenser
+
+- **Duncan Kenneth Bailey** (duncankennethbailey.com), klassisk barbershop i Utrecht. Herrklubbs-editorial,
+  tre mini-fakta under hero, tjänster med tid och pris. *Lånat:* mörk botten med mässingsaccent, fakta-raden
+  under hero och tid (30 min) bredvid varje pris.
+- **Den Lille Barber** (denlillebarber.dk), rakbarberare i Köpenhamn. Gammaldags hantverk, enkla priskort och
+  ankarnavigering. *Lånat:* Bebas Neue i versaler till rubriker och skarpa hörn på knappar och bilder.
+- **Diges Barber** (digesbarber.dk), gammaldags barbershop i Silkeborg. Hela prislistan utan omskrivningar.
+  *Lånat:* prislistan som rader med tjänst till vänster och pris till höger.

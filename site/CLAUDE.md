@@ -24,6 +24,11 @@ bolagets egen brand-pack. Inget är skickat till eller visat för bolagen.
 - **RS Barber** (`/rs-barber/`)
 - **Salong Drottninggatan** (`/salong-drottninggatan/`)
 
+## Skills
+
+- `.claude/skills/astro-website/` – arkitektur, komponentmallar och konventioner för Astro-sajter (Leon Furze).
+- `.claude/skills/frontend-design/` – designprinciper: distinkta val, typografi, undvik generiska standardmönster (Anthropic).
+
 ## Innan ändringar
 
 1. Läs befintlig kod innan du ändrar.
@@ -37,6 +42,8 @@ bolagets egen brand-pack. Inget är skickat till eller visat för bolagen.
 - **Ramverk:** Astro (statisk generering), `base: '/orebro-demos'`
 - **Publicering:** GitHub Actions bygger och publicerar `dist` till GitHub Pages
 - **Data:** typade TypeScript-objekt i `src/data/` (inte markdown-collections)
+- **Hero-objekt:** `src/components/Showcase.astro`, radio-knappar + CSS, inget JavaScript
+- **Designreferenser:** `brand/<bolag>.md` har en lista med referenssajter i samma bransch
 - **Stilar:** scoped CSS i komponenterna + `src/styles/global.css` och `brands.css` med CSS-variabler
 - **Sitemap:** `@astrojs/sitemap`
 - **Typsnitt:** självhostade woff2 i `public/fonts/` (hämtas med `node tools/fetch-fonts.mjs`)

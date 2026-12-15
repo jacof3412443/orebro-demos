@@ -5,7 +5,7 @@ export const kafeKarsbjer: Business = {
   brand: 'karsbjer',
   name: 'Kafé Karsbjer',
   displayName: 'Kafé Karsbjer',
-  sub: 'Wadköping · Örebro',
+  sub: 'Wadköping, Örebro',
   category: 'Kafé & hantverksbageri',
   mark: { kind: 'text', text: 'KK', alt: 'Kafé Karsbjer' },
   seo: {
@@ -27,7 +27,7 @@ export const kafeKarsbjer: Business = {
     external: true
   },
   hero: {
-    eyebrow: 'Kafé & hantverksbageri · Wadköping',
+    eyebrow: 'Kafé och hantverksbageri i Wadköping',
     title: 'Fika och nybakat i',
     titleAccent: 'Wadköping',
     lead:
@@ -35,6 +35,15 @@ export const kafeKarsbjer: Business = {
     image: {
       src: '/images/karsbjer/karsbjer-2.webp',
       alt: 'Nybakad pain au chocolat och en bulle från Kafé Karsbjer'
+    },
+    showcase: {
+      label: 'Visa ur utbudet',
+      items: [
+        { label: 'Pain au chocolat', src: '/images/karsbjer/karsbjer-2.webp', alt: 'Nybakad pain au chocolat och en bulle från Kafé Karsbjer' },
+        { label: 'Kanelbulle & kaffe', src: '/images/karsbjer/karsbjer-3.webp', alt: 'Kanelbulle med pärlsocker och en kopp kaffe' },
+        { label: 'Tårtbitar', src: '/images/karsbjer/karsbjer-4.webp', alt: 'Tårtbitar med choklad på brickor' },
+        { label: 'Till helgen', src: '/images/karsbjer/karsbjer-6.webp', alt: 'Nygräddade bullar med texten inför helgen' }
+      ]
     },
     primary: {
       label: 'Se dagens bakverk',
@@ -172,6 +181,6 @@ export const kafeKarsbjer: Business = {
   overview: {
     summary:
       'Hantverksbageri i Wadköping med nybakat bröd, fika och lokalrostat kaffe. Aktivt Instagram med senaste inlägg 13 december 2026.',
-    proof: 'Bio utan hemsidelänk · kafekarsbjer.se ej registrerad'
+    proof: 'Ingen hemsidelänk i bion. kafekarsbjer.se är inte registrerad.'
   }
 };

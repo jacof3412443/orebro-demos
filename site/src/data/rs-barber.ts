@@ -5,7 +5,7 @@ export const rsBarber: Business = {
   brand: 'rsbarber',
   name: 'RS Barber',
   displayName: 'RS Barber',
-  sub: 'Barbershop · Örebro',
+  sub: 'Barbershop, Örebro',
   category: 'Barbershop',
   mark: { kind: 'img', src: '/images/rsbarber/rs-logo.webp', alt: 'RS Barber logotyp' },
   seo: {
@@ -27,7 +27,7 @@ export const rsBarber: Business = {
     external: true
   },
   hero: {
-    eyebrow: 'Barbershop · Jakobsgatan 23B',
+    eyebrow: 'Barbershop, Jakobsgatan 23B',
     title: 'Klippning och skägg i',
     titleAccent: 'Örebro',
     lead:
@@ -36,6 +36,15 @@ export const rsBarber: Business = {
       src: '/images/rsbarber/rs-hero-a.webp',
       alt: 'Barberare som trimmar en skinfade med maskin hos RS Barber'
     },
+    showcase: {
+      label: 'Välj tjänst',
+      items: [
+        { label: 'Klippning', src: '/images/rsbarber/rs-hero-a.webp', alt: 'Barberare som trimmar en skinfade med maskin' },
+        { label: 'Klippning med skägg', src: '/images/rsbarber/rs-hero-b.webp', alt: 'Barberare som klipper en kund, svartvitt' },
+        { label: 'Fade', src: '/images/rsbarber/rsbarber-7.webp', alt: 'Fade och styling framifrån' },
+        { label: 'I stolen', src: '/images/rsbarber/rsbarber-5.webp', alt: 'Kund i RS Barber-kappa' }
+      ]
+    },
     primary: {
       label: 'Boka tid',
       href: 'https://www.bokadirekt.se/places/rs-barber-134476',
@@ -43,7 +52,7 @@ export const rsBarber: Business = {
       primary: true,
       external: true
     },
-    secondary: { label: 'Se priser', href: '#tjanster', icon: 'arrow' },
+    secondary: { label: 'Se priser', href: '#tjanster' },
     badges: [
       { strong: '5,0 av 5', label: '226 betyg på Bokadirekt' },
       { strong: '6+ år', label: 'I branschen' },
@@ -183,6 +192,6 @@ export const rsBarber: Business = {
   overview: {
     summary:
       'Barbershop på Jakobsgatan med klippning, skägg och rakning. Aktivt Instagram med inlägg 14 november 2026.',
-    proof: 'Bio länkar endast till Bokadirekt · rsbarber.se ej registrerad'
+    proof: 'Bion länkar bara till Bokadirekt. rsbarber.se är inte registrerad.'
   }
 };

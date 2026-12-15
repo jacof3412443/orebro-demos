@@ -70,6 +70,8 @@ const { business: b } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
+    min-height: 2.9rem;
+    padding-block: 0.2rem;
     text-decoration: none;
     color: var(--ink);
     min-width: 0;
@@ -90,9 +92,8 @@ const { business: b } = Astro.props;
   }
 
   .brand-sub {
-    font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.82rem;
+    line-height: 1.25;
     color: var(--muted);
     white-space: nowrap;
   }
@@ -226,7 +227,5 @@ const { business: b } = Astro.props;
     letter-spacing: 0.05em;
   }
 
-  :global([data-brand='rsbarber']) .brand-sub {
-    letter-spacing: 0.16em;
-  }
+
 </style>

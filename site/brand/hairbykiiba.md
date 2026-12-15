@@ -64,3 +64,13 @@ Telefon/SMS 073-643 11 90 (Instagram-bion). Boka via Bokadirekt. E-post saknas.
 
 Öppettider, tjänster och betyg (4,9 av 5, 114 betyg) från Bokadirekt. "11+ års erfarenhet" kommer från
 salongens egen beskrivning. Logotypen är en tillfällig ordbild (K i cirkel).
+## Designreferenser
+
+- **Aram Manoukian Hair Studio** (manoukianstudio.com), färgstol i Amsterdam. Editorial serif med kursiv
+  betoning och återhållsam sans, en stol – en konstnär. *Lånat:* Playfair Display med kursivt accentord,
+  den lugna ivorbottnen och det korta avståndet mellan rubrik och text.
+- **Soli Hair Club** (solihairclub.com), balayage-specialist i London. Tjänstekort med egen bild och
+  förtroendesiffror bredvid bokningsknappen. *Lånat:* betyg, år i yrket och specialitet står i samma rad
+  som bokningsknappen i hero.
+- **Hair By Bee** (bybee.uk), färg och lockar i West London. Kompakt en-sida med galleri "From the chair".
+  *Lånat:* galleriets titel ("Hår från salongsstolen") och det enkla flödet: om, tjänster, galleri, besök.

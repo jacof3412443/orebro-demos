@@ -5,8 +5,13 @@ Fem demosajter för lokala bolag i Örebro, plus en översiktssida. Varje bolag 
 
 ## Grundprinciper
 
+Följer två skills i `.claude/skills/`: `astro-website` (arkitektur och konventioner) och `frontend-design`
+(Anthropics design-skill: distinkt typografi, medvetna val, undvik generiska standardmönster).
+
 - **Innehållet först.** Inga dekorativa effekter, inga rörelser som stör läsningen, inget scroll-trick.
-- **0 kB JavaScript.** Mobilmenyn är en `<details>`. Inga spårskript, inga externa resurser.
+- **0 kB JavaScript.** Mobilmenyn är en `<details>`. Hero-objektet är en radio-grupp med CSS. Inga spårskript, inga externa resurser.
+- **Ett interaktivt objekt per sida.** I hero kan besökaren växla mellan fyra bilder (smaker eller tjänster)
+  med en rad valknappar. Ren CSS: `input[type=radio]` + `:checked ~`. Fungerar med tangentbord och utan skript.
 - **Egna typsnitt och färger per bolag.** Inga "tech"-färger, inga standardtypsnitt. Alla typsnitt är
   självhostade woff2 i `public/fonts/` (latinsk delmängd, `font-display: swap`).
 - **Scoped CSS med custom properties.** Globala tokens i `src/styles/brands.css`, komponenternas egna
@@ -40,6 +45,16 @@ Fem demosajter för lokala bolag i Örebro, plus en översiktssida. Varje bolag 
 
 Skalan ligger i `:root` i `brands.css`: `--step--1` till `--step-1`, rubriker `--h2` och `--h1` med
 `clamp()`. Sektionsavstånd `--section-pad`, innehållsbredd `--container: 1160px`.
+
+## Designval efter frontend-design-skillen
+
+- Rubriker står i ett enda bläck. Accentfärgen används till etiketter, knappar och länkar, inte till ett enskilt ord i rubriken.
+- Etiketter och faktarubriker är skriftspråk i normal skrift, inte versaler med spärrad teckenbredd.
+- Inga mittpunkter mellan ord i etiketter eller kort. Kommatecken och punkter i stället.
+- Inga pilar i knapptext. Ikoner används bara när de betyder något (Instagram, kalender, karta).
+- Radlängd: brödtext högst 36–38rem, ingresser 33–36rem.
+- Knappar har min-höjd 46 px, skugga och tryck-effekt så att de känns klickbara.
+- Sidfoten har ett eget varumärkesblock, tydliga länkkolumner och en lugn demotext.
 
 ## Tillgänglighet
 

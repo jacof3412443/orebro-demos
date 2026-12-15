@@ -19,7 +19,8 @@
   --radius-card: 16px;
   --container: 1160px;
   --gutter: clamp(1.25rem, 4vw, 3rem);
-  --section-pad: clamp(3.5rem, 2.5rem + 4.5vw, 7rem);
+  --section-pad: clamp(3.75rem, 2.5rem + 4.8vw, 7.5rem);
+  --measure: 38rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --t-fast: 0.2s var(--ease);
   --t: 0.5s var(--ease);
@@ -43,9 +44,10 @@
   --display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --body: 'Karla', 'Segoe UI', Arial, sans-serif;
   --display-weight: 600;
-  --display-tracking: -0.015em;
-  --h1-lh: 1.02;
-  --h2-lh: 1.08;
+  --display-tracking: -0.022em;
+  --h1: clamp(2.7rem, 2rem + 3vw, 4.5rem);
+  --h1-lh: 1;
+  --h2-lh: 1.06;
   --radius-img: 22px;
   --radius-card: 20px;
 }
@@ -121,6 +123,7 @@
   --body: 'Barlow', 'Segoe UI', Arial, sans-serif;
   --display-weight: 400;
   --display-tracking: 0.015em;
+  --btn-shadow: 0 12px 24px -16px rgba(0, 0, 0, 0.95);
   --h1: clamp(3.1rem, 2.2rem + 4.6vw, 6rem);
   --h1-lh: 0.94;
   --h2: clamp(2.1rem, 1.5rem + 2.6vw, 3.6rem);
@@ -188,18 +191,11 @@
 /* RS Barber: allt i versaler, tighta rader */
 [data-brand='rsbarber'] h1,
 [data-brand='rsbarber'] h2,
-[data-brand='rsbarber'] h3,
-[data-brand='rsbarber'] .eyebrow {
+[data-brand='rsbarber'] h3 {
   text-transform: uppercase;
 }
 
 /* Salong Drottninggatan: centrerad hero */
-[data-brand='salong'] .hero {
-  grid-template-columns: 1fr;
-  text-align: center;
-  gap: clamp(2.5rem, 4vw, 3.5rem);
-}
-
 [data-brand='salong'] .hero-copy {
   max-width: 52rem;
   margin-inline: auto;
@@ -213,24 +209,25 @@
   justify-content: center;
 }
 
-[data-brand='salong'] .hero-media {
-  aspect-ratio: 16 / 9;
-  max-height: 34rem;
+/* RS Barber: bilden står till vänster och är kvadratisk */
+[data-brand='rsbarber'] .hero-media {
+  aspect-ratio: 1 / 1;
 }
 
-/* Bai Cha: färgad platta bakom porträttet */
-[data-brand='baicha'] .hero-media::before {
-  content: '';
-  position: absolute;
-  inset: auto -1.25rem -1.25rem auto;
-  width: 62%;
-  height: 62%;
-  border-radius: 26px;
-  background: var(--highlight);
-  z-index: -1;
+[data-brand='rsbarber'] .showcase {
+  order: -1;
 }
 
 /* Karsbjer: varm ram runt porträttet */
 [data-brand='karsbjer'] .hero-media {
   box-shadow: 0 0 0 1px var(--line), 0 30px 60px -40px rgba(60, 32, 12, 0.45);
+}
+
+@media (max-width: 900px) {
+  [data-brand='rsbarber'] .showcase {
+    order: 0;
+  }
+  [data-brand='rsbarber'] .hero-media {
+    aspect-ratio: 4 / 3;
+  }
 }

@@ -5,7 +5,7 @@ export const hairbyKiiba: Business = {
   brand: 'hairbykiiba',
   name: 'HairbyKiiba',
   displayName: 'HairbyKiiba',
-  sub: 'Frisör · Örebro',
+  sub: 'Frisör, Örebro',
   category: 'Frisör & hårfärg',
   mark: { kind: 'text', text: 'K', alt: 'HairbyKiiba' },
   seo: {
@@ -27,7 +27,7 @@ export const hairbyKiiba: Business = {
     external: true
   },
   hero: {
-    eyebrow: 'Frisör · Trädgårdsgatan 22B',
+    eyebrow: 'Frisör, Trädgårdsgatan 22B',
     title: 'Färg, balayage och frisyrer i',
     titleAccent: 'Örebro',
     lead:
@@ -36,6 +36,15 @@ export const hairbyKiiba: Business = {
       src: '/images/hairbykiiba/hairbykiiba-1.webp',
       alt: 'Långt blont hår med mjuka nyanser hos HairbyKiiba'
     },
+    showcase: {
+      label: 'Välj tjänst',
+      items: [
+        { label: 'Balayage', src: '/images/hairbykiiba/hairbykiiba-1.webp', alt: 'Långt blont hår med mjuka nyanser efter balayage' },
+        { label: 'Ansiktsramande slingor', src: '/images/hairbykiiba/hairbykiiba-7.webp', alt: 'Ansiktsramande slingor i långt blont hår' },
+        { label: 'Ljust & rakt', src: '/images/hairbykiiba/hairbykiiba-2.webp', alt: 'Ljust, rakt hår färgat hos HairbyKiiba' },
+        { label: 'Kort bob', src: '/images/hairbykiiba/hairbykiiba-6.webp', alt: 'Kort blont bobfrisyr' }
+      ]
+    },
     primary: {
       label: 'Boka din tid',
       href: 'https://www.bokadirekt.se/places/hairbykiiba-132437',
@@ -43,7 +52,7 @@ export const hairbyKiiba: Business = {
       primary: true,
       external: true
     },
-    secondary: { label: 'Se färgjobben', href: '#galleri', icon: 'arrow' },
+    secondary: { label: 'Se färgjobben', href: '#galleri' },
     badges: [
       { strong: '4,9 av 5', label: '114 betyg på Bokadirekt' },
       { strong: '11+ år', label: 'Erfarenhet som frisör' },
@@ -174,6 +183,6 @@ export const hairbyKiiba: Business = {
   overview: {
     summary:
       'Frisör med fokus på färg och balayage, verksam hos FRISÖR&CO. Aktivt Instagram med inlägg 15 december 2026.',
-    proof: 'Bio länkar endast till Bokadirekt · hairbykiiba.se ej registrerad'
+    proof: 'Bion länkar bara till Bokadirekt. hairbykiiba.se är inte registrerad.'
   }
 };

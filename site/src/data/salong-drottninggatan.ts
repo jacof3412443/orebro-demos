@@ -5,7 +5,7 @@ export const salongDrottninggatan: Business = {
   brand: 'salong',
   name: 'Salong Drottninggatan',
   displayName: 'Salong Drottninggatan',
-  sub: 'Barbershop · Örebro',
+  sub: 'Barbershop, Örebro',
   category: 'Barbershop & frisör',
   mark: { kind: 'text', text: 'SD', alt: 'Salong Drottninggatan' },
   seo: {
@@ -27,7 +27,7 @@ export const salongDrottninggatan: Business = {
     external: true
   },
   hero: {
-    eyebrow: 'Barbershop · Drottninggatan 21',
+    eyebrow: 'Barbershop, Drottninggatan 21',
     title: 'Barbershop mitt på',
     titleAccent: 'Drottninggatan',
     lead:
@@ -36,6 +36,15 @@ export const salongDrottninggatan: Business = {
       src: '/images/salongdrottninggatan/salong-3.webp',
       alt: 'Herrklippning med ljust hår stylat uppåt hos Salong Drottninggatan'
     },
+    showcase: {
+      label: 'Välj tjänst',
+      items: [
+        { label: 'Herrklippning', src: '/images/salongdrottninggatan/salong-3.webp', alt: 'Herrklippning med ljust hår stylat uppåt' },
+        { label: 'Maskinklippning', src: '/images/salongdrottninggatan/salong-5.webp', alt: 'Klippning med maskin bakifrån' },
+        { label: 'Klassisk herrklippning', src: '/images/salongdrottninggatan/salong-4.webp', alt: 'Svartvit bild av herrklippning med volym' },
+        { label: 'Fade & skägg', src: '/images/salongdrottninggatan/salong-6.webp', alt: 'Fade och skäggstyling' }
+      ]
+    },
     primary: {
       label: 'Boka stolen',
       href: 'https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295',
@@ -43,7 +52,7 @@ export const salongDrottninggatan: Business = {
       primary: true,
       external: true
     },
-    secondary: { label: 'Se priser', href: '#tjanster', icon: 'arrow' },
+    secondary: { label: 'Se priser', href: '#tjanster' },
     badges: [
       { strong: '4,8 av 5', label: '391 betyg på Bokadirekt' },
       { strong: 'Drottninggatan 21', label: 'Mitt i centrala Örebro' },
@@ -203,6 +212,6 @@ export const salongDrottninggatan: Business = {
   overview: {
     summary:
       'Barbershop och frisör på Drottninggatan med herrklippning, skinfade och skägg. Aktivt Instagram med inlägg 27 november 2026.',
-    proof: 'Bio länkar endast till Bokadirekt · salongdrottninggatan.se ej registrerad'
+    proof: 'Bion länkar bara till Bokadirekt. salongdrottninggatan.se är inte registrerad.'
   }
 };

@@ -1,7 +1,7 @@
 ---
 import type { Business } from '../data/types';
-import { url } from '../utils/url';
 import Button from './Button.astro';
+import Showcase from './Showcase.astro';
 
 interface Props {
   business: Business;
@@ -31,29 +31,20 @@ const h = b.hero;
       </ul>
     </div>
 
-    <figure class="hero-media photo">
-      <img
-        src={url(h.image.src)}
-        alt={h.image.alt}
-        width="640"
-        height="640"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </figure>
+    <Showcase business={b} />
   </div>
 </section>
 
 <style>
   .hero {
     position: relative;
-    padding-block: clamp(1.75rem, 1rem + 3.5vw, 4.25rem) clamp(2.75rem, 2rem + 4vw, 5.5rem);
+    padding-block: clamp(1.75rem, 1rem + 3.5vw, 4rem) clamp(2.75rem, 2rem + 4vw, 5.5rem);
     overflow: hidden;
   }
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(2rem, 4vw, 4.75rem);
     align-items: center;
   }
@@ -65,25 +56,25 @@ const h = b.hero;
   }
 
   h1 {
-    margin-top: 1rem;
+    margin-top: 1.1rem;
   }
 
   .hero-lead {
-    margin-top: 1.35rem;
-    max-width: 34rem;
+    margin-top: 1.4rem;
+    max-width: 33rem;
   }
 
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.9rem;
+    margin-top: 2rem;
   }
 
   .badges {
     list-style: none;
     padding: 1.35rem 0 0;
-    margin-top: 2.1rem;
+    margin-top: 2.25rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem 2.5rem;
@@ -110,30 +101,6 @@ const h = b.hero;
     color: var(--muted);
   }
 
-  .hero-media {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    max-height: 36rem;
-    z-index: 0;
-  }
-
-  .hero-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  :global([data-brand='rsbarber']) .hero-media {
-    aspect-ratio: 1 / 1;
-    order: -1;
-  }
-
-  :global([data-brand='rsbarber']) .badges strong {
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-  }
-
   :global([data-brand='salong']) .hero-lead {
     margin-inline: auto;
   }
@@ -141,18 +108,7 @@ const h = b.hero;
   @media (max-width: 900px) {
     .hero-grid {
       grid-template-columns: 1fr;
-      gap: 2.25rem;
-    }
-
-    .hero-media,
-    :global([data-brand='rsbarber']) .hero-media {
-      order: 0;
-      aspect-ratio: 4 / 3;
-      max-height: 26rem;
-    }
-
-    :global([data-brand='salong']) .hero-media {
-      aspect-ratio: 16 / 10;
+      gap: 2rem;
     }
 
     :global([data-brand='salong']) .hero-copy {

@@ -30,6 +30,12 @@ export interface GalleryItem {
   caption: string;
 }
 
+export interface ShowcaseItem {
+  label: string;
+  src: string;
+  alt: string;
+}
+
 export interface HoursRow {
   day: string;
   time: string;
@@ -58,6 +64,7 @@ export interface Business {
     titleAccent: string;
     lead: string;
     image: { src: string; alt: string };
+    showcase: { label: string; items: ShowcaseItem[] };
     primary: Action;
     secondary: Action;
     badges: Badge[];

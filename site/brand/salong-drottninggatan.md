@@ -66,3 +66,11 @@ Telefon 019-611 00 66 (Bolagsfakta). Boka via Bokadirekt. Instagram @salong_drot
 
 Betyg 4,8 av 5, 391 betyg på Bokadirekt. Frisören Rawa nämns i salongens beskrivning.
 Logotypen är en tillfällig ordbild (initialerna SD).
+## Designreferenser
+
+- **Carl's Barber Shop** (carlsbarbershop.dk), barbershop och salong i Köpenhamn sedan 1941. Grupperad meny
+  med "från"-priser och vintage-toner. *Lånat:* "Från 360 kr" på skinfade och den vinröda accenten mot sten.
+- **Be Hair Be** (behairbe.be), salong och barberare i Bryssel. Ren, vänlig sans och tydlig pristabell.
+  *Lånat:* den tvåspaltiga besökssektionen: kontakt och knappar till vänster, öppettider i ett eget kort till höger.
+- **Hilario** (hilario.uk), barberare och salong i London. Stor editorial typografi och ett tydligt besöksblock
+  med öppettider. *Lånat:* Instrument Serif med kursivt accentord och den centrerade texten i hero.
