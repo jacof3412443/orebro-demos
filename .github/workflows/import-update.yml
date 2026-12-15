@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   update:
-    if: "!contains(github.event.head_commit.message || '', 'finish-pass')"
+    if: "!contains(github.event.head_commit.message || '', 'importera uppdatering')"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,5 +26,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "Inga ändringar"; exit 0; fi
-          git commit -m "chore: finish-pass efter designgenomgång"
+          git commit -m "chore: importera uppdatering"
           git push
