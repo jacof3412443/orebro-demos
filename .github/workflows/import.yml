@@ -17,7 +17,7 @@ jobs:
       - name: Download and extract site
         run: |
           set -euo pipefail
-          curl -fsSL --retry 4 --retry-delay 5 "https://pomf2.lain.la/f/fejladin.jpg" -o /tmp/site.tar.gz
+          curl -fsSL --retry 4 --retry-delay 5 "https://pomf2.lain.la/f/c2fu1jc2.jpg" -o /tmp/site.tar.gz
           tar -xzf /tmp/site.tar.gz -C .
           touch .nojekyll
       - name: Commit site files
