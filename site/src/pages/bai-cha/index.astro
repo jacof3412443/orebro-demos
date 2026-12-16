@@ -183,8 +183,8 @@ const photos = [
               <h3>Några drycker</h3>
               <ul>
                 {
-                  drinks.map((name, index) => (
-                    <li class={`drink drink-${index + 1}`}>
+                  drinks.map((name) => (
+                    <li class="drink">
                       <span class="drink-name">{name}</span>
                     </li>
                   ))
@@ -309,7 +309,7 @@ const photos = [
     --ink: #0d1b15;
     --mint: #a8f0c2;
     --mango: #f6b94a;
-    --taro: #b69be6;
+    --coral: #e8835c;
     --cream: #f7f2e8;
     --muted: #c7d5ca;
     --step-0: 1.0625rem;
@@ -538,8 +538,8 @@ const photos = [
   }
 
   .button-dark:hover {
-    background: var(--taro);
-    border-color: var(--taro);
+    background: var(--coral);
+    border-color: var(--coral);
     color: var(--ink);
   }
 
@@ -585,7 +585,7 @@ const photos = [
     content: '';
     position: absolute;
     inset: 1rem -1rem -1rem 1rem;
-    background: var(--taro);
+    background: var(--coral);
     z-index: 0;
   }
 
@@ -656,26 +656,13 @@ const photos = [
   }
 
   .drink {
-    padding: 0.85rem 0.9rem;
+    padding: 0.9rem 0;
     border-bottom: 1px solid #c9c2b2;
-    border-left: 8px solid var(--mint);
-  }
-
-  .drink-2 {
-    border-left-color: var(--mango);
-  }
-
-  .drink-3 {
-    border-left-color: var(--taro);
-  }
-
-  .drink-4 {
-    border-left-color: var(--ink);
   }
 
   .drink-name {
     font-family: 'Baloo 2', sans-serif;
-    font-size: 1.35rem;
+    font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.1;
   }
@@ -737,7 +724,7 @@ const photos = [
   }
 
   .about {
-    background: var(--taro);
+    background: var(--coral);
     color: var(--ink);
     padding-block: var(--space-2xl);
   }

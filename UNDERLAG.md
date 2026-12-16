@@ -105,7 +105,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 8. **Text:** Texterna är skrivna utifrån offentliga källor och innehåller inga påhittade priser, tider, telefonnummer, omdömen eller logotyper. Läs igenom formuleringar innan de visas för bolagen.
 9. **Publicering:** Sidorna ligger på GitHub Pages (repo `jacof3412443/orebro-demos`) eftersom Freebuff Sites-kvoten för publicerade sajter var full (20/20). Sidorna har `noindex, nofollow` och är avsedda som demos, inte som skarp produktionssajt.
 10. **E-post:** Saknas för alla fem och visas inte på sidorna.
-11. **Slop Score:** Kafé Karsbjer mättes efter ombyggnaden 16 december 2026 till 0 av 100 ("Handmade", "No trace of AI"). Antiwebslop kräver inloggning för fler mätningar. De andra fyra sidorna är granskade för hand mot samma sju kategorier, se `tools/slopscore-granskning.md`. Alvin mäter alla fem efter första publiceringen.
+11. **Slop Score:** Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 % och Salong Drottninggatan 0 % (alla "Handmade", "No trace of AI"). Bai Cha fick 11 % och RS Barber 4 %. Tecknen på Bai Cha (lila och färgade kantstreck) och RS Barber (dim grå text och färgade kantstreck) är åtgärdade. Mät om dessa två och översikten när Anti Web Slop-kvoten fylls på. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontroller
 
@@ -116,7 +116,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - Mobil 390 px och 360 px, både lokalt och live: inga brutna bilder och ingen horisontell överflytning.
 - Alla sex OG-bilder och alla tolv typsnittsfiler laddar på live-sajten. Alla interna ankare finns.
 - Alla bilder har alt, width och height. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
-- Slop Score för Kafé Karsbjer efter ombyggnaden: 0 av 100 ("Handmade"). Se `tools/slopscore-granskning.md`.
+- Slop Score (Alvins mätning 16 december 2026): Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %. Bai Cha och RS Barber är åtgärdade efter mätningen. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontakt med bolagen
 

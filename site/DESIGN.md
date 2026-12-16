@@ -19,7 +19,7 @@ Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Varje s
 | Sida | Typsnitt (rubrik / text) | Palett | Ordning |
 | --- | --- | --- | --- |
 | Kafé Karsbjer | Bree Serif / Karla | Linne `#f3ede2`, mörk roster `#2d1c12`, lingonröd `#9a3324`, smörgul `#d9a441` | Hero → Det finns i disken → Från bagarstugan → Hitta hit → Om Karsbjer |
-| Bai Cha | Baloo 2 / Asap | Nästan svart grönt `#0d1b15`, mint `#a8f0c2`, mango `#f6b94a`, taro `#b69be6`, varm vit `#f7f2e8` | Hero → Drycker på Foodora → Sött i flödet → Om Bai Cha → Hitta hit |
+| Bai Cha | Baloo 2 / Asap | Nästan svart grönt `#0d1b15`, mint `#a8f0c2`, mango `#f6b94a`, korall `#e8835c`, varm vit `#f7f2e8` | Hero → Drycker på Foodora → Sött i flödet → Om Bai Cha → Hitta hit |
 | HairbyKiiba | Bodoni Moda / Jost | Ljus sten `#efedea`, espresso `#231b17`, taupe `#8d6f5b`, pudrig rosabeige `#d9c1b6` | Hero → Priser och tider → Om Kiiba → Lookbook → Hitta hit och boka |
 | RS Barber | Big Shoulders Display / IBM Plex Sans | Kolsvart `#131211`, varm vit `#f2eee5`, signalröd `#c8462d`, mörkgrå `#2a2825` | Hero med pristavla → Från stolen → Om RS Barber → Hitta hit och boka |
 | Salong Drottninggatan | Rokkitt / Cabin | Skyltsvart `#171614`, papper `#f5f1e8`, buttergul `#e3d3a3`, gatstensgrå `#6e6b63` | Hero → Priser → Från stolen → Hitta hit |

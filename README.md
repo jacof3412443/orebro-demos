@@ -34,6 +34,7 @@ site/                      Astro-projektet
 tools/fakta-kontroll.mjs   fakta- och innehållskontroll av byggd sajt
 tools/fetch-fonts.mjs      hämtar självhostade typsnitt
 tools/slopscore-granskning.md   Slop Score och egen granskning
+STATUS.md                  kort status: ändringar och kvar
 UNDERLAG.md                källor och uppgifter per bolag
 ```
 
@@ -70,4 +71,4 @@ Innehållet ändras i respektive sida under `site/src/pages/`, inte i någon gem
 
 ## Slop Score
 
-Kafé Karsbjer mättes efter ombyggnaden till 0 av 100 ("Handmade", "No trace of AI") på Anti Web Slop. Övriga fyra är granskade för hand mot samma kategorier. Resultat och granskning finns i `tools/slopscore-granskning.md` och `tools/slopscore-karsbjer.png`.
+Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 %, Salong Drottninggatan 0 %, Bai Cha 11 % och RS Barber 4 %. Alla ligger i bandet "Handmade". Tecknen på Bai Cha och RS Barber är åtgärdade och ska mätas om. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.

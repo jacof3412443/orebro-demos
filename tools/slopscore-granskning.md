@@ -2,6 +2,22 @@
 
 Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/granskade efter ombyggnaden.
 
+## Resultat efter Alvins mätning 23:35–23:45
+
+| Sida | Slop Score | Band | Tecken |
+| --- | --- | --- | --- |
+| Kafé Karsbjer | 0 % | Handmade | Inga |
+| Bai Cha | 11 % | Handmade | AI purple, Cards with a colored stripe |
+| HairbyKiiba | 0 % | Handmade | Inga |
+| RS Barber | 4 % | Handmade | Dark mode with dim gray text, Cards with a colored stripe |
+| Salong Drottninggatan | 0 % | Handmade | Inga |
+| Översikten `/` | Inte mätt | – | – |
+
+## Åtgärder efter mätningen
+
+- **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.
+- **RS Barber:** Sekundärtexten är ändrad från `#b9b2a6` till `#e6e0d4`. Den röda ramen runt pristavlan och de röda toppstrecken på betygsblocket och öppettidsrutan är borttagna. Pristavlan och öppettiderna är kvar som grå ytor med stor typ.
+
 ## Anti Web Slop: Kafé Karsbjer
 
 - URL: https://jacof3412443.github.io/orebro-demos/kafe-karsbjer/
@@ -20,9 +36,9 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 
 - **Fingerprints:** Egen favicon, egen title och description, inga byggverktygsmärken, inga `#`-länkar.
 - **Type:** Baloo 2 för rubriker och Asap för brödtext. Inget Inter. Egna storlekar och avstånd.
-- **Color:** Nästan svart grönt, mint, mango, taro och varm vit. Inga gradienter, glöder eller blobbar. Kontrast kontrollerad med axe.
-- **Layout:** Asymmetrisk hero, lista i två kolumner för kategorier och drycker, fotogrid, taro-färgat om-parti. Inte tre likadana kort eller allt centrerat.
-- **Components:** Inga ikonrutor, inga rundade hörn, en huvudknapp per skärm och textlänkar som sekundära val.
+- **Color:** Nästan svart grönt, mint, mango, korall och varm vit. Taro-lila är utbytt mot korall efter mätningen. Inga gradienter, glöder eller blobbar. Kontrast kontrollerad med axe.
+- **Layout:** Asymmetrisk hero, lista i två kolumner för kategorier och drycker, fotogrid, korallfärgat om-parti. Inte tre likadana kort eller allt centrerat.
+- **Components:** Inga ikonrutor, inga rundade hörn, inga färgade kantstreck på dryckeslistan. En huvudknapp per skärm och textlänkar som sekundära val.
 - **Copy:** Adress, plan 3, tider, kända drycker och betyg med källa. Inga AI-fraser, emojis eller utropstecken. "Du hittar oss" ändrat till "Caféet ligger" så att sidan inte använder första person plural.
 - **Images:** Riktiga foton av drycker, neonskylten och koppen.
 
@@ -40,9 +56,9 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 
 - **Fingerprints:** Egen favicon, egen title och description, bolagets logotyp.
 - **Type:** Big Shoulders Display för rubriker och IBM Plex Sans för brödtext. Egna storlekar.
-- **Color:** Kolsvart, varm vit och signalröd. Inga gradienter eller glöder.
+- **Color:** Kolsvart, varm vit och signalröd. Sekundärtexten är ljus `#e6e0d4` efter mätningen. Inga gradienter eller glöder.
 - **Layout:** Hero med pristavla, bildgalleri, om-del med logotyp och betyg, bokningsdel med öppettider. Inte tre kort.
-- **Components:** Inga ikonrutor, inga rundade hörn. En huvudknapp per skärm, textlänkar vid sidan.
+- **Components:** Inga ikonrutor, inga rundade hörn, inga färgade kantstreck på pristavla, betyg eller öppettider. En huvudknapp per skärm, textlänkar vid sidan.
 - **Copy:** Klippning 250 kr, klippning med skägg 300 kr, alla dagar 10–20, betyg med källor. Floskeln "med känsla för form och detaljer" är borttagen.
 - **Images:** Riktiga foton från stolen, fasaden och logotypen.
 
