@@ -1,0 +1,37 @@
+name: Import update
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/import-update.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download and unpack
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/site-upload.tgz "https://pomf2.lain.la/f/jgvs4znm.tgz"
+          echo "12d929a21c7051ff9b193f4741713f632cd700ac  /tmp/site-upload.tgz" | sha256sum -c -
+          rm -rf site tools README.md UNDERLAG.md STATUS.md
+          tar -xzf /tmp/site-upload.tgz -C .
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: förbättringsrunda 5"
+            git push origin HEAD:main
+          fi
