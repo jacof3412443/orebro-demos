@@ -91,7 +91,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - **HairbyKiiba:** Bolagets egna logotypfiler `hairbykiiba-dark.webp` och `hairbykiiba-light.webp` från Bokadirekt. Foton från Instagram och Bokadirekt.
 - **RS Barber:** Bolagets egna logotypfiler `rs-barber-light.webp` och `rs-barber-dark.webp` från Bokadirekt. Foton från Instagram och Bokadirekt. Några galleribilder är lågupplösta.
 - **Salong Drottninggatan:** Logotypen är ett utsnitt av butiksskylten från fasadfotot `hero.webp`, sparat som `salong-skylt.webp`. Foton från Instagram och Bokadirekt. Produktbilden är beskuren till övre hyllan för att undvika en äldre kampanjskylt.
-- **OG-bilder:** Sex stycken 1200×630 i `site/public/og/` (fem bolag och översikten). De är gjorda med respektive sidans typsnitt, färger och foton.
+- **OG-bilder:** Sju stycken 1200×630 i `site/public/og/` (fem bolag, översikten och 404). De fem bolagsbilderna och översikten är gjorda med respektive sidans typsnitt, färger och foton. 404 har en egen enkel mörk bild.
 
 ## Vad Alvin bör granska innan sidorna visas
 
@@ -114,7 +114,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes. 0 fel.
 - axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla sex sidor, både lokalt och live: 0 fel.
 - Mobil 390 px och 360 px, både lokalt och live: inga brutna bilder och ingen horisontell överflytning.
-- Alla sex OG-bilder och alla tolv typsnittsfiler laddar på live-sajten. Alla interna ankare finns.
+- Alla sju OG-bilder svarar 200 och alla tio typsnittsfiler laddar på live-sajten. Alla interna ankare finns.
 - Alla bilder har alt, width och height. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
 - Slop Score (Alvins mätning 16 december 2026): Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %. Bai Cha och RS Barber är åtgärdade efter mätningen. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 

@@ -17,6 +17,7 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.
 - **RS Barber:** Sekundärtexten är ändrad från `#b9b2a6` till `#e6e0d4`. Den röda ramen runt pristavlan och de röda toppstrecken på betygsblocket och öppettidsrutan är borttagna. Pristavlan och öppettiderna är kvar som grå ytor med stor typ.
+- **Runda 5:** Fokusringar med kontrast, 44×44-träffytor, bildtexter under alla bilder i Bai Chas och HairbyKiibas rutnät, egen 404-OG, en IBM Plex-fil för 400–600 och copy städad mot `UNDERLAG.md`. Se `STATUS.md`.
 
 ## Anti Web Slop: Kafé Karsbjer
 
@@ -79,5 +80,5 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 - `node tools/fakta-kontroll.mjs`: 0 fel.
 - axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla sex live-sidor: 0 fel.
 - Mobil 390 px och 360 px live: ingen horisontell överflytning, inga brutna bilder.
-- Alla interna ankare finns. Alla sex OG-bilder och alla tolv typsnittsfiler laddar.
+- Alla interna ankare finns. Alla sju OG-bilder svarar 200 och alla tio typsnittsfiler laddar.
 - Externa länkar: Instagram, Bokadirekt och Google Maps svarar. Foodora svarar 403 mot curl men länken är densamma som används i `UNDERLAG.md`.
