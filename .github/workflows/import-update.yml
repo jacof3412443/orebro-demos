@@ -20,7 +20,7 @@ jobs:
         run: |
           set -euo pipefail
           curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/site-upload.tgz "https://pomf2.lain.la/f/jgvs4znm.tgz"
-          echo "12d929a21c7051ff9b193f4741713f632cd700ac  /tmp/site-upload.tgz" | sha256sum -c -
+          echo "0bb543600c226e9c469098706f06fe5506366acbe69f81c62203768791c32cf3  /tmp/site-upload.tgz" | sha256sum -c -
           rm -rf site tools README.md UNDERLAG.md STATUS.md
           tar -xzf /tmp/site-upload.tgz -C .
       - name: Commit and push
