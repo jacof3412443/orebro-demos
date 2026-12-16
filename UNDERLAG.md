@@ -1,7 +1,6 @@
 # Underlag: fem demosidor för lokala bolag i Örebro
 
-Framtaget 15 december 2026 som säljunderlag till Alvin. Inget är skickat till eller visat för bolagen.
-Sidorna är märkta med `noindex, nofollow`.
+Framtaget 15 december 2026 och uppdaterat 16 december 2026 som säljunderlag till Alvin. Inget är skickat till eller visat för bolagen. Sidorna är märkta med `noindex, nofollow`.
 
 ## Publika länkar
 
@@ -12,49 +11,65 @@ Sidorna är märkta med `noindex, nofollow`.
 - RS Barber: https://jacof3412443.github.io/orebro-demos/rs-barber/
 - Salong Drottninggatan: https://jacof3412443.github.io/orebro-demos/salong-drottninggatan/
 
-Sidorna är byggda med Astro på den öppna mallen Chalet (MIT, se `site/LICENSE-CHALET.txt`). Källkod och lokala bilder finns i `site/`. Bygg med `cd site && npm ci && npm run build`. Kör `node tools/fakta-kontroll.mjs` för att kontrollera innehåll, länkar och basadresser i den byggda sajten (`site/dist`).
+## Teknisk översikt
+
+Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall, inga gemensamma sektioner, kort, knappar, sidhuvud eller sidfötter. Översikten `/` är en enkel förteckning och `404.html` är en enkel svensk sida.
+
+- Källkod och lokala bilder finns i `site/`.
+- Bygg med `cd site && npm ci && npm run build`.
+- Kontrollera typ med `cd site && npm run check`.
+- Kör `node tools/fakta-kontroll.mjs` från `orebro-demos/` för att kontrollera fakta, noindex, basadresser, interna ankare, länkar, OG-bilder, sidfot och förbjudna ord i den byggda sajten (`site/dist`).
+- Typsnitt hämtas med `node tools/fetch-fonts.mjs` och sparas självhostade i `site/public/fonts/`.
+- OG-bilder ligger i `site/public/og/` och är 1200×630.
+- Sidorna har ingen JavaScript utöver JSON-LD och gör inga externa anrop.
+- Sidfoten innehåller bara raden: "Demoversion. Uppgifterna är hämtade från publika källor, december 2026."
 
 ## Bolagen
 
 ### 1. Kafé Karsbjer
-- **Kategori:** Kafé och hantverksbageri, Wadköping.
+- **Kategori:** Kafé och bagarstuga, Wadköping.
 - **Instagram:** @kafe_karsbjer – senaste inlägg 13 december 2026.
 - **Varför ingen hemsida hittad:** Instagram-bion innehåller ingen hemsidelänk. Google Maps anger Instagram som webbplats. `kafekarsbjer.se`, `kafekarsbjer.com` och `karsbjer.se` saknar A- och NS-poster (tecken på att de inte är registrerade/aktiva). Inga träffar på egen sajt i sökning.
 - **Adress:** Bertil Waldéns gata 1A, 702 15 Örebro (Wadköping).
-- **Öppettider:** Tis–sön 10–16, måndag stängt. Källa: Instagram-bio och Google Maps.
-- **Kontakt:** 072-157 48 73 (Google Maps). E-post saknas.
-- **Betyg:** 4,7/5 (18 omdömen, Google Maps).
+- **Öppettider:** Tis–sön 10–16, måndag stängt. Källa: Instagram-bio och Google Maps. Behöver bekräftas av ägaren.
+- **Kontakt:** 072-157 48 73 (Google Maps). E-post saknas. Behöver bekräftas av ägaren.
+- **Betyg:** 4,7/5 (18 omdömen, Google Maps). Länk till Google Maps finns på sidan.
+- **Utbud:** Bullar, wienerbröd, kondisbitar, bakelser, smörgåsar, smörgåstårta och kaffe från Pennybridge Roasters. Inga priser är publicerade. Sidan visar kända varor utan priser och skriver att priser står i disken.
 - **Källor:** Instagram, Google Maps, Visit Örebro (Pennybridge Roasters, kanelbullar, pain au chocolat).
 
 ### 2. Bai Cha
 - **Kategori:** Bubble tea-café.
 - **Instagram:** @baicha.orebro – senaste inlägg 29 oktober 2026. Bio: "The first bubble tea café in Örebro 🧋 EST. 2020".
 - **Varför ingen hemsida hittad:** Ingen hemsidelänk i bion. Google Maps länkar till Facebook, inte till en egen sajt. `baicha.se` och `baichaorebro.se` saknar A- och NS-poster. Inga träffar på egen sajt i sökning.
-- **Adress:** Drottninggatan 27, 702 23 Örebro.
-- **Öppettider:** Mån–fre 10–19, lör 10–17, sön 11–17. Källa: Google Maps och vagenochkramaren.se. Foodora visar avvikande tider – behöver bekräftas.
-- **Kontakt:** 073-646 25 38 (Foodora, Bubble Bee AB). E-post saknas.
-- **Betyg:** 4,2/5 (169 omdömen, Google Maps).
-- **Källor:** Instagram, Google Maps, vagenochkramaren.se, Foodora.
+- **Adress:** Drottninggatan 27, 702 23 Örebro, plan 3 i Krämaren.
+- **Öppettider:** Mån–fre 10–19, lör 10–17, sön 11–17. Källa: Google Maps, Krämaren och Vågen & Krämaren. Foodora visar avvikande tider (mån–fre 11:30–18:30, lör 11:30–16:30, sön 12:00–16:30). Behöver bekräftas av ägaren.
+- **Kontakt:** 073-646 25 38 (Foodora, Bubble Bee AB). E-post saknas. Behöver bekräftas av ägaren.
+- **Betyg:** 4,2/5 (169 omdömen, Google Maps). Länk till Google Maps finns på sidan.
+- **Foodora:** https://www.foodora.se/restaurant/futx/bai-cha. Kategorier på Foodora: Milk & Tea, Boba Flavored, Hot Drinks, Ice Tea, Laktosfritt, Lemonade och Snacks. Kända drycker från Foodora: Matcha Cheese, Boba Milk Tea, Crème Brûlée och Mango. Foodora visar leveranspriser (bland annat Boba Milk Tea 79 kr, Crème Brûlée 75 kr, Mango 75 kr, Matcha Cheese 85 kr och Pocky 35 kr; spann 29–85 kr). Dessa priser visas inte på sidan. Sidan länkar till Foodora och skriver att leveranspriser gäller där och att butikens priser gäller i butiken.
+- **Källor:** Instagram, Google Maps, Krämaren, Vågen & Krämaren, Foodora.
 
 ### 3. HairbyKiiba
 - **Kategori:** Frisör, färg och balayage. Verksam hos FRISÖR&CO.
 - **Instagram:** @hairbykiiba – inlägg 15 december 2026.
 - **Varför ingen hemsida hittad:** Bion länkar endast till Bokadirekt, ingen egen sajt. `hairbykiiba.se` och `hairbykiiba.com` saknar A- och NS-poster. Inga träffar på egen sajt i sökning.
-- **Adress:** Trädgårdsgatan 22B, 702 12 Örebro.
-- **Öppettider:** Mån–tors 10–17, fre 10–18, lör 12–18 (helger endast efter överenskommelse), sön stängt. Källa: Bokadirekt.
-- **Kontakt:** 073-643 11 90 (SMS, Instagram-bio). Bokning via Bokadirekt: https://www.bokadirekt.se/places/hairbykiiba-132437
-- **Betyg:** 4,9/5 (114 betyg, Bokadirekt).
+- **Adress:** Trädgårdsgatan 22B, 702 12 Örebro, inne hos FRISÖR&CO.
+- **Öppettider:** Mån–tors 10–17, fre 10–18, lör 12–18 (endast efter överenskommelse), sön stängt. Källa: Bokadirekt. Behöver bekräftas av ägaren.
+- **Kontakt:** 073-643 11 90 (SMS, Instagram-bio). Bokning via Bokadirekt: https://www.bokadirekt.se/places/hairbykiiba-132437. Behöver bekräftas av ägaren.
+- **Betyg:** 4,9/5 (114 betyg, Bokadirekt). Länk till Bokadirekt finns på sidan.
+- **Priser (Bokadirekt):** Klippning herr 600 kr, klippning dam från 600 kr, klippning barn 450 kr, lugg från 250 kr, skäggtrim 150 kr, bottenfärg 1 410 kr, slingor långt hår 2 380 kr, balayage långt hår 3 200 kr, keratinextensions 1 500–3 200 kr, brud från 1 800 kr. Sju kampanjpriser finns på Bokadirekt till 31 december 2026. Behöver bekräftas av ägaren.
+- **Citat:** "Min styrka ligger i färgbehandlingar, särskilt balayage-tekniker" (Kiiba, från salongens beskrivning).
 - **Källor:** Instagram, Bokadirekt.
 
 ### 4. RS Barber
 - **Kategori:** Barbershop.
 - **Instagram:** @rsbarber.1 – senaste inlägg 14 november 2026.
 - **Varför ingen hemsida hittad:** Bion länkar endast till Bokadirekt. `rsbarber.se` saknar A- och NS-poster. `rsbarber.com` finns men har NS utan A-post och tillhör inte bolaget (annan part). Inga träffar på egen sajt i sökning.
-- **Adress:** Jakobsgatan 23B, 703 54 Örebro.
-- **Öppettider:** Alla dagar 10–20. Källa: Bokadirekt.
-- **Priser (Bokadirekt):** Klippning 250 kr, klippning + skägg 300 kr.
-- **Kontakt:** 070-047 62 36 (Google Maps). Bokning via Bokadirekt.
-- **Betyg:** 5,0/5 (226 betyg, Bokadirekt).
+- **Adress:** Jakobsgatan 23B, 703 54 Örebro. Bokadirekt skriver Jakobsgatan 23, Google Maps skriver 23B. Sidan använder 23B. Behöver bekräftas av ägaren.
+- **Öppettider:** Alla dagar 10–20. Källa: Bokadirekt och Google Maps. Behöver bekräftas av ägaren.
+- **Priser (Bokadirekt):** Klippning 250 kr (30 min), klippning + skägg 300 kr (30 min). Skäggtrim och rakning finns men pris är inte publicerat. Sidan skriver att pris lämnas vid bokning. Behöver bekräftas av ägaren.
+- **Kontakt:** 070-047 62 36 (Google Maps). Bokning via Bokadirekt: https://www.bokadirekt.se/places/rs-barber-134476. Behöver bekräftas av ägaren.
+- **Betyg:** 5,0/5 (226 betyg, Bokadirekt) och 5,0/5 (35 omdömen, Google Maps). Länkar finns på sidan.
+- **Erfarenhet:** Över sex års erfarenhet i branschen enligt Bokadirekt.
 - **Källor:** Instagram, Bokadirekt, Google Maps.
 
 ### 5. Salong Drottninggatan
@@ -62,32 +77,44 @@ Sidorna är byggda med Astro på den öppna mallen Chalet (MIT, se `site/LICENSE
 - **Instagram:** @salong_drottninggatan – senaste inlägg 27 november 2026.
 - **Varför ingen hemsida hittad:** Bion innehåller en trasig/dubblerad Bokadirekt-URL, ingen egen sajt. `salongdrottninggatan.se` saknar A- och NS-poster. `salongdrottninggatan.com` har NS men ingen A-post. Inga träffar på egen sajt i sökning.
 - **Adress:** Drottninggatan 21, 702 10 Örebro.
-- **Öppettider:** Mån–fre 10–18, lör 10–16, sön stängt. Källa: Bokadirekt.
-- **Priser (Bokadirekt):** Herrklippning/styling 360 kr, skinfade från 360 kr, skäggtrimning 290 kr, klippning + skägg 590 kr, pensionärer 300 kr, studenter/ungdomar 340 kr.
-- **Kontakt:** 019-611 00 66 (Bolagsfakta). Bokning via Bokadirekt.
-- **Betyg:** 4,8/5 (391 betyg, Bokadirekt).
-- **Källor:** Instagram, Bokadirekt, Bolagsfakta.
+- **Öppettider:** Mån–fre 10–18, lör 10–16, sön stängt. Källa: Bokadirekt. Google Maps anger lördag 10–15. Behöver bekräftas av ägaren.
+- **Priser (Bokadirekt):** Herrklippning 360 kr, pensionär 300 kr, student/ungdom 340 kr, skäggtrimning 290 kr, klippning med skägg 590 kr, barn till 12 år 300 kr, maskinklippning 250 kr, skinfade från 360 kr, herrklippning extra långt 450 kr, klippning med skägg pensionär 490 kr. Behöver bekräftas av ägaren.
+- **Kontakt:** 019-611 00 66 (Bolagsfakta). Bokning via Bokadirekt: https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295. Behöver bekräftas av ägaren.
+- **Betyg:** 4,8/5 (391 betyg, Bokadirekt) och 4,5/5 (48 omdömen, Google Maps). Sidan visar Bokadirekt-betyget med länk.
+- **Frisör:** Rawa nämns i salongens beskrivning på Bokadirekt.
+- **Källor:** Instagram, Bokadirekt, Bolagsfakta, Google Maps.
 
-## Undvikna bolag (hade hemsida eller var inte aktiva)
+## Logotyper, bilder och OG-bilder
 
-Milly's Café (endast inlägg 2019), Bullvivan (bullvivan.se), Restaurang Tybble (restaurangtybble.se), Matbaren Gro (groorebro.se), Lill-Annas (lill-annas.se), Ted & Tobbe (tedtobbe.se), MM's café (mmscafe.se), A Little Party (alittlepartyorebro.se), CV Matstudio (cv-matstudio.se), Bara Vara (senaste inlägg aug 2026, länkar Facebook), Hos fru Fi (säsongsbetonad, gamla inlägg), Smedjan BBQ (Wix-sajt).
-
-## Com4t:s listor
-
-Com4t:s publika utskickssida (https://com4t-utskick-75dhz9-preview.freebuff.site/) lästes 15 december 2026. Ingen av de fem bolagen finns med där (sökning på Karsbjer, Bai Cha, Hairby, RS Barber och Drottninggatan gav noll träffar). Någon separat "extrasida" med bolag kunde inte hittas eller kontrolleras – den delen bör Alvin dubbelkolla mot Com4t:s interna listor.
+- **Kafé Karsbjer:** Textordbild i Bree Serif med platsraden Wadköping. Inga bilder är ritade. Foton från @kafe_karsbjer på Instagram.
+- **Bai Cha:** Textordbild i Baloo 2 med platsraden Örebro. Foton från @baicha.orebro på Instagram och från Krämarens butikssida.
+- **HairbyKiiba:** Bolagets egna logotypfiler `hairbykiiba-dark.webp` och `hairbykiiba-light.webp` från Bokadirekt. Foton från Instagram och Bokadirekt.
+- **RS Barber:** Bolagets egna logotypfiler `rs-barber-light.webp` och `rs-barber-dark.webp` från Bokadirekt. Foton från Instagram och Bokadirekt. Några galleribilder är lågupplösta.
+- **Salong Drottninggatan:** Logotypen är ett utsnitt av butiksskylten från fasadfotot `hero.webp`, sparat som `salong-skylt.webp`. Foton från Instagram och Bokadirekt. Produktbilden är beskuren till övre hyllan för att undvika en äldre kampanjskylt.
+- **OG-bilder:** Sex stycken 1200×630 i `site/public/og/` (fem bolag och översikten). De är gjorda med respektive sidans typsnitt, färger och foton.
 
 ## Vad Alvin bör granska innan sidorna visas
 
-1. **Öppettider:** Kafé Karsbjer (Instagram/Google Maps), Bai Cha (Google Maps/Vågen & Krämaren, avviker från Foodora), HairbyKiiba (Bokadirekt, helger endast efter överenskommelse), RS Barber och Salong Drottninggatan (Bokadirekt).
-2. **Telefonnummer:** Karsbjer (Google Maps), Bai Cha (Foodora, Bubble Bee AB), HairbyKiiba (Instagram-bio, SMS), RS Barber (Google Maps), Salong Drottninggatan (Bolagsfakta). Inget nummer är bekräftat av ägaren.
-3. **Priser:** Frisörspriserna är från Bokadirekt och kan ändras. Kaféernas meny och priser är inte publicerade och står som tydliga platshållare `[fyll i meny och priser tillsammans med ägaren]`.
-4. **Logotyper:** HairbyKiiba och RS Barber använder bolagens egna logotyper hämtade från respektive Bokadirekt-sida. Kafé Karsbjer, Bai Cha och Salong Drottninggatan har tillfälliga ordbilder med eget emblem, ritade för demosidan. Kontrollera varumärkesrättigheter och bekräfta logotyperna med ägarna. Filerna finns i `site/public/logos/`.
+1. **Öppettider:** Kafé Karsbjer (Instagram/Google Maps), Bai Cha (Google Maps/Krämaren, avviker från Foodora), HairbyKiiba (Bokadirekt, lördag endast efter överenskommelse), RS Barber (Bokadirekt/Google Maps) och Salong Drottninggatan (Bokadirekt lör 10–16, Google Maps lör 10–15). Alla tider behöver bekräftas av ägaren.
+2. **Telefonnummer:** Karsbjer (Google Maps), Bai Cha (Foodora, Bubble Bee AB), HairbyKiiba (Instagram-bio, SMS), RS Barber (Google Maps), Salong Drottninggatan (Bolagsfakta). Inget nummer är bekräftat av ägaren. Alla behöver bekräftas av ägaren.
+3. **Priser:** Frisörspriserna är från Bokadirekt och kan ändras. Kaféernas meny och priser är inte publicerade. Karsbjer visar kända varor utan priser och skriver att priser står i disken. Bai Cha visar kända drycker från Foodora och länkar dit. Leveranspriser blandas inte med butikspriser. Alla priser behöver bekräftas av ägaren.
+4. **Logotyper:** HairbyKiiba och RS Barber använder bolagens egna logotyper. Kafé Karsbjer och Bai Cha använder textordbilder. Salong Drottninggatan använder ett utsnitt av butiksskylten. Kontrollera varumärkesrättigheter och bekräfta logotyperna med ägarna. Filerna finns i `site/public/logos/`.
 5. **Bilder:** Bilderna kommer från bolagens offentliga Instagram-konton, från respektive Bokadirekt-sida och, för Bai Cha, från Krämarens butikssida. Kontrollera att bolagen godkänner användningen. Filerna finns i `site/public/images/`.
 6. **Domäner:** Kontrollerna är gjorda med DNS-uppslag (A/NS) och webbsökning, inte formell WHOIS hos IIS. Verifiera gärna .se-domänerna före försäljning. En dold sajt (t.ex. endast Facebook, Google Business eller Wix utan indexering) kan inte uteslutas helt.
 7. **Com4t:** Bekräfta att inget av bolagen redan är kund eller i utskickslistor/extrasida hos Com4t.
-8. **Text:** Texterna är skrivna utifrån offentliga källor och innehåller inga påhittade priser eller tider. Läs igenom motiveringar och formuleringar innan de visas för bolagen.
+8. **Text:** Texterna är skrivna utifrån offentliga källor och innehåller inga påhittade priser, tider, telefonnummer, omdömen eller logotyper. Läs igenom formuleringar innan de visas för bolagen.
 9. **Publicering:** Sidorna ligger på GitHub Pages (repo `jacof3412443/orebro-demos`) eftersom Freebuff Sites-kvoten för publicerade sajter var full (20/20). Sidorna har `noindex, nofollow` och är avsedda som demos, inte som skarp produktionssajt.
-10. **E-post:** Saknas för alla fem; står som `[att komplettera]` där det efterfrågas (Bai Cha).
+10. **E-post:** Saknas för alla fem och visas inte på sidorna.
+11. **Slop Score:** Antiwebslop kräver inloggning för fler mätningar. Kafé Karsbjer mättes före ombyggnaden till 33 av 100 ("Has taste"). De nya sidorna är granskade mot samma regler och mot `tools/fakta-kontroll.mjs`. Alvin mäter alla fem efter första publiceringen.
+
+## Kontroller
+
+- `cd site && npm run check` – Astro och TypeScript, 0 fel.
+- `cd site && npm run build` – bygger sju sidor.
+- `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes. 0 fel.
+- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla sex sidor: 0 fel.
+- Mobil 390 px: inga brutna bilder och ingen horisontell överflytning.
+- Alla bilder har alt, width och height. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
 
 ## Kontakt med bolagen
 

@@ -1,33 +1,108 @@
 ---
-import '../styles/global.css';
-import { fontCssFor } from '../utils/fonts';
-import { url, currentYear } from '../utils/url';
-import { ui } from '../config/ui';
+import { url, absoluteUrl } from '../utils/url';
+
+const canonical = absoluteUrl('/404.html');
+const title = 'Sidan hittades inte – Örebro-demos';
+const description = 'Sidan du letar efter finns inte eller har flyttats.';
 ---
 
 <!doctype html>
-<html lang="sv" data-brand="oversikt">
+<html lang="sv">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{ui.notFoundTitle} – Örebro-demos</title>
-    <meta name="description" content={ui.notFoundText} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <style is:inline set:html={fontCssFor('oversikt')}></style>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absoluteUrl('/og/oversikt.jpg')} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteUrl('/og/oversikt.jpg')} />
   </head>
-  <body data-brand="oversikt">
-    <a class="skip-link" href="#content">{ui.skipToContent}</a>
-    <main id="content" class="container page-content">
-      <p class="section-eyebrow">404</p>
-      <h1>{ui.notFoundTitle}</h1>
-      <p>{ui.notFoundText}</p>
-      <p style="margin-top: 1.5rem">
-        <a class="button" href={url('/')}>{ui.notFoundCta}</a>
-      </p>
+  <body>
+    <main>
+      <p class="code">404</p>
+      <h1>Sidan hittades inte</h1>
+      <p>Sidan du letar efter finns inte eller har flyttats.</p>
+      <p><a href={url('/')}>Till översikten</a></p>
     </main>
-    <footer class="container" style="padding-block: 2rem; color: var(--color-text-muted); font-size: 0.85rem">
-      © {currentYear} Örebro-demos. {ui.demoLabel}.
+    <footer>
+      <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
     </footer>
   </body>
 </html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: #111111;
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  main {
+    width: min(760px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: clamp(4rem, 12vw, 8rem) 3rem;
+  }
+
+  .code {
+    margin: 0 0 0.5rem;
+    color: #555555;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  a {
+    color: #111111;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover {
+    color: #444444;
+  }
+
+  footer {
+    width: min(760px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: 1.5rem 2.5rem;
+    border-top: 1px solid #cccccc;
+    color: #444444;
+    font-size: 0.85rem;
+  }
+
+  footer p {
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 3px solid #111111;
+    outline-offset: 3px;
+  }
+</style>

@@ -1,75 +1,65 @@
-# Designsystem – Örebro-demos
+# Design – Örebro-demos
 
-Fem demosajter för lokala bolag i Örebro, plus en översiktssida. Alla bygger på mallen **Chalet** (MIT
-© 2026 Antoine Grange, se `LICENSE-CHALET.txt`). Varje bolag har en egen brand-pack i `brand/` och en egen
-palette i `src/styles/tokens.css`.
+Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Varje sida är fristående: egen HTML, egen CSS, egna typsnitt, egen layout, egna färger och eget innehåll. Det finns ingen gemensam mall, inga gemensamma sektioner, kort, knappar, sidhuvud eller sidfötter.
 
 ## Grundprinciper
 
-- **En beprövad mall, fem identiteter.** Samma sektioner, grid och komponenter för alla bolag. Det som skiljer
-  är färger, typsnitt, form (radie), logotyp, bilder och innehåll.
-- **Nästan ingen JavaScript.** Endast mallens lilla inline-skript för mobilmenyn (cirka 12 rader) och JSON-LD.
-  Inga spårskript, inga externa resurser.
-- **Egna typsnitt och färger per bolag.** Självhostade woff2 i `public/fonts/` (latinsk delmängd,
-  `font-display: swap`). Paletten sätts via `[data-brand]` på `<html>`.
-- **Scoped CSS med custom properties.** Tokens i `src/styles/tokens.css`, gemensamma klasser i
-  `src/styles/global.css`, komponenternas egna regler i respektive `.astro`-fil. Ingen Tailwind.
-- **Riktiga bilder.** WebP, `loading="lazy"` utom hero, alltid `alt`-text på svenska. Bilderna är bearbetade
-  och beskurna för sin plats.
-- **Tillgängligt.** WCAG 2.1/2.2 AA: kontrast minst 4,5:1 för text, synlig fokusram, "Hoppa till innehållet",
-  semantisk struktur, en `<h1>` per sida, träffytor minst 44×44 px på mobil.
+- **Fem olika händer.** Sidorna ska kännas gjorda av olika människor. Typografi, palett, layout, sektionsordning och copy skiljer sig åt.
+- **Ingen malllook.** Inga versala etiketter över rubriker, inga ikonrutor, inga tre likadana kort, inga radiala glöder, blobbar, korn, gradientknappar eller glödskuggor, inga scroll-fades.
+- **En huvudknapp per skärm.** Sekundära val är textlänkar. Inga knappar i sidhuvudet.
+- **Skarpa hörn.** Inga rundade kort eller pillknappar. Inga skuggor.
+- **Ingen JavaScript.** Bara JSON-LD. Inga externa anrop.
+- **Självhostade typsnitt.** Woff2 i `public/fonts/`, latinsk delmängd, `font-display: swap`. Alla sidor har egna typsnittsfiler.
+- **Riktiga bilder.** WebP, `loading="lazy"` utom hero, alltid `alt`, `width` och `height`. Bilderna är beskurna för sin plats.
+- **Tillgängligt.** WCAG 2.1/2.2 AA: kontrast minst 4,5:1 för text, synlig fokusram, "Hoppa till innehållet", semantisk struktur, en `<h1>` per sida, träffytor minst 44×44 px.
+- **Kort sidfot.** Bara raden "Demoversion. Uppgifterna är hämtade från publika källor, december 2026."
 
-## Sajter och varumärken
+## Sidorna
 
-| Bolag | `data-brand` | Typsnitt (rubrik / text) | Botten | Accent | Mörk botten |
-| --- | --- | --- | --- | --- | --- |
-| Kafé Karsbjer | `karsbjer` | Fraunces / Karla | `#fbf5ea` | `#a8491f` | `#24160d` |
-| Bai Cha | `baicha` | Young Serif / Figtree | `#f6f9f0` | `#22754a` | `#0f2319` |
-| HairbyKiiba | `hairbykiiba` | Playfair Display / Mulish | `#faf3ee` | `#9d4f38` | `#241512` |
-| RS Barber | `rsbarber` | Bebas Neue / Barlow | `#191713` (mörk) | `#c9a162` | `#0f0d0a` |
-| Salong Drottninggatan | `salong` | Instrument Serif / Albert Sans | `#f4f2ec` | `#6d2a2a` | `#221316` |
-| Översikt | `oversikt` | Instrument Serif / Albert Sans | `#f6f3ec` | `#8a5a1f` | `#1b1813` |
+| Sida | Typsnitt (rubrik / text) | Palett | Ordning |
+| --- | --- | --- | --- |
+| Kafé Karsbjer | Bree Serif / Karla | Linne `#f3ede2`, mörk roster `#2d1c12`, lingonröd `#9a3324`, smörgul `#d9a441` | Hero → Det finns i disken → Från bagarstugan → Hitta hit → Om Karsbjer |
+| Bai Cha | Baloo 2 / Asap | Nästan svart grönt `#0d1b15`, mint `#a8f0c2`, mango `#f6b94a`, taro `#b69be6`, varm vit `#f7f2e8` | Hero → Drycker på Foodora → Sött i flödet → Om Bai Cha → Hitta hit |
+| HairbyKiiba | Bodoni Moda / Jost | Ljus sten `#efedea`, espresso `#231b17`, taupe `#8d6f5b`, pudrig rosabeige `#d9c1b6` | Hero → Priser och tider → Om Kiiba → Lookbook → Hitta hit och boka |
+| RS Barber | Big Shoulders Display / IBM Plex Sans | Kolsvart `#131211`, varm vit `#f2eee5`, signalröd `#c8462d`, mörkgrå `#2a2825` | Hero med pristavla → Från stolen → Om RS Barber → Hitta hit och boka |
+| Salong Drottninggatan | Rokkitt / Cabin | Skyltsvart `#171614`, papper `#f5f1e8`, buttergul `#e3d3a3`, gatstensgrå `#6e6b63` | Hero → Priser → Från stolen → Hitta hit |
 
-RS Barber är en mörk sajt rakt igenom (`--color-bg`, `--color-card`, `--color-surface-alt` är mörka);
-övriga är ljusa med mörk hero och mörk sidfot.
+Översikten `/` och `404.html` använder systemtypsnitt och en enkel dokumentlayout.
 
-Logotyper: HairbyKiiba och RS Barber visar bolagets egen logotyp (ljus och mörk variant i `public/logos/`).
-Kafé Karsbjer (kanelbullespiral), Bai Cha (bubble tea-mugg) och Salong Drottninggatan (SD-monogram) använder
-tillfälliga ordbilder ritade i `src/components/Logo.astro`.
+## Logotyper
 
-## Sektioner på en bolagssajt
+- **Kafé Karsbjer:** textordbild i Bree Serif med platsraden Wadköping.
+- **Bai Cha:** textordbild i Baloo 2 med platsraden Örebro.
+- **HairbyKiiba:** bolagets egen logotyp, `hairbykiiba-dark.webp` på ljus botten.
+- **RS Barber:** bolagets egen logotyp, `rs-barber-light.webp` på mörk botten.
+- **Salong Drottninggatan:** utsnitt av butiksskylten från fasadfotot, `salong-skylt.webp`.
 
-1. **Hero** – etikett, rubrik med accentord, ingress, två knappar, tre faktachips och ett porträttfoto (4:5).
-   Avslutas med en våg i sidans bottenfärg (ersätter fjällryggen i mallen).
-2. **Utbud / Tjänster** – kort med ikon, namn, beskrivning och pris/tid där uppgiften finns.
-   Kaféerna visar platshållaren `[fyll i meny och priser tillsammans med ägaren]`.
-3. **Om** – bild och text med nyckelfakta (adress, betyg, öppet, Instagram) i en `dl`.
-4. **Galleri** – fem bilder i ett collage (en stor och fyra mindre) från Instagram och Bokadirekt.
-5. **Proof** – aggregerat betyg från Google eller Bokadirekt med stjärnor och tre verifierade fakta.
-   Inga påhittade recensionstexter.
-6. **Hitta hit** – öppettider i en tabell och adress, telefon samt vägbeskrivningsknapp.
-7. **Avslutande band** – uppmaning med boknings- eller kontaktknapp.
-8. **Kontakt** – telefon, Instagram och bokning som tydliga kanaler, med butiksbild eller logotypkort.
-9. **Sidfot** – logotyp, adress, länkar, kontakt och demotext.
+## Innehåll
 
-## Spacing och typografi
+- **Kafé Karsbjer:** kända varor utan priser. Sidan skriver att priser står i disken.
+- **Bai Cha:** kända drycker från Foodora och länk dit. Leveranspriser visas inte och blandas inte med butikspriser.
+- **HairbyKiiba:** priser och tider från Bokadirekt, riktigt citat från Kiiba, lookbook med fem bilder.
+- **RS Barber:** pristavla i hero med klippning 250 kr, klippning + skägg 300 kr och alla dagar 10–20.
+- **Salong Drottninggatan:** alla tio tjänster med priser från Bokadirekt, galleri och besöksinformation.
 
-Skalan ligger i `src/styles/tokens.css`: `--text-sm`, `--text-base`, `--text-lg`, `--text-h1`, `--text-h2`,
-`--text-h3` med `clamp()`. Sektionsavstånd `--space-section`, innehållsbredd `--content-width: 1120px`.
-Knappar har min-höjd 44 px, radie via `--radius-pill` (rundade, skarpa eller kvadratiska beroende på bolag).
+Inga recensionstexter visas. Bara aggregerat betyg med källa och länk. Inga påhittade priser, tider, telefonnummer, omdömen eller logotyper.
+
+## Typografi och avstånd
+
+Varje sida har egna CSS-variabler för typstorlekar och avstånd. Inga Tailwind-standardvärden. Rubriker använder `clamp()` och egna skalor. Brödtext ligger på 17–20 px med radavstånd 1.45–1.65.
 
 ## Tillgänglighet
 
-- Kontrast: alla textpar (text, dämpad text, accent, text på knapp och ikon) är mätta mot WCAG AA (≥ 4,5:1).
-  På mörk botten används `--color-accent-bright` för etiketter, accentord och länkhover.
-- Fokusram: 3 px `--color-focus-ring` med 3 px offset. På mörka ytor byts ringen mot `--color-accent-bright`.
-- Externa länkar markerar "(öppnas i ny flik)" med skärmläsartext.
-- `prefers-reduced-motion` stänger av övergångar.
-- Mobilmenyn har `aria-expanded`, `aria-controls`, stängs med Escape och lämnar tillbaka fokus.
+- Kontrast: alla textpar är mätta mot WCAG AA (≥ 4,5:1). Stora rubriker och stora prissiffror får använda 3:1.
+- Fokusram: 3 px med 3 px offset. På mörka ytor byts ringen mot en ljus färg.
+- Externa länkar öppnas i ny flik med `rel="noopener noreferrer"` och skärmläsartext.
+- `prefers-reduced-motion` stänger av mjuk scrollning.
+- Alla interna ankare har ett mål på sidan.
 
 ## Kontroller
 
-- `npm run check` – Astro + TypeScript (strict).
-- `npm run build` och `node tools/fakta-kontroll.mjs` i repo-roten – fakta, noindex, basadresser och externa värdar.
+- `npm run check` – Astro och TypeScript (strict).
+- `npm run build` och `node tools/fakta-kontroll.mjs` i repo-roten – fakta, noindex, basadresser, interna ankare, länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes.
 - axe-core (WCAG 2.0/2.1/2.2 A och AA) körd mot alla sex sidor med 0 fel.
-- Mobil: 360 och 390 px utan horisontell överflytning, träffytor minst 44 px.
+- Mobil 390 px utan horisontell överflytning och utan brutna bilder.
+- OG-bilder 1200×630 i `public/og/`.

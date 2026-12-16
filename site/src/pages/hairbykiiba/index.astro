@@ -1,0 +1,903 @@
+---
+import { url, absoluteUrl } from '../../utils/url';
+
+const canonical = absoluteUrl('/hairbykiiba/');
+const title = 'HairbyKiiba – frisör med färg och balayage i Örebro';
+const description =
+  'HairbyKiiba på Trädgårdsgatan 22B i Örebro, inne hos FRISÖR&CO. Klippning, färg, balayage, styling och extensions. 4,9 av 5 i betyg på Bokadirekt. Boka tid på Bokadirekt.';
+const ogImage = absoluteUrl('/og/hairbykiiba.jpg');
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Tr%C3%A4dg%C3%A5rdsgatan+22B%2C+702+12+%C3%96rebro';
+const bookingUrl = 'https://www.bokadirekt.se/places/hairbykiiba-132437';
+const instagram = 'https://www.instagram.com/Hairbykiiba/';
+
+const fontCss = `
+@font-face{font-family:'Bodoni Moda';src:url('${url('/fonts/bodoni-moda-400-900-latin.woff2')}') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url('${url('/fonts/jost-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  name: 'HairbyKiiba',
+  description,
+  url: canonical,
+  telephone: '+46736431190',
+  image: absoluteUrl('/images/hairbykiiba/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Trädgårdsgatan 22B',
+    postalCode: '702 12',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      opens: '10:00',
+      closes: '17:00'
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Friday'],
+      opens: '10:00',
+      closes: '18:00'
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday'],
+      opens: '12:00',
+      closes: '18:00'
+    }
+  ],
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: '4.9',
+    reviewCount: '114',
+    bestRating: '5'
+  },
+  sameAs: [instagram, bookingUrl]
+};
+
+const prices = [
+  ['Klippning herr', '600 kr'],
+  ['Klippning dam', 'Från 600 kr'],
+  ['Klippning barn', '450 kr'],
+  ['Lugg', 'Från 250 kr'],
+  ['Skäggtrim', '150 kr'],
+  ['Bottenfärg', '1 410 kr'],
+  ['Slingor, långt hår', '2 380 kr'],
+  ['Balayage, långt hår', '3 200 kr'],
+  ['Keratinextensions', '1 500–3 200 kr'],
+  ['Brud', 'Från 1 800 kr']
+];
+
+const lookbook = [
+  {
+    src: '/images/hairbykiiba/gallery-1.webp',
+    alt: 'Långt blont hår med mjuka nyanser',
+    caption: 'Långt blont hår'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-2.webp',
+    alt: 'Ljust, rakt hår bakifrån',
+    caption: 'Ljust rakt hår'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-3.webp',
+    alt: 'Långt ljust hår bakifrån',
+    caption: 'Långt ljust hår'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-4.webp',
+    alt: 'Kort blont bobfrisyr',
+    caption: 'Kort bob'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-5.webp',
+    alt: 'Uppsatt brunt hår med knut',
+    caption: 'Uppsatt hår'
+  }
+];
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-hairbykiiba.svg')} />
+    <link rel="preload" href={url('/fonts/bodoni-moda-400-900-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('/fonts/jost-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <style is:inline set:html={fontCss}></style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#innehall">
+          <img
+            src={url('/logos/hairbykiiba-dark.webp')}
+            alt="HairbyKiiba logotyp"
+            width="578"
+            height="360"
+            decoding="async"
+          />
+          <span class="sr">, till toppen av sidan</span>
+        </a>
+        <nav class="nav" aria-label="Sidor">
+          <a href="#priser">Priser och tider</a>
+          <a href="#om">Om Kiiba</a>
+          <a href="#lookbook">Lookbook</a>
+          <a href="#hitta">Hitta hit och boka</a>
+          <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr"> (öppnas i ny flik)</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="innehall">
+      <section class="hero" aria-labelledby="hero-titel">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-titel">Färg, form och balayage</h1>
+            <p class="hero-lead">
+              Frisör på Trädgårdsgatan 22B, inne hos FRISÖR&CO. Klippning, färg och balayage efter
+              ditt hår och dina önskemål.
+            </p>
+            <div class="hero-actions">
+              <a class="button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Boka tid på Bokadirekt<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+              <a class="text-link" href="#priser">Se priser och tider</a>
+            </div>
+            <p class="hero-rating">
+              <strong>4,9 av 5</strong> på Bokadirekt, 114 betyg.
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Se betyget<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+          </div>
+          <figure class="hero-photo">
+            <img
+              src={url('/images/hairbykiiba/hero.webp')}
+              alt="Kvinna med långt, vågigt blont hår i salongen hos HairbyKiiba"
+              width="1200"
+              height="750"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="prices" id="priser" aria-labelledby="priser-titel">
+        <div class="wrap prices-grid">
+          <div class="price-list">
+            <h2 id="priser-titel">Priser och tider</h2>
+            <table>
+              <tbody>
+                {
+                  prices.map(([name, price]) => (
+                    <tr>
+                      <th scope="row">{name}</th>
+                      <td>{price}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+            <p class="note">
+              Priser och tider enligt Bokadirekt. Kampanjpriser finns på Bokadirekt till 31 december 2026.
+            </p>
+            <p>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Se alla priser och tider på Bokadirekt<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+          </div>
+          <div class="hours">
+            <h3>Öppettider</h3>
+            <table>
+              <tbody>
+                <tr>
+                  <th scope="row">Måndag–torsdag</th>
+                  <td>10–17</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fredag</th>
+                  <td>10–18</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lördag</th>
+                  <td>12–18</td>
+                </tr>
+                <tr>
+                  <th scope="row">Söndag</th>
+                  <td>Stängt</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="note">Lördag gäller endast efter överenskommelse.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="om" aria-labelledby="om-titel">
+        <div class="wrap about-grid">
+          <figure class="about-photo">
+            <img
+              src={url('/images/hairbykiiba/about.webp')}
+              alt="Långt, rakt blont hår färgat hos HairbyKiiba"
+              width="1200"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="about-copy">
+            <h2 id="om-titel">Om Kiiba</h2>
+            <blockquote>
+              <p>Min styrka ligger i färgbehandlingar, särskilt balayage-tekniker.</p>
+              <cite>Kiiba</cite>
+            </blockquote>
+            <p>
+              HairbyKiiba ligger inne hos FRISÖR&CO på Trädgårdsgatan 22B. Här görs klippning, färg,
+              balayage, styling och extensions.
+            </p>
+            <p>
+              Boka tid via Bokadirekt eller skicka ett meddelande på Instagram.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="lookbook" id="lookbook" aria-labelledby="lookbook-titel">
+        <div class="wrap">
+          <h2 id="lookbook-titel">Lookbook</h2>
+          <div class="look-grid">
+            {
+              lookbook.map((image, index) => (
+                <figure class={`look look-${index + 1}`}>
+                  <img
+                    src={url(image.src)}
+                    alt={image.alt}
+                    width={index === 4 ? 960 : 640}
+                    height={index === 4 ? 599 : 640}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>{image.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="visit" id="hitta" aria-labelledby="hitta-titel">
+        <div class="wrap visit-grid">
+          <div class="visit-copy">
+            <h2 id="hitta-titel">Hitta hit och boka</h2>
+            <p class="visit-address">
+              Trädgårdsgatan 22B<br />
+              702 12 Örebro
+            </p>
+            <p>Inne hos FRISÖR&CO.</p>
+            <p>
+              Telefon och SMS: <a href="tel:+46736431190">073-643 11 90</a>
+            </p>
+            <p>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+            <p>
+              <a href={instagram} target="_blank" rel="noopener noreferrer">
+                @hairbykiiba på Instagram<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+            <p class="source">Uppgifterna är hämtade från Bokadirekt och Instagram.</p>
+            <a class="button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Boka tid på Bokadirekt<span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </div>
+          <figure class="visit-photo">
+            <img
+              src={url('/images/hairbykiiba/storefront.webp')}
+              alt="Entrén till FRISÖR&CO på Trädgårdsgatan 22B där HairbyKiiba håller till"
+              width="800"
+              height="1006"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --stone: #efedea;
+    --espresso: #231b17;
+    --taupe: #8d6f5b;
+    --rose: #d9c1b6;
+    --muted: #5f5148;
+    --line: #cfc6bd;
+    --link: #5a3f30;
+    --step-0: 1.0625rem;
+    --step-1: 1.25rem;
+    --step-2: 1.65rem;
+    --step-3: clamp(2.2rem, 5vw, 3.8rem);
+    --step-4: clamp(3rem, 7vw, 5rem);
+    --space-xs: 0.5rem;
+    --space-s: 0.9rem;
+    --space-m: 1.5rem;
+    --space-l: 2.5rem;
+    --space-xl: 4rem;
+    --space-2xl: clamp(4rem, 9vw, 7.5rem);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--stone);
+  }
+
+  body {
+    margin: 0;
+    background: var(--stone);
+    color: var(--espresso);
+    font-family: 'Jost', sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--link);
+    text-underline-offset: 0.18em;
+  }
+
+  a:hover {
+    color: var(--espresso);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--espresso);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: 'Bodoni Moda', serif;
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  .wrap {
+    width: min(1180px, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.7rem 1rem;
+    background: var(--espresso);
+    color: var(--stone);
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .top {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .top-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.9rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .brand img {
+    width: auto;
+    height: 66px;
+  }
+
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.2rem 1.3rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+  }
+
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--espresso);
+    text-decoration: none;
+  }
+
+  .nav a:hover {
+    color: var(--link);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .hero {
+    padding-block: clamp(3rem, 7vw, 5.5rem) var(--space-2xl);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    max-width: 34rem;
+  }
+
+  .hero-lead {
+    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    padding: 0.8rem 1.4rem;
+    background: var(--espresso);
+    color: var(--stone);
+    font-family: 'Jost', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    border: 2px solid var(--espresso);
+  }
+
+  .button:hover {
+    background: var(--taupe);
+    border-color: var(--taupe);
+    color: var(--stone);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--espresso);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  .text-link:hover {
+    color: var(--link);
+  }
+
+  .hero-rating {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .hero-rating strong {
+    color: var(--espresso);
+    font-weight: 600;
+  }
+
+  .hero-rating a {
+    margin-left: 0.35rem;
+  }
+
+  .hero-photo {
+    margin: 0;
+    position: relative;
+  }
+
+  .hero-photo::before {
+    content: '';
+    position: absolute;
+    inset: 1rem -1rem -1rem 1rem;
+    background: var(--rose);
+    z-index: 0;
+  }
+
+  .hero-photo img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 1200 / 750;
+    object-fit: cover;
+  }
+
+  .prices {
+    background: var(--rose);
+    padding-block: var(--space-2xl);
+  }
+
+  .prices-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .price-list h2 {
+    margin-bottom: 1.5rem;
+  }
+
+  .price-list table,
+  .hours table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .price-list th,
+  .price-list td,
+  .hours th,
+  .hours td {
+    padding-block: 0.7rem;
+    border-top: 1px solid rgba(35, 27, 23, 0.28);
+    text-align: left;
+    font-weight: 400;
+  }
+
+  .price-list th,
+  .hours th {
+    font-weight: 500;
+  }
+
+  .price-list td,
+  .hours td {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .note {
+    margin-top: 1.25rem;
+    color: #4f4037;
+    font-size: 0.9rem;
+  }
+
+  .hours {
+    background: var(--stone);
+    padding: 1.5rem;
+  }
+
+  .hours h3 {
+    margin-bottom: 1rem;
+  }
+
+  .about {
+    padding-block: var(--space-2xl);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .about-photo {
+    margin: 0;
+  }
+
+  .about-photo img {
+    width: 100%;
+    aspect-ratio: 1200 / 750;
+    object-fit: cover;
+  }
+
+  .about-copy blockquote {
+    margin: 0 0 1.75rem;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--taupe);
+  }
+
+  .about-copy blockquote p {
+    font-family: 'Bodoni Moda', serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .about-copy blockquote cite {
+    font-style: normal;
+    color: var(--muted);
+    font-size: 0.9rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .about-copy > p {
+    max-width: 36rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .lookbook {
+    padding-block: 0 var(--space-2xl);
+  }
+
+  .lookbook h2 {
+    margin-bottom: 2rem;
+  }
+
+  .look-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr 0.85fr;
+    grid-template-rows: auto auto;
+    gap: 1rem;
+  }
+
+  .look {
+    margin: 0;
+  }
+
+  .look img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .look-1 {
+    grid-row: span 2;
+  }
+
+  .look-1 img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .look-2 img,
+  .look-3 img,
+  .look-4 img,
+  .look-5 img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .look figcaption {
+    margin-top: 0.45rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .visit {
+    background: var(--espresso);
+    color: var(--stone);
+    padding-block: var(--space-2xl);
+  }
+
+  .visit a {
+    color: var(--rose);
+  }
+
+  .visit a:hover {
+    color: var(--stone);
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+
+  .visit-address {
+    font-family: 'Bodoni Moda', serif;
+    font-size: var(--step-2);
+    line-height: 1.2;
+  }
+
+  .visit-copy .button {
+    margin-top: 1rem;
+    background: var(--stone);
+    border-color: var(--stone);
+    color: var(--espresso);
+  }
+
+  .visit-copy .button:hover {
+    background: var(--rose);
+    border-color: var(--rose);
+    color: var(--espresso);
+  }
+
+  .source {
+    margin-top: 1.5rem;
+    color: #c8bdb4;
+    font-size: 0.9rem;
+  }
+
+  .visit-photo {
+    margin: 0;
+  }
+
+  .visit-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+  }
+
+  .foot {
+    border-top: 1px solid var(--line);
+    padding-block: 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .foot p {
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .top-inner {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .nav {
+      justify-content: flex-start;
+      gap: 0.1rem 1.1rem;
+    }
+
+    .hero-grid,
+    .prices-grid,
+    .about-grid,
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-photo {
+      max-width: 36rem;
+    }
+
+    .hero-photo::before {
+      inset: 0.75rem -0.75rem -0.75rem 0.75rem;
+    }
+
+    .look-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .look-1 {
+      grid-row: auto;
+      grid-column: span 2;
+    }
+
+    .look-1 img {
+      aspect-ratio: 16 / 10;
+    }
+
+    .visit-photo {
+      max-width: 30rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .wrap {
+      width: min(1180px, calc(100% - 2rem));
+    }
+
+    .brand img {
+      height: 46px;
+    }
+
+    .look-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .look-1 {
+      grid-column: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>

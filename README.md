@@ -1,7 +1,6 @@
 # Örebro-demos
 
-Fem demosajter för lokala bolag i Örebro, plus en översiktssida. Byggda med Astro på den öppna mallen
-**Chalet** (MIT, se `site/LICENSE-CHALET.txt`) och publicerade på GitHub Pages med GitHub Actions.
+Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Byggda med Astro som fem fristående sidor och publicerade på GitHub Pages med GitHub Actions. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall.
 
 ## Live
 
@@ -17,21 +16,23 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 ## Struktur
 
 ```
-site/                      Astro-projektet (Chalet-baserad mall)
-  brand/                   brand-pack per bolag (namn, färger, typsnitt, bilder, tjänster, tider)
-  src/config/sites/        innehåll per bolag som typade TypeScript-objekt
-  src/config/              typer, gränssnittstext och typsnittsfamiljer
-  src/components/          sidhuvud, logotyp, sidfot och sektioner (Hero, Services, About, Gallery,
-                           Proof, PracticalInfo, CtaBanner, Contact)
-  src/layouts/             Base.astro
-  src/pages/               översikt, fem bolagssidor ([slug]), 404
-  src/styles/              tokens.css (palett per varumärke) och global.css
+site/                      Astro-projektet
+  src/pages/
+    index.astro            enkel förteckning
+    404.astro              enkel svensk 404-sida
+    kafe-karsbjer/index.astro
+    bai-cha/index.astro
+    hairbykiiba/index.astro
+    rs-barber/index.astro
+    salong-drottninggatan/index.astro
+  src/utils/url.ts         hjälpare för basadressen /orebro-demos
   public/fonts/            självhostade woff2-typsnitt
-  public/images/           WebP-bilder per bolag (Instagram, Bokadirekt, Krämarens butikssida)
-  public/logos/            logotyper och favicons
-  LICENSE-CHALET.txt       mallens MIT-licens
+  public/images/           WebP-bilder per bolag
+  public/logos/            logotyper, favicons och skyltutsnitt
+  public/og/               OG-bilder 1200×630
 .github/workflows/deploy.yml   bygger och publicerar
 tools/fakta-kontroll.mjs   fakta- och innehållskontroll av byggd sajt
+tools/fetch-fonts.mjs      hämtar självhostade typsnitt
 UNDERLAG.md                källor och uppgifter per bolag
 ```
 
@@ -55,9 +56,13 @@ Varje push till `main` bygger sajten och publicerar `site/dist` till GitHub Page
 
 ## Innehåll och källor
 
-Alla priser, öppettider, telefonnummer och adresser kommer från `UNDERLAG.md` (Instagram, Google Maps,
-Bokadirekt, Foodora, Bolagsfakta, december 2026). Uppgifter som inte är publicerade står som platshållare.
-Kontrollera allt med ägaren innan sidorna visas.
+Alla priser, öppettider, telefonnummer och adresser kommer från `UNDERLAG.md` (Instagram, Google Maps, Bokadirekt, Foodora, Krämaren, Bolagsfakta, december 2026). Inga priser, tider, telefonnummer, omdömen eller logotyper är påhittade.
 
-Innehållet ändras i `site/src/config/sites/<slug>.ts`, inte i komponenterna. Se `site/CLAUDE.md` och
-`site/DESIGN.md` för arkitektur och design.
+- Kafé Karsbjer visar kända varor utan priser och skriver att priser står i disken.
+- Bai Cha visar kända drycker från Foodora och länkar dit. Leveranspriser blandas inte med butikspriser.
+- HairbyKiiba och RS Barber visar priser från Bokadirekt.
+- Salong Drottninggatan visar priser från Bokadirekt.
+
+Sidfoten innehåller bara raden "Demoversion. Uppgifterna är hämtade från publika källor, december 2026." Källor och osäkra uppgifter finns i `UNDERLAG.md`. Kontrollera allt med ägaren innan sidorna visas.
+
+Innehållet ändras i respektive sida under `site/src/pages/`, inte i någon gemensam komponent. Se `site/CLAUDE.md` och `site/DESIGN.md` för arkitektur och design.
