@@ -1,0 +1,37 @@
+name: Importera uppdatering
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-update.yml
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ladda ner och packa upp
+        run: |
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/site.tgz "https://pomf2.lain.la/f/0l8t0kqb.tgz"
+          echo "2cf9b495f6d412d98202c0cb9a5de748c44ac81cb41e27bcd4a35a6ead7f7153  /tmp/site.tgz" | sha256sum -c -
+          rm -rf /tmp/import
+          mkdir /tmp/import
+          tar -xzf /tmp/site.tgz -C /tmp/import
+          rm -rf site tools README.md UNDERLAG.md STATUS.md
+          cp -a /tmp/import/site site
+          cp -a /tmp/import/tools tools
+          cp -a /tmp/import/README.md README.md
+          cp -a /tmp/import/UNDERLAG.md UNDERLAG.md
+          cp -a /tmp/import/STATUS.md STATUS.md
+      - name: Committa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: importera förbättringsrunda 4"
+          git push
