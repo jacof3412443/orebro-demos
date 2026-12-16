@@ -105,16 +105,18 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 8. **Text:** Texterna är skrivna utifrån offentliga källor och innehåller inga påhittade priser, tider, telefonnummer, omdömen eller logotyper. Läs igenom formuleringar innan de visas för bolagen.
 9. **Publicering:** Sidorna ligger på GitHub Pages (repo `jacof3412443/orebro-demos`) eftersom Freebuff Sites-kvoten för publicerade sajter var full (20/20). Sidorna har `noindex, nofollow` och är avsedda som demos, inte som skarp produktionssajt.
 10. **E-post:** Saknas för alla fem och visas inte på sidorna.
-11. **Slop Score:** Antiwebslop kräver inloggning för fler mätningar. Kafé Karsbjer mättes före ombyggnaden till 33 av 100 ("Has taste"). De nya sidorna är granskade mot samma regler och mot `tools/fakta-kontroll.mjs`. Alvin mäter alla fem efter första publiceringen.
+11. **Slop Score:** Kafé Karsbjer mättes efter ombyggnaden 16 december 2026 till 0 av 100 ("Handmade", "No trace of AI"). Antiwebslop kräver inloggning för fler mätningar. De andra fyra sidorna är granskade för hand mot samma sju kategorier, se `tools/slopscore-granskning.md`. Alvin mäter alla fem efter första publiceringen.
 
 ## Kontroller
 
 - `cd site && npm run check` – Astro och TypeScript, 0 fel.
 - `cd site && npm run build` – bygger sju sidor.
 - `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes. 0 fel.
-- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla sex sidor: 0 fel.
-- Mobil 390 px: inga brutna bilder och ingen horisontell överflytning.
+- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla sex sidor, både lokalt och live: 0 fel.
+- Mobil 390 px och 360 px, både lokalt och live: inga brutna bilder och ingen horisontell överflytning.
+- Alla sex OG-bilder och alla tolv typsnittsfiler laddar på live-sajten. Alla interna ankare finns.
 - Alla bilder har alt, width och height. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
+- Slop Score för Kafé Karsbjer efter ombyggnaden: 0 av 100 ("Handmade"). Se `tools/slopscore-granskning.md`.
 
 ## Kontakt med bolagen
 

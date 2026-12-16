@@ -33,6 +33,7 @@ site/                      Astro-projektet
 .github/workflows/deploy.yml   bygger och publicerar
 tools/fakta-kontroll.mjs   fakta- och innehållskontroll av byggd sajt
 tools/fetch-fonts.mjs      hämtar självhostade typsnitt
+tools/slopscore-granskning.md   Slop Score och egen granskning
 UNDERLAG.md                källor och uppgifter per bolag
 ```
 
@@ -66,3 +67,7 @@ Alla priser, öppettider, telefonnummer och adresser kommer från `UNDERLAG.md` 
 Sidfoten innehåller bara raden "Demoversion. Uppgifterna är hämtade från publika källor, december 2026." Källor och osäkra uppgifter finns i `UNDERLAG.md`. Kontrollera allt med ägaren innan sidorna visas.
 
 Innehållet ändras i respektive sida under `site/src/pages/`, inte i någon gemensam komponent. Se `site/CLAUDE.md` och `site/DESIGN.md` för arkitektur och design.
+
+## Slop Score
+
+Kafé Karsbjer mättes efter ombyggnaden till 0 av 100 ("Handmade", "No trace of AI") på Anti Web Slop. Övriga fyra är granskade för hand mot samma kategorier. Resultat och granskning finns i `tools/slopscore-granskning.md` och `tools/slopscore-karsbjer.png`.
