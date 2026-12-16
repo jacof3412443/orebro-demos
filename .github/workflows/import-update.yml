@@ -17,7 +17,7 @@ jobs:
           fetch-depth: 0
       - name: Ladda ner och packa upp
         run: |
-          curl -fsSL -o /tmp/site.tgz "https://pomf2.lain.la/f/i9pnbqgi.tgz"
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors -o /tmp/site.tgz "https://pomf2.lain.la/f/i9pnbqgi.tgz"
           echo "1be8e9e4bec88a42e29061491c05a80ec280317a61bb3ec9a81ff3b8d426f6e6  /tmp/site.tgz" | sha256sum -c -
           rm -rf /tmp/import
           mkdir /tmp/import
