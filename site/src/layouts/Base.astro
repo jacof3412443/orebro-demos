@@ -1,0 +1,46 @@
+---
+// Baslayout för en bolagssajt. Bygger på Chalets Base (MIT).
+import '../styles/global.css';
+import { fontCssFor } from '../utils/fonts';
+import { url, absoluteUrl } from '../utils/url';
+import { ui } from '../config/ui';
+import type { SiteConfig } from '../config/types';
+import Seo from '../components/Seo.astro';
+import JsonLdLocalBusiness from '../components/JsonLdLocalBusiness.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+const homeHref = url(`/${site.slug}/`);
+const canonical = absoluteUrl(`/${site.slug}/`);
+const image = absoluteUrl(site.hero.image);
+---
+
+<!doctype html>
+<html lang="sv" data-brand={site.brand}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Seo
+      title={site.seoTitle}
+      description={site.description}
+      canonical={canonical}
+      image={image}
+      favicon={url(site.favicon)}
+    />
+    <style is:inline set:html={fontCssFor(site.brand)}></style>
+    <JsonLdLocalBusiness site={site} canonical={canonical} image={image} />
+  </head>
+  <body>
+    <a href="#content" class="skip-link">{ui.skipToContent}</a>
+    <Header site={site} homeHref={homeHref} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer site={site} homeHref={homeHref} />
+  </body>
+</html>

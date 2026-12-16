@@ -1,0 +1,127 @@
+---
+// Om bolaget: inramad bild med förskjutna former, text med nedsänkt begynnelsebokstav
+// och fyra nyckelfakta. Bygger på Chalets About (MIT).
+import type { SiteConfig } from '../../config/types';
+import { url } from '../../utils/url';
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+const { about } = site;
+---
+
+<section id="om" class="section section-alt">
+  <div class="container about-grid">
+    <figure class="about-figure reveal">
+      <img
+        src={url(about.image)}
+        alt={about.imageAlt}
+        class="about-image"
+        width="620"
+        height="775"
+        loading="lazy"
+        decoding="async"
+        style={`aspect-ratio:${about.imageRatio};object-position:${about.imagePosition ?? '50% 50%'}`}
+      />
+    </figure>
+    <div class="about-text reveal">
+      {about.eyebrow && <p class="section-eyebrow">{about.eyebrow}</p>}
+      <h2>{about.title}</h2>
+      {about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+      <dl class="about-facts">
+        {
+          about.facts.map((fact) => (
+            <div class="about-fact">
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+    gap: calc(var(--space-4) * 1.25);
+    align-items: center;
+  }
+
+  .about-figure {
+    position: relative;
+    margin: 0;
+    isolation: isolate;
+  }
+
+  .about-image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lift);
+  }
+
+  /* Dekorativa förskjutna former bakom bilden */
+  .about-figure::before {
+    content: '';
+    position: absolute;
+    inset: -16px auto auto -16px;
+    width: 110px;
+    height: 110px;
+    border-radius: var(--radius);
+    background: var(--gradient-accent);
+    opacity: 0.18;
+    z-index: 0;
+  }
+
+  .about-figure::after {
+    content: '';
+    position: absolute;
+    inset: auto -16px -16px auto;
+    width: 150px;
+    height: 150px;
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius);
+    z-index: 0;
+  }
+
+  /* Redaktionell begynnelsebokstav på första stycket */
+  .about-text p:first-of-type::first-letter {
+    font-family: var(--font-heading);
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.82;
+    padding-right: 0.12em;
+    color: var(--color-accent);
+  }
+
+  .about-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: var(--space-2) var(--space-3);
+    margin: var(--space-3) 0 0;
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .about-fact dt {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.15rem;
+  }
+
+  .about-fact dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+</style>

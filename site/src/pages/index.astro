@@ -1,38 +1,39 @@
 ---
+// Översikt: fem kort som länkar till bolagssajterna. Byggd i samma designsystem
+// som bolagssajterna (Chalet-baserade tokens och global.css).
 import '../styles/global.css';
-import '../styles/brands.css';
-import { fontFaces } from '../data/fonts';
-import { businesses } from '../data/index';
-import { url, absoluteUrl } from '../utils/url';
-import OverviewCard from '../components/OverviewCard.astro';
-
-const fontCss = fontFaces
-  .map(
-    (f) =>
-      `@font-face{font-family:'${f.family}';src:url('${url('/fonts/' + f.file)}') format('woff2');font-weight:${f.weight};font-style:${f.style};font-display:swap}`
-  )
-  .join('');
+import { fontCssFor } from '../utils/fonts';
+import { url, absoluteUrl, currentYear } from '../utils/url';
+import { sites } from '../config/sites';
+import { ui } from '../config/ui';
+import Seo from '../components/Seo.astro';
+import Logo from '../components/Logo.astro';
 
 const canonical = absoluteUrl('/');
 const title = 'Örebro-demos – fem demosajter för lokala bolag i Örebro';
 const description =
-  'Säljunderlag till Alvin: fem demosajter för lokala bolag i Örebro, byggda med Astro. Eget innehåll, egna typsnitt, färger och bilder per bolag.';
+  'Säljunderlag till Alvin: fem demosajter för lokala bolag i Örebro, byggda på samma öppna Astro-mall. Egen logotyp, egna färger, typsnitt och bilder per bolag.';
+
+const facts = [
+  '5 bolag: 2 kaféer och 3 salonger',
+  'Egen logotyp och egna bilder per bolag',
+  'Byggd på mallen Chalet (MIT)'
+];
 
 const method = [
   {
-    title: 'Brand-pack per bolag',
-    text: 'Namn, tagline, färgpalett, typsnitt, bilder, tjänster, öppettider och kontakt finns samlat i en brand-pack och i typade datafiler. Sajten byggs utifrån den.'
+    title: 'En färdig, beprövad mall',
+    text: 'Alla fem sidor bygger på samma öppna Astro-mall, Chalet (MIT). Sektionerna är hero, utbud eller tjänster, om, galleri, betyg, öppettider och kontakt. Sidorna är statiska och laddar bara lokala filer.'
   },
   {
-    title: 'Astro och noll JavaScript',
-    text: 'Statiska sidor som byggs i förväg på GitHub. Inga ramverk i webbläsaren, inga spårskript. Varje bolag har sina egna typsnitt och färger, självhostade.'
+    title: 'Egen identitet per bolag',
+    text: 'Varje bolag har egen logotyp, egen färgpalett, egna typsnitt och egna bilder. Bilderna är hämtade från bolagens publika kanaler: Instagram, Bokadirekt och Krämarens butikssida. Logotyperna är bolagets egna där de finns, annars en tillfällig ordbild.'
   },
   {
-    title: 'Kontroll före publicering',
-    text: 'Innehållet är faktakontrollerat mot de källor som står i underlaget. Varje sida är körd genom en WCAG-kontroll (axe). Priser och tider som inte är bekräftade står som tydliga platshållare.'
+    title: 'Kontrollerat innehåll och tillgänglighet',
+    text: 'Fakta är kontrollerade mot underlaget. Priser och tider som inte är bekräftade står som tydliga platshållare. Sidorna har noindex, ingen spårning, fungerar på mobil och är körda genom WCAG-kontroll (axe).'
   }
 ];
-
 ---
 
 <!doctype html>
@@ -40,255 +41,412 @@ const method = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f6f3ec" />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="sv_SE" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <style is:inline set:html={fontCss}></style>
+    <Seo
+      title={title}
+      description={description}
+      canonical={canonical}
+      image={absoluteUrl(sites[0].hero.image)}
+      favicon={url('/favicon.svg')}
+    />
+    <style is:inline set:html={fontCssFor('oversikt')}></style>
   </head>
   <body data-brand="oversikt">
-    <a class="skip-link" href="#main">Hoppa till innehållet</a>
+    <a class="skip-link" href="#content">{ui.skipToContent}</a>
 
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="brand" href={url('/')}>
-          <span class="mark" aria-hidden="true">Ö</span>
-          <span class="brand-text">
-            <span class="brand-name">Örebro-demos</span>
-            <span class="brand-sub">Säljunderlag · december 2026</span>
+    <header class="ov-header">
+      <div class="container ov-header-inner">
+        <a class="ov-brand" href={url('/')}>
+          <span class="ov-mark" aria-hidden="true">Ö</span>
+          <span class="ov-brand-text">
+            <span class="ov-brand-name">Örebro-demos</span>
+            <span class="ov-brand-sub">Säljunderlag, december 2026</span>
           </span>
         </a>
-        <a class="btn btn-primary" href="#sajter">Se sajterna</a>
+        <a class="button ov-header-cta" href="#sajter">Se sajterna</a>
       </div>
     </header>
 
-    <main id="main">
-      <section class="intro wrap">
-        <p class="eyebrow">Lokala bolag · Örebro</p>
-        <h1>Fem demosajter för lokala bolag i Örebro</h1>
-        <p class="lead">
-          En färdig sajt per bolag, byggd utifrån varje bolags egen brand-pack: egna typsnitt, egna färger,
-          egna bilder från Instagram och ett innehåll som utgår från det bolaget redan har publicerat. Inget är
-          skickat till bolagen.
-        </p>
-        <ul class="meta" role="list">
-          <li>5 bolag, 2 kaféer och 3 salonger</li>
-          <li>Byggda 15 december 2026</li>
-          <li>Bara Instagram, ingen egen sajt hittad</li>
-        </ul>
-      </section>
-
-      <section id="sajter" class="wrap section" aria-labelledby="sajter-titel">
-        <div class="section-head">
-          <p class="eyebrow">Sajterna</p>
-          <h2 id="sajter-titel">Välj ett bolag</h2>
-        </div>
-        <ul class="cards" role="list">
-          {businesses.map((b) => <OverviewCard b={b} />)}
-        </ul>
-      </section>
-
-      <section class="section-alt wrap-full" aria-labelledby="metod-titel">
-        <div class="wrap section">
-          <div class="section-head">
-            <p class="eyebrow">Så är de byggda</p>
-            <h2 id="metod-titel">Innehållet först, sedan formen</h2>
-          </div>
-          <ul class="method" role="list">
-            {method.map((m) => (
-              <li>
-                <h3>{m.title}</h3>
-                <p>{m.text}</p>
-              </li>
-            ))}
+    <main id="content">
+      <section class="ov-hero">
+        <div class="container ov-hero-inner">
+          <p class="ov-eyebrow">Lokala bolag i Örebro</p>
+          <h1>Fem demosajter för lokala bolag i Örebro</h1>
+          <p class="ov-lead">
+            En färdig sajt per bolag, byggd på samma öppna mall men med egen logotyp, egna färger, egna
+            typsnitt och egna bilder. Inget är skickat till eller visat för bolagen.
+          </p>
+          <ul class="ov-facts" role="list">
+            {facts.map((fact) => <li>{fact}</li>)}
           </ul>
+        </div>
+        <svg class="ov-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60V34c180-22 360-24 540-6s360 24 540 6 280-28 360-24v50z" />
+        </svg>
+      </section>
+
+      <section id="sajter" class="section" aria-labelledby="sajter-titel">
+        <div class="container">
+          <p class="section-eyebrow">Sajterna</p>
+          <h2 id="sajter-titel">Välj ett bolag</h2>
+          <ul class="ov-cards" role="list">
+            {
+              sites.map((site) => (
+                <li>
+                  <article class="card ov-card reveal">
+                    <figure class="ov-card-media">
+                      <img
+                        src={url(site.hero.image)}
+                        alt={site.hero.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        width="600"
+                        height="375"
+                      />
+                    </figure>
+                    <div class="ov-card-body">
+                      <div class="ov-card-logo">
+                        <Logo site={site} tone="light" size="card" />
+                      </div>
+                      <p class="ov-card-cat">{site.category}</p>
+                      <h3>{site.name}</h3>
+                      <p class="ov-card-text">{site.overview.summary}</p>
+                      <p class="ov-card-proof">{site.overview.proof}</p>
+                      <p class="ov-card-cta">
+                        <a class="button" href={url(`/${site.slug}/`)}>
+                          Visa {site.name}
+                        </a>
+                      </p>
+                    </div>
+                  </article>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </section>
+
+      <section class="section section-alt" aria-labelledby="metod-titel">
+        <div class="container">
+          <p class="section-eyebrow">Så är de byggda</p>
+          <h2 id="metod-titel">Samma mall, egen identitet</h2>
+          <div class="grid-3 ov-method">
+            {
+              method.map((item) => (
+                <article class="card method-card reveal">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))
+            }
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap footer-bottom">
-        <p class="small">
-          Demosajter framtagna till Alvin som säljunderlag. Bilderna kommer från bolagens egna Instagram-konton.
-          Uppgifter om öppettider, priser och telefonnummer är hämtade från Instagram, Google Maps, Bokadirekt,
-          Foodora och Bolagsfakta i december 2026 och behöver bekräftas av respektive ägare. Logotyperna är
-          tillfälliga ordbilder, utom RS Barbers logotyp som är hämtad från bolagets eget inlägg.
+    <footer class="ov-footer">
+      <div class="container">
+        <p class="ov-footer-demo">
+          Demosajter framtagna till Alvin som säljunderlag. Bilderna kommer från bolagens egna Instagram-konton,
+          från Bokadirekt och från Krämarens butikssida. Uppgifter om öppettider, priser och telefonnummer är hämtade
+          från Instagram, Google Maps, Bokadirekt, Foodora, Kramaren och Bolagsfakta i december 2026 och behöver
+          bekräftas av respektive ägare. Logotyperna är bolagets egna för HairbyKiiba och RS Barber; övriga är
+          tillfälliga ordbilder framtagna för demosidan. Mallen Chalet är licensierad under MIT.
         </p>
-        <p class="small">© 2026 Örebro-demos · Demosida</p>
+        <p class="ov-footer-copy">© {currentYear} Örebro-demos. Demosida.</p>
       </div>
     </footer>
   </body>
 </html>
 
 <style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+  body {
+    background: var(--color-bg);
   }
 
-  .header-inner {
+  .ov-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+    --color-focus-ring: var(--color-accent-bright);
+  }
+
+  .ov-header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    min-height: 4.6rem;
+    gap: var(--space-2);
+    min-height: 72px;
   }
 
-  .brand {
+  .ov-brand {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    min-height: 2.9rem;
-    padding-block: 0.2rem;
+    min-height: 44px;
     text-decoration: none;
-    color: var(--ink);
+    color: var(--color-dark-text);
   }
 
-  .mark {
+  .ov-brand:hover {
+    color: var(--color-accent-bright);
+  }
+
+  .ov-mark {
     display: grid;
     place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 42px;
+    height: 42px;
     border-radius: 50%;
-    background: var(--accent);
-    color: var(--on-accent);
-    font-family: var(--display);
-    font-size: 1.2rem;
+    background: var(--color-accent-bright);
+    color: var(--color-dark-bg);
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
     line-height: 1;
   }
 
-  .brand-text {
+  .ov-brand-text {
     display: flex;
     flex-direction: column;
-    line-height: 1.15;
+    line-height: 1.1;
   }
 
-  .brand-name {
-    font-family: var(--display);
-    font-size: 1.3rem;
+  .ov-brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.45rem;
   }
 
-  .brand-sub {
+  .ov-brand-sub {
+    font-size: 0.72rem;
+    color: var(--color-dark-text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  .ov-header-cta {
+    padding: 0.62rem 1.15rem;
+    font-size: var(--text-sm);
+    min-height: 2.6rem;
+    box-shadow: none;
+  }
+
+  .ov-hero {
+    position: relative;
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+    overflow: hidden;
+    isolation: isolate;
+    --color-focus-ring: var(--color-accent-bright);
+  }
+
+  .ov-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(
+        58% 78% at 84% 8%,
+        color-mix(in srgb, var(--color-accent-bright) 26%, transparent) 0%,
+        transparent 62%
+      ),
+      radial-gradient(
+        44% 60% at 6% 96%,
+        color-mix(in srgb, var(--color-accent) 36%, transparent) 0%,
+        transparent 64%
+      ),
+      var(--color-dark-bg);
+  }
+
+  .ov-hero-inner {
+    padding-block: calc(var(--space-section) * 0.9) var(--space-section);
+    max-width: 880px;
+    margin-inline: auto;
+  }
+
+  .ov-eyebrow {
+    color: var(--color-accent-bright);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
     font-size: 0.82rem;
-    color: var(--muted);
+    margin-bottom: var(--space-2);
   }
 
-  .intro {
-    padding-block: clamp(3rem, 2rem + 5vw, 6rem) clamp(1.5rem, 3vw, 2.5rem);
-    max-width: 52rem;
+  .ov-hero h1 {
+    color: var(--color-dark-text);
+    margin-bottom: var(--space-2);
   }
 
-  .intro h1 {
-    margin-top: 1rem;
-  }
-
-  .intro .lead {
-    margin-top: 1.4rem;
+  .ov-lead {
+    color: var(--color-dark-text-muted);
+    font-size: var(--text-lg);
     max-width: 40rem;
   }
 
-  .meta {
-    list-style: none;
-    padding: 0;
-    margin-top: 2rem;
+  .ov-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: var(--space-1);
+    list-style: none;
+    padding: 0;
+    margin: var(--space-3) 0 0;
   }
 
-  .meta li {
-    font-size: 0.83rem;
+  .ov-facts li {
+    border: 1px solid color-mix(in srgb, var(--color-dark-text) 24%, transparent);
+    background: color-mix(in srgb, var(--color-dark-bg) 55%, transparent);
+    color: var(--color-dark-text);
+    font-size: var(--text-sm);
     font-weight: 600;
-    color: var(--ink);
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    padding: 0.5rem 0.95rem;
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-pill);
   }
 
-  .cards {
+  .ov-wave {
+    display: block;
+    width: 100%;
+    height: 56px;
+    margin-top: -1px;
+  }
+
+  .ov-wave path {
+    fill: var(--color-bg);
+  }
+
+  .ov-cards {
     list-style: none;
     padding: 0;
+    margin-top: var(--space-3);
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.25rem, 2.5vw, 2rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+    gap: var(--space-3);
   }
 
-  .wrap-full {
-    margin-top: clamp(2rem, 5vw, 4rem);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .method {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1.5rem, 3vw, 3rem);
-  }
-
-  .method h3 {
-    font-family: var(--body);
-    font-size: 1.02rem;
-    font-weight: 700;
-    letter-spacing: 0.005em;
-  }
-
-  .method p {
-    margin-top: 0.6rem;
-    color: var(--muted);
-    line-height: 1.62;
-    max-width: 34rem;
-  }
-
-  .site-footer {
-    padding-block: clamp(2rem, 4vw, 3rem);
-  }
-
-  .footer-bottom {
+  .ov-card {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 1rem 3rem;
+    flex-direction: column;
+    padding: 0;
+    height: 100%;
   }
 
-  .footer-bottom .small {
-    max-width: 64ch;
-    flex: 1 1 30rem;
+  .ov-card-media {
+    margin: 0;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-surface-alt);
   }
 
-  .footer-bottom .small:last-child {
-    flex: 0 0 auto;
-    white-space: nowrap;
+  .ov-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 420ms ease;
   }
 
-  @media (max-width: 960px) {
-    .cards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (hover: hover) {
+    .ov-card:hover .ov-card-media img {
+      transform: scale(1.04);
     }
-    .method {
-      grid-template-columns: 1fr;
-    }
   }
 
-  @media (max-width: 620px) {
-    .cards {
-      grid-template-columns: 1fr;
-    }
-    .brand-sub {
+  .ov-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: var(--space-3);
+    flex: 1;
+  }
+
+  .ov-card-logo {
+    margin-bottom: 0.2rem;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ov-card-cat {
+    margin: 0;
+    color: var(--color-accent);
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .ov-card h3 {
+    margin: 0;
+    font-size: 1.7rem;
+  }
+
+  .ov-card-text {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .ov-card-proof {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .ov-card-cta {
+    margin: auto 0 0;
+    padding-top: var(--space-2);
+    max-width: none;
+  }
+
+  .method-card h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.45rem;
+  }
+
+  .method-card p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .ov-footer {
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+    padding-block: var(--space-4) var(--space-3);
+  }
+
+  .ov-footer-demo {
+    color: var(--color-dark-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    max-width: 88ch;
+  }
+
+  .ov-footer-copy {
+    margin-top: var(--space-2);
+    color: var(--color-dark-text-muted);
+    font-size: 0.8rem;
+  }
+
+  @media (max-width: 600px) {
+    .ov-brand-sub {
       display: none;
+    }
+
+    .ov-header-cta {
+      padding: 0.55rem 0.9rem;
+      min-height: 44px;
+      font-size: 0.82rem;
+    }
+
+    .ov-hero-inner {
+      padding-block: calc(var(--space-section) * 0.7) var(--space-section);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ov-card:hover .ov-card-media img {
+      transform: none;
     }
   }
 </style>

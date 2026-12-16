@@ -1,187 +1,189 @@
 ---
-import type { Business } from '../data/types';
-import Mark from './Mark.astro';
+// Sidfot: logotyp, adress, ankarlänkar, externa profiler, demotext.
+// Bygger på Chalets Footer (MIT), anpassad för flera bolag och demomärkning.
+import type { SiteConfig } from '../config/types';
+import { ui } from '../config/ui';
+import { url, currentYear } from '../utils/url';
+import Logo from './Logo.astro';
 
 interface Props {
-  business: Business;
+  site: SiteConfig;
+  homeHref: string;
 }
 
-const { business: b } = Astro.props;
-const ig = b.visit.actions.find((a) => a.icon === 'instagram');
-const igHandle = ig ? '@' + (ig.href.split('/').filter(Boolean).pop() ?? '').toLowerCase() : '';
+const { site, homeHref } = Astro.props;
+const navLinks = [...site.nav, { label: ui.findUsTitle, href: '#hitta-hit' }].filter(
+  (item, index, arr) => arr.findIndex((x) => x.href === item.href) === index
+);
 ---
 
 <footer class="site-footer">
-  <div class="wrap footer-grid">
+  <div class="container footer-grid">
     <div class="footer-brand">
-      <div class="footer-brand-row">
-        <Mark business={b} size="sm" />
-        <p class="footer-name">{b.name}</p>
-      </div>
-      <p class="footer-line">{b.category}, {b.sub}</p>
+      <a href={homeHref} class="footer-logo">
+        <Logo site={site} tone="dark" size="footer" />
+        <span class="sr-only">, {ui.backToTop}</span>
+      </a>
+      <p class="footer-text">
+        {site.business.address.street}<br />
+        {site.business.address.postalCode} {site.business.address.city}
+      </p>
+      <p class="footer-text">
+        <a href={site.business.phoneHref}>{site.business.phone}</a>
+      </p>
     </div>
 
-    <nav aria-label="Sidfot">
-      <h2 class="footer-title">Sidan</h2>
-      <ul class="footer-list" role="list">
-        {b.nav.map((item) => (
-          <li><a href={item.href}>{item.label}</a></li>
-        ))}
-      </ul>
+    <nav class="footer-nav" aria-label={ui.onThisPage}>
+      <p class="footer-heading">{ui.onThisPage}</p>
+      {navLinks.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
 
-    <div>
-      <h2 class="footer-title">Kontakt</h2>
-      <ul class="footer-list" role="list">
-        <li>
-          <span class="footer-address">{b.visit.address.line1}<br />{b.visit.address.line2}</span>
-        </li>
-        {b.visit.phone && (
-          <li><a href={`tel:${b.visit.phone.replace(/[^0-9+]/g, '')}`}>{b.visit.phone}</a></li>
-        )}
-        {ig && (
-          <li>
-            <a href={ig.href} target="_blank" rel="noopener noreferrer">
-              {igHandle} på Instagram<span class="sr-only"> (öppnas i ny flik)</span>
+    <nav class="footer-nav" aria-label={ui.moreLinks}>
+      <p class="footer-heading">{ui.moreLinks}</p>
+      {
+        site.business.socialProfiles
+          .filter((href) => href.includes('instagram'))
+          .map((href) => (
+            <a href={href} target="_blank" rel="noopener noreferrer">
+              Instagram<span class="sr-only"> {ui.openInNewTab}</span>
             </a>
-          </li>
-        )}
-      </ul>
-    </div>
+          ))
+      }
+      {
+        site.business.booking && (
+          <a href={site.business.booking.url} target="_blank" rel="noopener noreferrer">
+            {site.business.booking.label}
+            <span class="sr-only"> {ui.openInNewTab}</span>
+          </a>
+        )
+      }
+      <a href={site.business.rating.url} target="_blank" rel="noopener noreferrer">
+        Omdömen {site.business.rating.sourceLabel}
+        <span class="sr-only"> {ui.openInNewTab}</span>
+      </a>
+      <a href={url('/')}>{ui.allDemos}</a>
+    </nav>
   </div>
 
-  <div class="wrap footer-bottom">
-    <p class="small footer-note">{b.demoNote}</p>
-    <p class="small footer-copy">© 2026 {b.name} · Demosida</p>
+  <div class="container footer-bottom">
+    <p class="footer-demo">{site.demoNote}</p>
+    <p class="footer-copyright">
+      &copy; {currentYear} {site.name}. {ui.demoLabel}. {ui.allRightsReserved}.
+    </p>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding-top: clamp(2.5rem, 4vw, 3.5rem);
-    padding-bottom: 2rem;
+    background: var(--color-dark-bg);
+    color: var(--color-dark-text);
+    padding-block: var(--space-4) var(--space-3);
+    border-top: 1px solid color-mix(in srgb, var(--color-dark-text) 10%, transparent);
+    --color-focus-ring: var(--color-accent-bright);
   }
 
   .footer-grid {
     display: grid;
-    grid-template-columns: 1.4fr 1fr 1fr;
-    gap: 2rem 3rem;
-    padding-bottom: clamp(2rem, 4vw, 3rem);
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: var(--space-3);
+    margin-bottom: var(--space-3);
   }
 
-  .footer-brand-row {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    margin-bottom: 0.6rem;
+  @media (max-width: 820px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
   }
 
-  .footer-name {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: 1.5rem;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
-  }
-
-  .footer-line {
-    font-size: 0.92rem;
-    color: var(--muted);
-    line-height: 1.45;
-  }
-
-  .footer-title {
-    font: 700 0.95rem / 1.3 var(--body);
-    color: var(--ink);
-    margin-bottom: 0.7rem;
-  }
-
-  .footer-list {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-    font-size: var(--step--1);
-  }
-
-  .footer-list li {
-    line-height: 1.5;
-  }
-
-  .footer-list a {
+  .footer-logo {
     display: inline-flex;
     align-items: center;
-    min-height: 2.5rem;
-    padding-block: 0.25rem;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.22em;
-    color: var(--ink);
-    transition: text-decoration-color var(--t-fast), color var(--t-fast);
+    min-height: 44px;
+    padding-inline: 0.55rem;
+    margin-inline: -0.55rem;
+    color: var(--color-dark-text);
+    text-decoration: none;
+    margin-bottom: var(--space-1);
   }
 
-  .footer-list a:hover {
-    text-decoration-color: var(--accent-text);
-    color: var(--accent-text);
+  .footer-logo:hover {
+    color: var(--color-accent-bright);
   }
 
-  .footer-address {
-    color: var(--ink);
+  .footer-text,
+  .footer-text a {
+    color: var(--color-dark-text-muted);
+    font-size: var(--text-sm);
+    margin-bottom: 0.35rem;
+  }
+
+  .footer-text a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+
+  .footer-text a:hover {
+    color: var(--color-accent-bright);
+  }
+
+  .footer-heading {
+    font-weight: 700;
+    font-size: var(--text-sm);
+    color: var(--color-dark-text);
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.02em;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-nav a {
+    color: var(--color-dark-text-muted);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding-block: 0.15rem;
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent-bright);
   }
 
   .footer-bottom {
+    border-top: 1px solid color-mix(in srgb, var(--color-dark-text) 12%, transparent);
+    padding-top: var(--space-3);
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
-  .footer-note {
-    max-width: 64ch;
+  .footer-demo {
+    color: var(--color-dark-text-muted);
     font-size: 0.8rem;
     line-height: 1.6;
+    max-width: 82ch;
   }
 
-  .footer-copy {
-    white-space: nowrap;
-  }
-
-  :global([data-brand='rsbarber']) .footer-name {
-    font-family: var(--display);
-    font-weight: 400;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-size: 1.5rem;
+  .footer-copyright {
+    color: var(--color-dark-text-muted);
+    font-size: 0.8rem;
   }
 
   @media (max-width: 820px) {
-    .footer-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .footer-brand {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (max-width: 820px) {
-    .footer-list {
-      gap: 0;
+    .footer-nav a {
+      min-height: 44px;
+      min-width: 44px;
     }
 
-    .footer-list a {
-      min-height: 2.75rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
+    .footer-text a {
+      min-height: 44px;
     }
   }
 </style>

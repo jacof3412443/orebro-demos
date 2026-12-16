@@ -1,16 +1,8 @@
 ---
 import '../styles/global.css';
-import '../styles/brands.css';
-import { fontFaces } from '../data/fonts';
-import { businesses } from '../data/index';
-import { url } from '../utils/url';
-
-const fontCss = fontFaces
-  .map(
-    (f) =>
-      `@font-face{font-family:'${f.family}';src:url('${url('/fonts/' + f.file)}') format('woff2');font-weight:${f.weight};font-style:${f.style};font-display:swap}`
-  )
-  .join('');
+import { fontCssFor } from '../utils/fonts';
+import { url, currentYear } from '../utils/url';
+import { ui } from '../config/ui';
 ---
 
 <!doctype html>
@@ -18,47 +10,24 @@ const fontCss = fontFaces
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Sidan hittades inte – Örebro-demos</title>
+    <title>{ui.notFoundTitle} – Örebro-demos</title>
+    <meta name="description" content={ui.notFoundText} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    <style is:inline set:html={fontCss}></style>
+    <style is:inline set:html={fontCssFor('oversikt')}></style>
   </head>
-  <body>
-    <main id="main" class="wrap notfound">
-      <p class="eyebrow">404</p>
-      <h1>Sidan hittades inte</h1>
-      <p class="lead">Adressen finns inte. Gå tillbaka till översikten eller välj en av sajterna.</p>
-      <ul class="links" role="list">
-        <li><a class="btn btn-primary" href={url('/')}>Till översikten</a></li>
-        {businesses.map((b) => (
-          <li><a class="link-quiet" href={url(`/${b.slug}/`)}>{b.name}</a></li>
-        ))}
-      </ul>
+  <body data-brand="oversikt">
+    <a class="skip-link" href="#content">{ui.skipToContent}</a>
+    <main id="content" class="container page-content">
+      <p class="section-eyebrow">404</p>
+      <h1>{ui.notFoundTitle}</h1>
+      <p>{ui.notFoundText}</p>
+      <p style="margin-top: 1.5rem">
+        <a class="button" href={url('/')}>{ui.notFoundCta}</a>
+      </p>
     </main>
+    <footer class="container" style="padding-block: 2rem; color: var(--color-text-muted); font-size: 0.85rem">
+      © {currentYear} Örebro-demos. {ui.demoLabel}.
+    </footer>
   </body>
 </html>
-
-<style>
-  .notfound {
-    padding-block: clamp(4rem, 8vw, 8rem);
-    max-width: 44rem;
-  }
-
-  .notfound h1 {
-    margin-top: 1rem;
-  }
-
-  .notfound .lead {
-    margin-top: 1rem;
-  }
-
-  .links {
-    list-style: none;
-    padding: 0;
-    margin-top: 2rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.5rem;
-  }
-</style>

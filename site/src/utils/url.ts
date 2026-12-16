@@ -7,11 +7,10 @@ export function url(path: string): string {
   return BASE + (path.startsWith('/') ? path : `/${path}`);
 }
 
-/** Absolut adress (används för canonical och Open Graph). */
+/** Absolut adress (används för canonical, Open Graph och JSON-LD). */
 export function absoluteUrl(path: string): string {
   const site = (import.meta.env.SITE ?? 'https://jacof3412443.github.io').replace(/\/$/, '');
   return site + url(path);
 }
 
-/** Dagens öppetstatus går inte att räkna ut utan JS; vi visar bara tabellen. */
 export const currentYear = new Date().getFullYear();

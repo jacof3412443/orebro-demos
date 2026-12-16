@@ -1,0 +1,39 @@
+---
+// En bolagssajt per slug. Samma sektioner och mall för alla fem; innehåll,
+// färger, typsnitt, logotyp och bilder kommer från respektive config.
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/sections/Hero.astro';
+import Services from '../../components/sections/Services.astro';
+import About from '../../components/sections/About.astro';
+import Gallery from '../../components/sections/Gallery.astro';
+import Proof from '../../components/sections/Proof.astro';
+import PracticalInfo from '../../components/sections/PracticalInfo.astro';
+import CtaBanner from '../../components/sections/CtaBanner.astro';
+import Contact from '../../components/sections/Contact.astro';
+import { sites } from '../../config/sites';
+import type { SiteConfig } from '../../config/types';
+
+export function getStaticPaths() {
+  return sites.map((site) => ({
+    params: { slug: site.slug },
+    props: { site }
+  }));
+}
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+---
+
+<Base site={site}>
+  <Hero site={site} />
+  <Services site={site} />
+  <About site={site} />
+  <Gallery site={site} />
+  <Proof site={site} />
+  <PracticalInfo site={site} />
+  <CtaBanner site={site} />
+  <Contact site={site} />
+</Base>

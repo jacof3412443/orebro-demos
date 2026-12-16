@@ -1,231 +1,203 @@
 ---
-import type { Business } from '../data/types';
-import { url } from '../utils/url';
-import Icon from './Icon.astro';
-import Mark from './Mark.astro';
-import Button from './Button.astro';
+// Sticky mörk sidhuvud med logotyp, ankarlänkar och huvudknapp.
+// Mobilmenyn använder mallen Chalets lilla skript (cirka 12 rader).
+// Bygger på Chalets Header (MIT).
+import type { SiteConfig } from '../config/types';
+import { ui } from '../config/ui';
+import Logo from './Logo.astro';
 
 interface Props {
-  business: Business;
+  site: SiteConfig;
+  homeHref: string;
 }
 
-const { business: b } = Astro.props;
+const { site, homeHref } = Astro.props;
 ---
 
 <header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href={url(`/${b.slug}/`)}>
-      <Mark business={b} />
-      <span class="brand-text">
-        <span class="brand-name">{b.name}</span>
-        <span class="brand-sub">{b.sub}</span>
-      </span>
+  <div class="container header-inner">
+    <a href={homeHref} class="brand">
+      <Logo site={site} tone="dark" size="header" />
+      <span class="sr-only">, {ui.backToTop}</span>
     </a>
 
-    <nav class="nav" aria-label="Huvudmeny">
-      {b.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    <button
+      id="menu-burger"
+      class="burger"
+      type="button"
+      aria-expanded="false"
+      aria-controls="main-menu"
+      aria-label={ui.menuOpenLabel}
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-menu" class="nav" aria-label="Huvudmeny">
+      {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a
+        class="button nav-cta"
+        href={site.headerCta.href}
+        target={site.headerCta.external ? '_blank' : undefined}
+        rel={site.headerCta.external ? 'noopener noreferrer' : undefined}
+      >
+        {site.headerCta.label}
+        {site.headerCta.external && <span class="sr-only"> {ui.openInNewTab}</span>}
+      </a>
     </nav>
-
-    <div class="header-actions">
-      <div class="header-cta">
-        <Button action={b.headerCta} />
-      </div>
-
-      <details class="menu">
-        <summary aria-label="Öppna meny">
-          <Icon name="menu" />
-        </summary>
-        <nav class="menu-panel" aria-label="Mobilmeny">
-          {b.nav.map((item) => <a href={item.href}>{item.label}</a>)}
-          <div class="menu-cta">
-            <Button action={b.headerCta} />
-          </div>
-        </nav>
-      </details>
-    </div>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var burger = document.getElementById('menu-burger');
+    var menu = document.getElementById('main-menu');
+    if (!burger || !menu) return;
+    function setOpen(open) {
+      menu.classList.toggle('open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Stäng menyn' : 'Öppna menyn');
+    }
+    burger.addEventListener('click', function () {
+      setOpen(!menu.classList.contains('open'));
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a')) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+  })();
+</script>
 
 <style>
   .site-header {
     position: sticky;
     top: 0;
-    z-index: 60;
-    background: color-mix(in srgb, var(--bg) 90%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--line);
+    z-index: 50;
+    background: color-mix(in srgb, var(--color-dark-bg) 92%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-dark-text) 12%, transparent);
+    --color-focus-ring: var(--color-accent-bright);
   }
 
   .header-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
-    min-height: 4.6rem;
-    padding-block: 0.6rem;
+    gap: var(--space-2);
+    min-height: 72px;
   }
 
   .brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.75rem;
-    min-height: 2.9rem;
-    padding-block: 0.2rem;
+    min-height: 44px;
+    padding-inline: 0.65rem;
+    margin-inline: -0.65rem;
+    color: var(--color-dark-text);
     text-decoration: none;
-    color: var(--ink);
-    min-width: 0;
+    transition: color var(--transition);
   }
 
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-
-  .brand-name {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.15rem;
-    letter-spacing: 0.005em;
-    white-space: nowrap;
-  }
-
-  .brand-sub {
-    font-size: 0.82rem;
-    line-height: 1.25;
-    color: var(--muted);
-    white-space: nowrap;
+  .brand:hover {
+    color: var(--color-accent-bright);
   }
 
   .nav {
     display: flex;
-    gap: 1.75rem;
-    margin-inline-start: auto;
-  }
-
-  .nav a {
-    font-size: var(--step--1);
-    font-weight: 600;
-    text-decoration: none;
-    color: var(--ink);
-    padding-block: 0.35rem;
-    border-bottom: 1.5px solid transparent;
-    transition: border-color var(--t-fast), color var(--t-fast);
-  }
-
-  .nav a:hover {
-    border-color: var(--accent-text);
-    color: var(--accent-text);
-  }
-
-  .header-actions {
-    display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1.3rem;
+    flex-wrap: wrap;
   }
 
-  .header-cta {
-    display: none;
-  }
-
-  /* Mobilmeny utan JavaScript */
-  .menu {
-    position: relative;
-  }
-
-  .menu summary {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--btn-radius);
-    color: var(--ink);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .menu summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .menu summary .icon {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-
-  .menu-panel {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 0.7rem);
-    width: min(18rem, calc(100vw - 2.5rem));
-    display: flex;
-    flex-direction: column;
-    padding: 0.75rem;
-    background: var(--card);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-card);
-    box-shadow: 0 24px 50px -24px rgba(0, 0, 0, 0.35);
-  }
-
-  .menu-panel a:not(.btn) {
-    padding: 0.7rem 0.75rem;
+  .nav a:not(.nav-cta) {
+    color: var(--color-dark-text-muted);
     text-decoration: none;
+    font-size: var(--text-sm);
     font-weight: 600;
-    border-radius: 4px;
-    color: var(--ink);
+    padding-block: 0.45rem;
+    transition: color var(--transition);
   }
 
-  .menu-panel a:not(.btn):hover {
-    background: var(--surface);
+  .nav a:not(.nav-cta):hover {
+    color: var(--color-accent-bright);
   }
 
-  .menu-cta {
-    margin-top: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--line);
+  .nav-cta {
+    padding: 0.62rem 1.15rem;
+    font-size: var(--text-sm);
+    min-height: 2.6rem;
+    box-shadow: none;
   }
 
-  .menu-cta :global(.btn) {
-    width: 100%;
+  .nav-cta:hover {
+    box-shadow: var(--shadow-glow);
   }
 
-  @media (max-width: 960px) {
+  .burger {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    padding: var(--space-1);
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+  }
+
+  .burger span {
+    width: 24px;
+    height: 2.5px;
+    background: var(--color-dark-text);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .burger {
+      display: flex;
+    }
+
     .nav {
       display: none;
+      position: absolute;
+      top: 72px;
+      left: 0;
+      right: 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      background: var(--color-dark-bg);
+      border-bottom: 1px solid color-mix(in srgb, var(--color-dark-text) 12%, transparent);
+      padding-bottom: var(--space-2);
+      max-height: calc(100vh - 72px);
+      overflow-y: auto;
+      box-shadow: 0 18px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav.open {
+      display: flex;
+    }
+
+    .nav a:not(.nav-cta) {
+      display: flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0.6rem var(--space-3);
+      border-top: 1px solid color-mix(in srgb, var(--color-dark-text) 12%, transparent);
+    }
+
+    .nav-cta {
+      margin: var(--space-2) var(--space-3) 0;
+      align-self: flex-start;
+      padding: 0.8rem 1.5rem;
+      font-size: var(--text-base);
     }
   }
-
-  @media (min-width: 600px) {
-    .header-cta {
-      display: block;
-    }
-  }
-
-  @media (min-width: 961px) {
-    .menu {
-      display: none;
-    }
-  }
-
-  @media (max-width: 599px) {
-    .menu-cta {
-      display: block;
-    }
-  }
-
-  @media (min-width: 600px) {
-    .menu-cta {
-      display: none;
-    }
-  }
-
-  :global([data-brand='rsbarber']) .brand-name {
-    text-transform: uppercase;
-    font-size: 1.45rem;
-    letter-spacing: 0.05em;
-  }
-
-
 </style>
