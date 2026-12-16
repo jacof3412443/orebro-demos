@@ -24,10 +24,10 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Tog bort den röda ramen runt pristavlan och de röda toppstrecken på betygsblocket och öppettidsrutan. Pristavlan och öppettiderna är kvar som grå ytor med stor typ.
 - Ökade rubriken i öppettidsrutan till 2 rem.
 
-## Runda 5 – gjord lokalt, publiceras efter denna status
+## Runda 5 – publicerad
 
 - Fokusmarkeringar: varje sida har nu en ring som syns mot sin sektionsbakgrund (ljus på mörka ytor, mörk på ljusa och färgade ytor). Kontrasten är kontrollerad med tangentbordsnavigering.
-- Träffytor: fristående länkar, navigeringslänkar och ordmärken är minst 44×44 px. Inga träffytor är under 44 px i bredd eller höjd.
+- Träffytor: fristående länkar, navigeringslänkar och ordmärken är minst 44×44 px. Översiktens och 404:s länkar fick samma min-höjd efter livekontrollen.
 - Copy: Kafé Karsbjers varulista är en ren namnlista, Bai Cha har tagit bort "och desserter" och "Nya smaker dyker upp på Instagram", HairbyKiiba skriver "Klippning, färg och balayage" utan ordet styling och bokning sker via Bokadirekt eller SMS. Källor är tillagda där de saknades.
 - Hero-ramar: Karsbjer har en matt pappersram, HairbyKiiba ingen ram, Bai Cha behåller sin korallram och övriga sina egna lösningar. Sidorna delar inte längre samma rammönster.
 - Bildrutnät: Bai Cha och HairbyKiiba visar nu bildtexterna under alla bilder. Tidigare hamnade de mellanliggande bildtexterna utanför rutnätet och täcktes av nästa bild.
@@ -35,7 +35,9 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - 404 har fått en egen OG-bild (`og/404.jpg`, 1200×630) i stället för översiktens.
 - Oanvända CSS-variabler och oanvänd `currentYear` är borttagna. `tools/fetch-fonts.mjs` hämtar IBM Plex Sans som en viktområdesfil.
 
-## Kontroller efter runda 5 (lokalt)
+## Kontroller efter runda 5
+
+Lokalt:
 
 - `npm run check`: 0 fel, 0 varningar, 0 tips.
 - `npm run build`: 7 sidor byggda.
@@ -46,9 +48,19 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - 360 och 390 px: ingen horisontell överflytning, inga brutna bilder, en `<h1>` per sida, alla interna ankare har mål.
 - Visuell kontroll av alla fem sidor på desktop och telefon, samt bildrutnäten i Bai Cha och HairbyKiiba.
 
+Live efter publicering:
+
+- Alla fem sidor, översikten och 404 svarar 200.
+- axe-core vid 1440 och 390 px: 0 fel på alla fem sidor, översikten och 404.
+- Playwright: inga träffytor under 44×44 px, synlig fokusram med minst 3:1, inga brutna bilder, ingen horisontell överflytning, en `<h1>` per sida och alla interna ankare har mål.
+- Bai Cha live: om-partiet har `rgb(232, 131, 92)` och dryckesraderna har `border-left: 0px`.
+- RS Barber live: brödtexten har `rgb(230, 224, 212)` och pristavla, betygsblock och öppettidsruta har `border-top: 0px`.
+- Typsnitt live: RS Barber laddar `ibm-plex-sans-400-600-latin.woff2`; inga gamla IBM Plex-filer används.
+- Bai Cha och HairbyKiiba live: alla bildtexter ligger innanför sina figurer.
+- 404 live: `og:image` pekar på `og/404.jpg`; alla OG-bilder svarar 200.
+
 ## Kvar
 
-1. Publicera runda 5 och kontrollera live med axe, 360/390 px, bilder, ankare, fokus, träffytor, OG-bilder och beräknade färger.
-2. Mät om Bai Cha och RS Barber på Anti Web Slop när kvoten fylls på. Mät också översikten `/`.
-3. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`.
-4. Kontrollera logotyp- och bildrättigheter med bolagen.
+1. Mät om Bai Cha och RS Barber på Anti Web Slop när kvoten fylls på. Mät också översikten `/`.
+2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`.
+3. Kontrollera logotyp- och bildrättigheter med bolagen.
