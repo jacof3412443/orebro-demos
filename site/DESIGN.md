@@ -51,7 +51,8 @@ Varje sida har egna CSS-variabler för typstorlekar och avstånd. Inga Tailwind-
 ## Tillgänglighet
 
 - Kontrast: alla textpar är mätta mot WCAG AA (≥ 4,5:1). Stora rubriker och stora prissiffror får använda 3:1.
-- Fokusram: 3 px med 3 px offset. På mörka ytor byts ringen mot en ljus färg.
+- Fokusram: 3 px med 3 px offset. Ringen har alltid minst 3:1 mot ytan bakom och byter färg mot sektionens bakgrund: ljus ring på mörka ytor, mörk ring på ljusa och färgade ytor.
+- Fristående textlänkar (telefon, karta, Instagram, betyg) har min-höjd 44 px.
 - Externa länkar öppnas i ny flik med `rel="noopener noreferrer"` och skärmläsartext.
 - `prefers-reduced-motion` stänger av mjuk scrollning.
 - Alla interna ankare har ett mål på sidan.
@@ -61,5 +62,6 @@ Varje sida har egna CSS-variabler för typstorlekar och avstånd. Inga Tailwind-
 - `npm run check` – Astro och TypeScript (strict).
 - `npm run build` och `node tools/fakta-kontroll.mjs` i repo-roten – fakta, noindex, basadresser, interna ankare, länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes.
 - axe-core (WCAG 2.0/2.1/2.2 A och AA) körd mot alla sex sidor med 0 fel.
-- Mobil 390 px utan horisontell överflytning och utan brutna bilder.
-- OG-bilder 1200×630 i `public/og/`.
+- Mobil 360 och 390 px utan horisontell överflytning och utan brutna bilder.
+- Fokusringar och träffytor kontrollerade med tangentbordsnavigering i Playwright: alla fokuserbara element har synlig ring med minst 3:1 mot underlaget och alla träffytor är minst 44×44 px.
+- OG-bilder 1200×630 i `public/og/` för fem sidor, översikt och 404 (egen bild).

@@ -16,7 +16,7 @@ const families = [
   { name: 'bodoni-moda', query: 'Bodoni+Moda:opsz,wght@6..96,400..900' },
   { name: 'jost', query: 'Jost:wght@400..700' },
   { name: 'big-shoulders-display', query: 'Big+Shoulders+Display:wght@100..900' },
-  { name: 'ibm-plex-sans', query: 'IBM+Plex+Sans:wght@400;500;600' },
+  { name: 'ibm-plex-sans', query: 'IBM+Plex+Sans:wght@400..600' },
   { name: 'rokkitt', query: 'Rokkitt:wght@400..700' },
   { name: 'cabin', query: 'Cabin:wght@400..700' }
 ];

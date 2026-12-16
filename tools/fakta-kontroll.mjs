@@ -388,6 +388,13 @@ if (sharp) {
       fail(`${c.og}: og-bilden är ${m.width}x${m.height}, ska vara 1200x630`);
     }
   }
+  for (const f of ['og/oversikt.jpg', 'og/404.jpg']) {
+    if (!exists(f)) continue;
+    const m = await sharp(path.join(DIST, f)).metadata();
+    if (m.width !== 1200 || m.height !== 630) {
+      fail(`${f}: og-bilden är ${m.width}x${m.height}, ska vara 1200x630`);
+    }
+  }
 }
 
 // Översikten
@@ -407,9 +414,12 @@ console.log('404');
 const nf = read('404.html');
 common(nf, '404');
 checkForbidden(nf, '404');
+checkUnique(nf, '404');
 if (!nf.includes('Sidan hittades inte')) fail('404: text saknas');
 if (!nf.includes('/orebro-demos/')) fail('404: länk till översikten saknas');
-console.log('  ok: svensk 404 med länk till översikten');
+if (!nf.includes('og/404.jpg')) fail('404: og/404.jpg saknas i sidan');
+if (!exists('og/404.jpg')) fail('404: og/404.jpg saknas');
+console.log('  ok: svensk 404 med länk till översikten och egen OG-bild');
 
 // Sitemap och robots
 for (const f of ['sitemap-index.xml', 'robots.txt', 'favicon.svg']) {

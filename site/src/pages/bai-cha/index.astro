@@ -207,14 +207,16 @@ const photos = [
             {
               photos.map((photo, index) => (
                 <figure class={`photo photo-${index + 1}`}>
-                  <img
-                    src={url(photo.src)}
-                    alt={photo.alt}
-                    width={index === 0 ? 680 : index === 1 ? 520 : index === 2 ? 520 : 640}
-                    height={index === 0 ? 720 : index === 1 ? 580 : index === 2 ? 620 : 620}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <div class="photo-media">
+                    <img
+                      src={url(photo.src)}
+                      alt={photo.alt}
+                      width={index === 0 ? 680 : index === 1 ? 520 : index === 2 ? 520 : 640}
+                      height={index === 0 ? 720 : index === 1 ? 580 : index === 2 ? 620 : 620}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                   <figcaption>{photo.caption}</figcaption>
                 </figure>
               ))
@@ -239,10 +241,7 @@ const photos = [
             <h2 id="om-titel">Om Bai Cha</h2>
             <p>
               Bai Cha öppnade 2020 och var först i Örebro med bubble tea. Här serveras söta drycker med
-              tapiokapärlor och desserter.
-            </p>
-            <p>
-              Nya smaker dyker upp på Instagram.
+              tapiokapärlor.
             </p>
             <p class="rating">
               <strong>4,2 av 5</strong> på Google, 169 omdömen.
@@ -271,7 +270,7 @@ const photos = [
                 Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span>
               </a>
             </p>
-            <p class="source">Uppgifterna är hämtade från Google Maps, Krämaren och Foodora.</p>
+            <p class="source">Uppgifterna är hämtade från Google Maps, Krämaren, Foodora och Instagram.</p>
           </div>
           <div class="visit-hours">
             <h3>Öppettider</h3>
@@ -317,11 +316,6 @@ const photos = [
     --step-2: 1.7rem;
     --step-3: clamp(2.2rem, 5vw, 3.6rem);
     --step-4: clamp(2.6rem, 5.6vw, 4.1rem);
-    --space-xs: 0.5rem;
-    --space-s: 0.9rem;
-    --space-m: 1.5rem;
-    --space-l: 2.5rem;
-    --space-xl: 4rem;
     --space-2xl: clamp(4rem, 9vw, 7rem);
   }
 
@@ -362,6 +356,12 @@ const photos = [
   :focus-visible {
     outline: 3px solid var(--mango);
     outline-offset: 3px;
+  }
+
+  .drinks :focus-visible,
+  .about :focus-visible,
+  .visit :focus-visible {
+    outline-color: var(--ink);
   }
 
   h1,
@@ -439,6 +439,8 @@ const photos = [
     display: flex;
     align-items: baseline;
     gap: 0.6rem;
+    padding-block: 0.5rem;
+    margin-block: -0.5rem;
     color: var(--cream);
     text-decoration: none;
   }
@@ -472,6 +474,8 @@ const photos = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding-inline: 0.35rem;
+    margin-inline: -0.35rem;
     color: var(--cream);
     text-decoration: none;
   }
@@ -687,10 +691,18 @@ const photos = [
   }
 
   .photo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     margin: 0;
   }
 
+  .photo-media {
+    overflow: hidden;
+  }
+
   .photo img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -700,12 +712,13 @@ const photos = [
     grid-row: span 2;
   }
 
-  .photo-1 img {
-    aspect-ratio: 4 / 5;
+  .photo-1 .photo-media {
+    flex: 1 1 0;
+    min-height: 0;
   }
 
-  .photo-2 img,
-  .photo-3 img {
+  .photo-2 .photo-media,
+  .photo-3 .photo-media {
     aspect-ratio: 1 / 1;
   }
 
@@ -713,11 +726,12 @@ const photos = [
     grid-column: span 2;
   }
 
-  .photo-4 img {
+  .photo-4 .photo-media {
     aspect-ratio: 16 / 9;
   }
 
   .photo figcaption {
+    flex: none;
     margin-top: 0.5rem;
     color: var(--muted);
     font-size: 0.9rem;
@@ -768,8 +782,12 @@ const photos = [
   }
 
   .rating a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-left: 0.4rem;
     font-weight: 700;
+    vertical-align: middle;
   }
 
   .visit {
@@ -797,6 +815,9 @@ const photos = [
   }
 
   .visit-copy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     font-weight: 700;
   }
 
@@ -884,7 +905,8 @@ const photos = [
       grid-column: span 2;
     }
 
-    .photo-1 img {
+    .photo-1 .photo-media {
+      flex: none;
       aspect-ratio: 16 / 10;
     }
 

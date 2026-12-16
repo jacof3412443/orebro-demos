@@ -4,7 +4,7 @@ import { url, absoluteUrl } from '../../utils/url';
 const canonical = absoluteUrl('/hairbykiiba/');
 const title = 'HairbyKiiba – frisör med färg och balayage i Örebro';
 const description =
-  'HairbyKiiba på Trädgårdsgatan 22B i Örebro, inne hos FRISÖR&CO. Klippning, färg, balayage, styling och extensions. 4,9 av 5 i betyg på Bokadirekt. Boka tid på Bokadirekt.';
+  'HairbyKiiba på Trädgårdsgatan 22B i Örebro, inne hos FRISÖR&CO. Klippning, färg, balayage och extensions. 4,9 av 5 i betyg på Bokadirekt. Boka tid på Bokadirekt.';
 const ogImage = absoluteUrl('/og/hairbykiiba.jpg');
 const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Tr%C3%A4dg%C3%A5rdsgatan+22B%2C+702+12+%C3%96rebro';
@@ -259,10 +259,10 @@ const lookbook = [
             </blockquote>
             <p>
               HairbyKiiba ligger inne hos FRISÖR&CO på Trädgårdsgatan 22B. Här görs klippning, färg,
-              balayage, styling och extensions.
+              balayage och extensions.
             </p>
             <p>
-              Boka tid via Bokadirekt eller skicka ett meddelande på Instagram.
+              Boka tid via Bokadirekt eller skicka SMS.
             </p>
           </div>
         </div>
@@ -275,14 +275,16 @@ const lookbook = [
             {
               lookbook.map((image, index) => (
                 <figure class={`look look-${index + 1}`}>
-                  <img
-                    src={url(image.src)}
-                    alt={image.alt}
-                    width={index === 4 ? 960 : 640}
-                    height={index === 4 ? 599 : 640}
-                    loading="lazy"
-                    decoding="async"
-                  />
+                  <div class="look-media">
+                    <img
+                      src={url(image.src)}
+                      alt={image.alt}
+                      width={index === 4 ? 960 : 640}
+                      height={index === 4 ? 599 : 640}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
                   <figcaption>{image.caption}</figcaption>
                 </figure>
               ))
@@ -354,11 +356,6 @@ const lookbook = [
     --step-2: 1.65rem;
     --step-3: clamp(2.2rem, 5vw, 3.8rem);
     --step-4: clamp(3rem, 7vw, 5rem);
-    --space-xs: 0.5rem;
-    --space-s: 0.9rem;
-    --space-m: 1.5rem;
-    --space-l: 2.5rem;
-    --space-xl: 4rem;
     --space-2xl: clamp(4rem, 9vw, 7.5rem);
   }
 
@@ -399,6 +396,10 @@ const lookbook = [
   :focus-visible {
     outline: 3px solid var(--espresso);
     outline-offset: 3px;
+  }
+
+  .visit :focus-visible {
+    outline-color: var(--stone);
   }
 
   h1,
@@ -495,6 +496,8 @@ const lookbook = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding-inline: 0.35rem;
+    margin-inline: -0.35rem;
     color: var(--espresso);
     text-decoration: none;
   }
@@ -586,25 +589,18 @@ const lookbook = [
   }
 
   .hero-rating a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     margin-left: 0.35rem;
+    vertical-align: middle;
   }
 
   .hero-photo {
     margin: 0;
-    position: relative;
-  }
-
-  .hero-photo::before {
-    content: '';
-    position: absolute;
-    inset: 1rem -1rem -1rem 1rem;
-    background: var(--rose);
-    z-index: 0;
   }
 
   .hero-photo img {
-    position: relative;
-    z-index: 1;
     width: 100%;
     aspect-ratio: 1200 / 750;
     object-fit: cover;
@@ -624,6 +620,12 @@ const lookbook = [
 
   .price-list h2 {
     margin-bottom: 1.5rem;
+  }
+
+  .price-list p > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .price-list table,
@@ -734,10 +736,18 @@ const lookbook = [
   }
 
   .look {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     margin: 0;
   }
 
+  .look-media {
+    overflow: hidden;
+  }
+
   .look img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -747,18 +757,20 @@ const lookbook = [
     grid-row: span 2;
   }
 
-  .look-1 img {
-    aspect-ratio: 4 / 5;
+  .look-1 .look-media {
+    flex: 1 1 0;
+    min-height: 0;
   }
 
-  .look-2 img,
-  .look-3 img,
-  .look-4 img,
-  .look-5 img {
+  .look-2 .look-media,
+  .look-3 .look-media,
+  .look-4 .look-media,
+  .look-5 .look-media {
     aspect-ratio: 1 / 1;
   }
 
   .look figcaption {
+    flex: none;
     margin-top: 0.45rem;
     color: var(--muted);
     font-size: 0.85rem;
@@ -789,6 +801,12 @@ const lookbook = [
     font-family: 'Bodoni Moda', serif;
     font-size: var(--step-2);
     line-height: 1.2;
+  }
+
+  .visit-copy p > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .visit-copy .button {
@@ -854,10 +872,6 @@ const lookbook = [
       max-width: 36rem;
     }
 
-    .hero-photo::before {
-      inset: 0.75rem -0.75rem -0.75rem 0.75rem;
-    }
-
     .look-grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -867,7 +881,8 @@ const lookbook = [
       grid-column: span 2;
     }
 
-    .look-1 img {
+    .look-1 .look-media {
+      flex: none;
       aspect-ratio: 16 / 10;
     }
 

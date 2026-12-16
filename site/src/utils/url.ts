@@ -13,4 +13,3 @@ export function absoluteUrl(path: string): string {
   return site + url(path);
 }
 
-export const currentYear = new Date().getFullYear();

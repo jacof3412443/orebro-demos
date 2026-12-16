@@ -49,13 +49,13 @@ const jsonLd = {
 };
 
 const goods = [
-  ['Bullar', 'Kanelbullar och andra bullar från disken.'],
-  ['Wienerbröd', 'Nybakat wienerbröd.'],
-  ['Kondisbitar', 'Kakor och kondisbitar.'],
-  ['Bakelser', 'Tårtbitar och bakelser.'],
-  ['Smörgåsar', 'Matiga smörgåsar.'],
-  ['Smörgåstårta', 'Smörgåstårta från disken.'],
-  ['Kaffe', 'Kaffe från Pennybridge Roasters.']
+  'Bullar',
+  'Wienerbröd',
+  'Kondisbitar',
+  'Bakelser',
+  'Smörgåsar',
+  'Smörgåstårta',
+  'Kaffe från Pennybridge Roasters'
 ];
 ---
 
@@ -153,10 +153,9 @@ const goods = [
           </div>
           <ul class="goods">
             {
-              goods.map(([name, note]) => (
+              goods.map((name) => (
                 <li>
                   <span class="goods-name">{name}</span>
-                  <span class="goods-note">{note}</span>
                 </li>
               ))
             }
@@ -215,7 +214,7 @@ const goods = [
                 Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span>
               </a>
             </p>
-            <p class="source">Uppgifterna är hämtade från Google Maps och Instagram.</p>
+            <p class="source">Uppgifterna är hämtade från Google Maps, Instagram och Visit Örebro.</p>
           </div>
           <div class="visit-hours">
             <h3>Öppettider</h3>
@@ -277,11 +276,6 @@ const goods = [
     --step-2: 1.6rem;
     --step-3: clamp(2rem, 4vw, 3rem);
     --step-4: clamp(2.9rem, 7vw, 5.4rem);
-    --space-xs: 0.5rem;
-    --space-s: 0.9rem;
-    --space-m: 1.5rem;
-    --space-l: 2.5rem;
-    --space-xl: 4rem;
     --space-2xl: clamp(4rem, 9vw, 7rem);
   }
 
@@ -322,6 +316,10 @@ const goods = [
   :focus-visible {
     outline: 3px solid var(--lingon);
     outline-offset: 3px;
+  }
+
+  .visit :focus-visible {
+    outline-color: var(--roast);
   }
 
   h1,
@@ -398,6 +396,8 @@ const goods = [
   .wordmark {
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
     color: var(--roast);
     text-decoration: none;
     line-height: 1;
@@ -428,6 +428,8 @@ const goods = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding-inline: 0.35rem;
+    margin-inline: -0.35rem;
     color: var(--roast);
     text-decoration: none;
     border-bottom: 2px solid transparent;
@@ -525,20 +527,12 @@ const goods = [
 
   .hero-photo {
     margin: 0;
-    position: relative;
-  }
-
-  .hero-photo::before {
-    content: '';
-    position: absolute;
-    inset: 1rem -1rem -1rem 1rem;
-    background: var(--butter);
-    z-index: 0;
+    padding: 0.8rem;
+    background: var(--linen);
+    border: 1px solid var(--line);
   }
 
   .hero-photo img {
-    position: relative;
-    z-index: 1;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
@@ -574,10 +568,6 @@ const goods = [
   }
 
   .goods li {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 1rem;
-    align-items: baseline;
     padding-block: 1rem;
     border-top: 1px solid rgba(217, 164, 65, 0.45);
   }
@@ -586,11 +576,6 @@ const goods = [
     font-family: 'Bree Serif', serif;
     font-size: var(--step-1);
     color: var(--butter);
-  }
-
-  .goods-note {
-    color: #e4d6c2;
-    font-size: 0.95rem;
   }
 
   .story {
@@ -653,6 +638,9 @@ const goods = [
   }
 
   .visit-copy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--roast);
     font-weight: 700;
   }
@@ -708,6 +696,12 @@ const goods = [
     font-size: var(--step-1);
   }
 
+  .about-copy p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
   .rating {
     padding: 1.75rem;
     background: var(--roast);
@@ -760,10 +754,6 @@ const goods = [
 
     .hero-photo {
       max-width: 32rem;
-    }
-
-    .hero-photo::before {
-      inset: 0.75rem -0.75rem -0.75rem 0.75rem;
     }
 
     .goods {
