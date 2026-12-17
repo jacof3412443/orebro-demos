@@ -1,5 +1,6 @@
 ---
 import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/hairbykiiba/');
 const title = 'HairbyKiiba – frisör med färg och balayage i Örebro';
@@ -10,17 +11,32 @@ const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Tr%C3%A4dg%C3%A5rdsgatan+22B%2C+702+12+%C3%96rebro';
 const bookingUrl = 'https://www.bokadirekt.se/places/hairbykiiba-132437';
 const instagram = 'https://www.instagram.com/Hairbykiiba/';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const logo = responsiveImage(
+  '/logos/hairbykiiba-dark.webp',
+  578,
+  [160, 240, 360],
+  '(max-width: 520px) 74px, 106px'
+);
+const hero = responsiveImage(
+  '/images/hairbykiiba/hero.webp',
+  1200,
+  imageWidths,
+  '(max-width: 520px) 313px, (max-width: 900px) 576px, 578px'
+);
 
 const fontCss = `
 @font-face{font-family:'Bodoni Moda';src:url('${url('/fonts/bodoni-moda-400-900-latin.woff2')}') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Jost';src:url('${url('/fonts/jost-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:111.14%;ascent-override:101.67%;descent-override:35.99%;line-gap-override:0%}
+@font-face{font-family:'Jost fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:96.32%;ascent-override:111.08%;descent-override:39.45%;line-gap-override:0%}
 `;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
+  '@id': `${canonical}#business`,
   name: 'HairbyKiiba',
-  description,
   url: canonical,
   telephone: '+46736431190',
   image: absoluteUrl('/images/hairbykiiba/hero.webp'),
@@ -32,32 +48,6 @@ const jsonLd = {
     addressCountry: 'SE'
   },
   hasMap: mapUrl,
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-      opens: '10:00',
-      closes: '17:00'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Friday'],
-      opens: '10:00',
-      closes: '18:00'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday'],
-      opens: '12:00',
-      closes: '18:00'
-    }
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.9',
-    reviewCount: '114',
-    bestRating: '5'
-  },
   sameAs: [instagram, bookingUrl]
 };
 
@@ -78,27 +68,42 @@ const lookbook = [
   {
     src: '/images/hairbykiiba/gallery-1.webp',
     alt: 'Långt blont hår med mjuka nyanser',
-    caption: 'Långt blont hår'
+    caption: 'Långt blont hår',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 713px, 463px'
   },
   {
     src: '/images/hairbykiiba/gallery-2.webp',
     alt: 'Ljust, rakt hår bakifrån',
-    caption: 'Ljust rakt hår'
+    caption: 'Ljust rakt hår',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
   },
   {
     src: '/images/hairbykiiba/gallery-3.webp',
     alt: 'Långt ljust hår bakifrån',
-    caption: 'Långt ljust hår'
+    caption: 'Långt ljust hår',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
   },
   {
     src: '/images/hairbykiiba/gallery-4.webp',
     alt: 'Kort blont bobfrisyr',
-    caption: 'Kort bob'
+    caption: 'Kort bob',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
   },
   {
     src: '/images/hairbykiiba/gallery-5.webp',
     alt: 'Uppsatt brunt hår med knut',
-    caption: 'Uppsatt hår'
+    caption: 'Uppsatt hår',
+    width: 960,
+    height: 599,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
   }
 ];
 ---
@@ -114,13 +119,14 @@ const lookbook = [
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-hairbykiiba.svg')} />
     <link rel="preload" href={url('/fonts/bodoni-moda-400-900-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={url('/fonts/jost-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -135,7 +141,7 @@ const lookbook = [
       <div class="wrap top-inner">
         <a class="brand" href="#innehall">
           <img
-            src={url('/logos/hairbykiiba-dark.webp')}
+            {...logo}
             alt="HairbyKiiba logotyp"
             width="578"
             height="360"
@@ -176,7 +182,7 @@ const lookbook = [
           </div>
           <figure class="hero-photo">
             <img
-              src={url('/images/hairbykiiba/hero.webp')}
+              {...hero}
               alt="Kvinna med långt, vågigt blont hår i salongen hos HairbyKiiba"
               width="1200"
               height="750"
@@ -243,7 +249,12 @@ const lookbook = [
         <div class="wrap about-grid">
           <figure class="about-photo">
             <img
-              src={url('/images/hairbykiiba/about.webp')}
+              {...responsiveImage(
+                '/images/hairbykiiba/about.webp',
+                1200,
+                imageWidths,
+                '(max-width: 520px) 313px, (max-width: 900px) 713px, 579px'
+              )}
               alt="Långt, rakt blont hår färgat hos HairbyKiiba"
               width="1200"
               height="750"
@@ -258,8 +269,7 @@ const lookbook = [
               <cite>Kiiba</cite>
             </blockquote>
             <p>
-              HairbyKiiba ligger inne hos FRISÖR&CO på Trädgårdsgatan 22B. Här görs klippning, färg,
-              balayage och extensions.
+              Här görs klippning, färg, balayage och extensions.
             </p>
             <p>
               Boka tid via Bokadirekt eller skicka SMS.
@@ -277,10 +287,10 @@ const lookbook = [
                 <figure class={`look look-${index + 1}`}>
                   <div class="look-media">
                     <img
-                      src={url(image.src)}
+                      {...responsiveImage(image.src, image.width, imageWidths, image.sizes)}
                       alt={image.alt}
-                      width={index === 4 ? 960 : 640}
-                      height={index === 4 ? 599 : 640}
+                      width={image.width}
+                      height={image.height}
                       loading="lazy"
                       decoding="async"
                     />
@@ -322,7 +332,12 @@ const lookbook = [
           </div>
           <figure class="visit-photo">
             <img
-              src={url('/images/hairbykiiba/storefront.webp')}
+              {...responsiveImage(
+                '/images/hairbykiiba/storefront.webp',
+                800,
+                imageWidths,
+                '(max-width: 520px) 313px, (max-width: 900px) 480px, 471px'
+              )}
               alt="Entrén till FRISÖR&CO på Trädgårdsgatan 22B där HairbyKiiba håller till"
               width="800"
               height="1006"
@@ -372,7 +387,7 @@ const lookbook = [
     margin: 0;
     background: var(--stone);
     color: var(--espresso);
-    font-family: 'Jost', sans-serif;
+    font-family: 'Jost', 'Jost fallback', sans-serif;
     font-size: var(--step-0);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -406,7 +421,7 @@ const lookbook = [
   h2,
   h3 {
     margin: 0;
-    font-family: 'Bodoni Moda', serif;
+    font-family: 'Bodoni Moda', 'Bodoni Moda fallback', serif;
     font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.02em;
@@ -546,7 +561,7 @@ const lookbook = [
     padding: 0.8rem 1.4rem;
     background: var(--espresso);
     color: var(--stone);
-    font-family: 'Jost', sans-serif;
+    font-family: 'Jost', 'Jost fallback', sans-serif;
     font-size: 1rem;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -699,7 +714,7 @@ const lookbook = [
   }
 
   .about-copy blockquote p {
-    font-family: 'Bodoni Moda', serif;
+    font-family: 'Bodoni Moda', 'Bodoni Moda fallback', serif;
     font-size: clamp(1.5rem, 3vw, 2.1rem);
     line-height: 1.2;
     letter-spacing: -0.01em;
@@ -798,7 +813,7 @@ const lookbook = [
   }
 
   .visit-address {
-    font-family: 'Bodoni Moda', serif;
+    font-family: 'Bodoni Moda', 'Bodoni Moda fallback', serif;
     font-size: var(--step-2);
     line-height: 1.2;
   }

@@ -18,9 +18,12 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - Källkod och lokala bilder finns i `site/`.
 - Bygg med `cd site && npm ci && npm run build`.
 - Kontrollera typ med `cd site && npm run check`.
-- Kör `node tools/fakta-kontroll.mjs` från `orebro-demos/` för att kontrollera fakta, noindex, basadresser, interna ankare, länkar, OG-bilder, sidfot och förbjudna ord i den byggda sajten (`site/dist`).
-- Typsnitt hämtas med `node tools/fetch-fonts.mjs` och sparas självhostade i `site/public/fonts/`.
+- Kör `node tools/fakta-kontroll.mjs` från `orebro-demos/` för att kontrollera fakta, noindex, basadresser, interna ankare, länkar, OG-bilder, sidfot, canonical, og:locale, og:site_name, Twitter-kort, JSON-LD-fält, srcset/sizes/preloads, sitemap/robots, 404-länkar och förbjudna ord i den byggda sajten (`site/dist`).
+- Typsnitt hämtas med `node tools/fetch-fonts.mjs` och sparas självhostade i `site/public/fonts/`. Rubriktypsnittet preloadas och varje texttypsnitt har en lokal reserv med matchade mått.
 - OG-bilder ligger i `site/public/og/` och är 1200×630.
+- Responsiva WebP-varianter (320–1200 px, inklusive 720 px för hero) skapas med `node tools/build-responsive.mjs` i `site/public/images/` och `site/public/logos/`. Alla bilder har `width`, `height`, `srcset` och `sizes`; hero och logotyp laddas direkt, övriga har `loading="lazy"`.
+- `site/public/sitemap.xml` listar översikten och fem sidor. `site/public/robots.txt` pekar på sitemap.xml.
+- JSON-LD per sida: `LocalBusiness` med bara verifierade uppgifter (namn, adress, telefon, bild, karta och `sameAs`). Öppettider och omdömen är utelämnade eftersom tiderna inte är bekräftade av ägarna.
 - Sidorna har ingen JavaScript utöver JSON-LD och gör inga externa anrop.
 - Sidfoten innehåller bara raden: "Demoversion. Uppgifterna är hämtade från publika källor, december 2026."
 
@@ -111,11 +114,12 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 
 - `cd site && npm run check` – Astro och TypeScript, 0 fel.
 - `cd site && npm run build` – bygger sju sidor.
-- `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes. 0 fel.
-- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla sex sidor, både lokalt och live: 0 fel.
-- Mobil 390 px och 360 px, både lokalt och live: inga brutna bilder och ingen horisontell överflytning.
-- Alla sju OG-bilder svarar 200 och alla tio typsnittsfiler laddar på live-sajten. Alla interna ankare finns.
-- Alla bilder har alt, width och height. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
+- `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, canonical, og:locale, og:site_name, Twitter-kort, JSON-LD-fält utan öppettider/betyg, srcset/sizes/preloads, sitemap/robots, 404-länkar, förbjudna ord och em dashes. 0 fel.
+- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla fem sidor, översikten och 404 vid 360, 390, 768 och 1440 px, lokalt: 0 fel. Live efter publicering: se `STATUS.md`.
+- Mobil 360 och 390 px samt 768 och 1440 px: inga brutna bilder och ingen horisontell överflytning.
+- Prestanda lokalt i Playwright med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s): LCP under 2,0 s och CLS under 0,05 på alla fem sidor i senaste mätningen. Se `STATUS.md`.
+- Alla sju OG-bilder svarar 200 och alla tio typsnittfiler laddar på live-sajten. Alla interna ankare finns.
+- Alla bilder har alt, width, height, srcset och sizes. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
 - Slop Score (Alvins mätning 16 december 2026): Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %. Bai Cha och RS Barber är åtgärdade efter mätningen. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontakt med bolagen

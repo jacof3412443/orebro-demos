@@ -1,5 +1,6 @@
 ---
 import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/rs-barber/');
 const title = 'RS Barber – klippning och skägg på Jakobsgatan 23B, Örebro';
@@ -10,17 +11,32 @@ const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Jakobsgatan+23B%2C+703+54+%C3%96rebro';
 const bookingUrl = 'https://www.bokadirekt.se/places/rs-barber-134476';
 const instagram = 'https://www.instagram.com/rsbarber.1/';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const logo = responsiveImage(
+  '/logos/rs-barber-light.webp',
+  236,
+  [80, 120, 180],
+  '(max-width: 520px) 30px, 37px'
+);
+const hero = responsiveImage(
+  '/images/rsbarber/hero.webp',
+  1200,
+  imageWidths,
+  '(max-width: 520px) 309px, (max-width: 900px) 572px, 536px'
+);
 
 const fontCss = `
 @font-face{font-family:'Big Shoulders Display';src:url('${url('/fonts/big-shoulders-display-100-900-latin.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'IBM Plex Sans';src:url('${url('/fonts/ibm-plex-sans-400-600-latin.woff2')}') format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Big Shoulders Display fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:65.77%;ascent-override:149.02%;descent-override:31.93%;line-gap-override:0%}
+@font-face{font-family:'IBM Plex Sans fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:101.02%;ascent-override:101.96%;descent-override:27.72%;line-gap-override:0%}
 `;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BarberShop',
+  '@id': `${canonical}#business`,
   name: 'RS Barber',
-  description,
   url: canonical,
   telephone: '+46700476236',
   image: absoluteUrl('/images/rsbarber/hero.webp'),
@@ -32,43 +48,44 @@ const jsonLd = {
     addressCountry: 'SE'
   },
   hasMap: mapUrl,
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '10:00',
-      closes: '20:00'
-    }
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '5.0',
-    reviewCount: '226',
-    bestRating: '5'
-  },
   sameAs: [instagram, bookingUrl]
 };
 
 const gallery = [
   {
     src: '/images/rsbarber/gallery-1.webp',
-    alt: 'Kund med fade och lockigt hår i stolen hos RS Barber'
+    alt: 'Kund med fade och lockigt hår i stolen hos RS Barber',
+    width: 541,
+    height: 450,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 713px, 768px'
   },
   {
     src: '/images/rsbarber/gallery-2.webp',
-    alt: 'Barberare trimmar en fade med maskin'
+    alt: 'Barberare trimmar en fade med maskin',
+    width: 540,
+    height: 450,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-3.webp',
-    alt: 'Barberare klipper överkammen med maskin'
+    alt: 'Barberare klipper överkammen med maskin',
+    width: 540,
+    height: 450,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-4.webp',
-    alt: 'Interiör med spegel och handfat hos RS Barber'
+    alt: 'Interiör med spegel och handfat hos RS Barber',
+    width: 541,
+    height: 450,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-5.webp',
-    alt: 'Kund i RS Barber-kappa med logotypen på ryggen'
+    alt: 'Kund i RS Barber-kappa med logotypen på ryggen',
+    width: 541,
+    height: 457,
+    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
   }
 ];
 ---
@@ -84,13 +101,14 @@ const gallery = [
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-rsbarber.svg')} />
     <link rel="preload" href={url('/fonts/big-shoulders-display-100-900-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={url('/fonts/ibm-plex-sans-400-600-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -105,7 +123,7 @@ const gallery = [
       <div class="wrap top-inner">
         <a class="brand" href="#innehall">
           <img
-            src={url('/logos/rs-barber-light.webp')}
+            {...logo}
             alt="RS Barber logotyp"
             width="236"
             height="420"
@@ -153,7 +171,7 @@ const gallery = [
           </div>
           <figure class="hero-photo">
             <img
-              src={url('/images/rsbarber/hero.webp')}
+              {...hero}
               alt="Fasaden till RS Barber på Jakobsgatan med skyltfönster och logotyp"
               width="1200"
               height="750"
@@ -172,10 +190,10 @@ const gallery = [
               gallery.map((image, index) => (
                 <figure class={`shot shot-${index + 1}`}>
                   <img
-                    src={url(image.src)}
+                    {...responsiveImage(image.src, image.width, imageWidths, image.sizes)}
                     alt={image.alt}
-                    width="541"
-                    height="450"
+                    width={image.width}
+                    height={image.height}
                     loading="lazy"
                     decoding="async"
                   />
@@ -190,7 +208,12 @@ const gallery = [
         <div class="wrap about-grid">
           <figure class="about-photo">
             <img
-              src={url('/images/rsbarber/about.webp')}
+              {...responsiveImage(
+                '/images/rsbarber/about.webp',
+                900,
+                imageWidths,
+                '(max-width: 520px) 313px, (max-width: 900px) 384px, 405px'
+              )}
               alt="RS Barbers logotyp på mörk botten med tunna mässingsränder"
               width="900"
               height="1125"
@@ -200,13 +223,8 @@ const gallery = [
           </figure>
           <div class="about-copy">
             <h2 id="om-titel">Om RS Barber</h2>
-            <p>
-              RS Barber ligger på Jakobsgatan 23B. Här görs klippning, skäggtrim och rakning. Över sex
-              års erfarenhet i branschen.
-            </p>
-            <p>
-              Skäggtrim och rakning finns också. Fråga om pris vid bokning.
-            </p>
+            <p>Över sex års erfarenhet i branschen.</p>
+            <p>Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
             <div class="rating">
               <p>
                 <strong>5,0 av 5</strong> på Bokadirekt, 226 betyg.
@@ -305,7 +323,7 @@ const gallery = [
     margin: 0;
     background: var(--black);
     color: var(--white);
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
     font-size: var(--step-0);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -335,7 +353,7 @@ const gallery = [
   h2,
   h3 {
     margin: 0;
-    font-family: 'Big Shoulders Display', sans-serif;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-weight: 800;
     line-height: 0.9;
     letter-spacing: 0.01em;
@@ -485,7 +503,7 @@ const gallery = [
   }
 
   .board-name {
-    font-family: 'Big Shoulders Display', sans-serif;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-size: 1.65rem;
     font-weight: 700;
     line-height: 1;
@@ -494,7 +512,7 @@ const gallery = [
   }
 
   .board-price {
-    font-family: 'Big Shoulders Display', sans-serif;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-size: 2rem;
     font-weight: 800;
     line-height: 1;
@@ -522,7 +540,7 @@ const gallery = [
     padding: 0.8rem 1.5rem;
     background: var(--white);
     color: var(--black);
-    font-family: 'Big Shoulders Display', sans-serif;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-size: 1.35rem;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -666,7 +684,7 @@ const gallery = [
   }
 
   .visit-address {
-    font-family: 'Big Shoulders Display', sans-serif;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-size: var(--step-2);
     font-weight: 700;
     line-height: 1.1;
@@ -716,7 +734,7 @@ const gallery = [
 
   .visit-hours td {
     text-align: right;
-    font-family: 'Big Shoulders Display', sans-serif;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-size: 1.5rem;
     font-weight: 800;
     color: var(--red-light);

@@ -22,6 +22,7 @@ const description = 'Sidan du letar efter finns inte eller har flyttats.';
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absoluteUrl('/og/404.jpg')} />
     <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -33,6 +34,14 @@ const description = 'Sidan du letar efter finns inte eller har flyttats.';
       <h1>Sidan hittades inte</h1>
       <p>Sidan du letar efter finns inte eller har flyttats.</p>
       <p><a href={url('/')}>Till översikten</a></p>
+      <h2>Sidorna i demon</h2>
+      <ul class="links">
+        <li><a href={url('/kafe-karsbjer/')}>Kafé Karsbjer</a></li>
+        <li><a href={url('/bai-cha/')}>Bai Cha</a></li>
+        <li><a href={url('/hairbykiiba/')}>HairbyKiiba</a></li>
+        <li><a href={url('/rs-barber/')}>RS Barber</a></li>
+        <li><a href={url('/salong-drottninggatan/')}>Salong Drottninggatan</a></li>
+      </ul>
     </main>
     <footer>
       <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
@@ -85,6 +94,21 @@ const description = 'Sidan du letar efter finns inte eller har flyttats.';
     color: #111111;
     font-weight: 700;
     text-underline-offset: 0.2em;
+  }
+
+  h2 {
+    margin: 2rem 0 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   a:hover {

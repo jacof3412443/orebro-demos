@@ -1,5 +1,6 @@
 ---
 import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/kafe-karsbjer/');
 const title = 'Kafé Karsbjer – bagarstuga och fika i Wadköping, Örebro';
@@ -9,17 +10,26 @@ const ogImage = absoluteUrl('/og/kafe-karsbjer.jpg');
 const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Bertil+Wald%C3%A9ns+gata+1A%2C+702+15+%C3%96rebro';
 const instagram = 'https://www.instagram.com/kafe_karsbjer/';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const hero = responsiveImage(
+  '/images/karsbjer/karsbjer-3.webp',
+  640,
+  imageWidths,
+  '(max-width: 520px) 285px, (max-width: 860px) 484px, 466px'
+);
 
 const fontCss = `
 @font-face{font-family:'Bree Serif';src:url('${url('/fonts/bree-serif-400-latin.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:'Karla';src:url('${url('/fonts/karla-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:109.35%;ascent-override:98.76%;descent-override:25.61%;line-gap-override:0%}
+@font-face{font-family:'Karla fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:100.5%;ascent-override:91.54%;descent-override:24.88%;line-gap-override:0%}
 `;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Bakery',
+  '@id': `${canonical}#business`,
   name: 'Kafé Karsbjer',
-  description,
   url: canonical,
   telephone: '+46721574873',
   image: absoluteUrl('/images/karsbjer/karsbjer-3.webp'),
@@ -31,20 +41,6 @@ const jsonLd = {
     addressCountry: 'SE'
   },
   hasMap: mapUrl,
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '10:00',
-      closes: '16:00'
-    }
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.7',
-    reviewCount: '18',
-    bestRating: '5'
-  },
   sameAs: [instagram]
 };
 
@@ -70,13 +66,14 @@ const goods = [
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-karsbjer.svg')} />
     <link rel="preload" href={url('/fonts/bree-serif-400-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={url('/fonts/karla-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -134,7 +131,7 @@ const goods = [
           </div>
           <figure class="hero-photo">
             <img
-              src={url('/images/karsbjer/karsbjer-3.webp')}
+              {...hero}
               alt="Kanelbulle med pärlsocker och en kopp kaffe på Kafé Karsbjer"
               width="640"
               height="640"
@@ -168,7 +165,12 @@ const goods = [
           <div class="story-photos">
             <figure class="story-photo story-photo-main">
               <img
-                src={url('/images/karsbjer/karsbjer-1.webp')}
+                {...responsiveImage(
+                  '/images/karsbjer/karsbjer-1.webp',
+                  640,
+                  imageWidths,
+                  '(max-width: 520px) 178px, (max-width: 860px) 317px, 328px'
+                )}
                 alt="Bakelser och bullar i disken på Kafé Karsbjer"
                 width="640"
                 height="640"
@@ -178,7 +180,12 @@ const goods = [
             </figure>
             <figure class="story-photo story-photo-small">
               <img
-                src={url('/images/karsbjer/karsbjer-2.webp')}
+                {...responsiveImage(
+                  '/images/karsbjer/karsbjer-2.webp',
+                  640,
+                  imageWidths,
+                  '(max-width: 520px) 119px, (max-width: 860px) 211px, 218px'
+                )}
                 alt="Pain au chocolat och en bulle från Kafé Karsbjer"
                 width="640"
                 height="640"
@@ -189,9 +196,6 @@ const goods = [
           </div>
           <div class="story-copy">
             <h2 id="story-titel">Från bagarstugan</h2>
-            <p>
-              Kafé Karsbjer håller till i en bagarstuga i Wadköping.
-            </p>
             <p>Kaffet kommer från Pennybridge Roasters.</p>
           </div>
         </div>
@@ -238,7 +242,7 @@ const goods = [
           <div class="about-copy">
             <h2 id="om-titel">Om Karsbjer</h2>
             <p>
-              Kafé Karsbjer är en bagarstuga i Wadköping. Här finns fika och bakverk.
+              Här finns fika och bakverk.
             </p>
             <p>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer">
@@ -291,7 +295,7 @@ const goods = [
     margin: 0;
     background: var(--linen);
     color: var(--roast);
-    font-family: 'Karla', sans-serif;
+    font-family: 'Karla', 'Karla fallback', sans-serif;
     font-size: var(--step-0);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -325,7 +329,7 @@ const goods = [
   h2,
   h3 {
     margin: 0;
-    font-family: 'Bree Serif', serif;
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
     font-weight: 400;
     line-height: 1.05;
     letter-spacing: -0.01em;
@@ -403,7 +407,7 @@ const goods = [
   }
 
   .wordmark-name {
-    font-family: 'Bree Serif', serif;
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
     font-size: 1.55rem;
   }
 
@@ -572,7 +576,7 @@ const goods = [
   }
 
   .goods-name {
-    font-family: 'Bree Serif', serif;
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
     font-size: var(--step-1);
     color: var(--butter);
   }
@@ -631,7 +635,7 @@ const goods = [
   }
 
   .visit-address {
-    font-family: 'Bree Serif', serif;
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
     font-size: var(--step-2);
     line-height: 1.25;
   }
@@ -709,7 +713,7 @@ const goods = [
 
   .rating-number {
     margin: 0;
-    font-family: 'Bree Serif', serif;
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
     font-size: clamp(3.5rem, 8vw, 5.5rem);
     line-height: 0.9;
     color: var(--butter);

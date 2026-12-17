@@ -26,12 +26,16 @@ site/                      Astro-projektet
     rs-barber/index.astro
     salong-drottninggatan/index.astro
   src/utils/url.ts         hjälpare för basadressen /orebro-demos
+  src/utils/images.ts      hjälpare för srcset, sizes och basadress på bilder
   public/fonts/            självhostade woff2-typsnitt
-  public/images/           WebP-bilder per bolag
+  public/images/           WebP-bilder per bolag med responsiva varianter
   public/logos/            logotyper, favicons och skyltutsnitt
   public/og/               OG-bilder 1200×630
+  public/sitemap.xml       sitemap med översikten och fem sidor
+  public/robots.txt        pekar på sitemap.xml
 .github/workflows/deploy.yml   bygger och publicerar
-tools/fakta-kontroll.mjs   fakta- och innehållskontroll av byggd sajt
+tools/build-responsive.mjs skapar responsiva WebP-varianter
+tools/fakta-kontroll.mjs   fakta-, SEO- och innehållskontroll av byggd sajt
 tools/fetch-fonts.mjs      hämtar självhostade typsnitt
 tools/slopscore-granskning.md   Slop Score och egen granskning
 STATUS.md                  kort status: ändringar och kvar
@@ -68,6 +72,12 @@ Alla priser, öppettider, telefonnummer och adresser kommer från `UNDERLAG.md` 
 Sidfoten innehåller bara raden "Demoversion. Uppgifterna är hämtade från publika källor, december 2026." Källor och osäkra uppgifter finns i `UNDERLAG.md`. Kontrollera allt med ägaren innan sidorna visas.
 
 Innehållet ändras i respektive sida under `site/src/pages/`, inte i någon gemensam komponent. Se `site/CLAUDE.md` och `site/DESIGN.md` för arkitektur och design.
+
+## Sök och delning
+
+Varje sida har unik `title` och meta description, `canonical` mot sin egen adress, `og:locale` sv_SE, `og:site_name`, Open Graph och Twitter-kort (`summary_large_image`). `sitemap.xml` och `robots.txt` ligger i `site/public/`. JSON-LD är ett `LocalBusiness`-objekt per sida med bara uppgifter från `UNDERLAG.md`: namn, adress, telefon, bild, karta och `sameAs`. Öppettider och omdömen är inte med i JSON-LD eftersom tiderna inte är bekräftade av ägarna. Sidorna har fortfarande `noindex, nofollow`.
+
+Bilderna har `width`/`height`, `srcset`/`sizes` och WebP-varianter i bredderna 320–1200 px. Hero och logotyp laddas direkt, övriga bilder har `loading="lazy"`. Första rubriktypsnittet och hero-bilden preloadas. Varje texttypsnitt har en lokal reserv med matchade mått så att layouten inte hoppar när typsnittet laddas.
 
 ## Slop Score
 

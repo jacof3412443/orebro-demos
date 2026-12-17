@@ -1,5 +1,6 @@
 ---
 import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/bai-cha/');
 const title = 'Bai Cha – bubble tea på Drottninggatan 27, Örebro';
@@ -9,17 +10,26 @@ const ogImage = absoluteUrl('/og/bai-cha.jpg');
 const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Drottninggatan+27%2C+702+23+%C3%96rebro';
 const instagram = 'https://www.instagram.com/baicha.orebro/';
 const foodora = 'https://www.foodora.se/restaurant/futx/bai-cha';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const hero = responsiveImage(
+  '/images/baicha/hero.webp',
+  1400,
+  imageWidths,
+  '(max-width: 520px) 313px, (max-width: 860px) 576px, 557px'
+);
 
 const fontCss = `
 @font-face{font-family:'Baloo 2';src:url('${url('/fonts/baloo-2-400-800-latin.woff2')}') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
 @font-face{font-family:'Asap';src:url('${url('/fonts/asap-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo 2 fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:93.96%;ascent-override:114.95%;descent-override:55.34%;line-gap-override:0%}
+@font-face{font-family:'Asap fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:97.74%;ascent-override:95.15%;descent-override:21.48%;line-gap-override:0%}
 `;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CafeOrCoffeeShop',
+  '@id': `${canonical}#business`,
   name: 'Bai Cha',
-  description,
   url: canonical,
   telephone: '+46736462538',
   image: absoluteUrl('/images/baicha/hero.webp'),
@@ -31,32 +41,6 @@ const jsonLd = {
     addressCountry: 'SE'
   },
   hasMap: mapUrl,
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '10:00',
-      closes: '19:00'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday'],
-      opens: '10:00',
-      closes: '17:00'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Sunday'],
-      opens: '11:00',
-      closes: '17:00'
-    }
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.2',
-    reviewCount: '169',
-    bestRating: '5'
-  },
   sameAs: [instagram, foodora]
 };
 
@@ -66,22 +50,34 @@ const photos = [
   {
     src: '/images/baicha/gallery-1.webp',
     alt: 'Mango sticky rice med färska mangobitar från Bai Cha',
-    caption: 'Mango sticky rice'
+    caption: 'Mango sticky rice',
+    width: 680,
+    height: 720,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 483px'
   },
   {
     src: '/images/baicha/gallery-2.webp',
     alt: 'Mango sticky rice i en mugg från Bai Cha',
-    caption: 'Mango sticky rice'
+    caption: 'Mango sticky rice',
+    width: 520,
+    height: 580,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 322px'
   },
   {
     src: '/images/baicha/gallery-3.webp',
     alt: 'Grönt te med vattenmelon och is från Bai Cha',
-    caption: 'Grönt te med vattenmelon'
+    caption: 'Grönt te med vattenmelon',
+    width: 520,
+    height: 620,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 322px'
   },
   {
     src: '/images/baicha/gallery-4.webp',
     alt: 'Dulce de Leche-milkshake med vispad grädde och kolasås',
-    caption: 'Dulce de Leche-milkshake'
+    caption: 'Dulce de Leche-milkshake',
+    width: 640,
+    height: 620,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 661px'
   }
 ];
 ---
@@ -97,13 +93,14 @@ const photos = [
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-baicha.svg')} />
     <link rel="preload" href={url('/fonts/baloo-2-400-800-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={url('/fonts/asap-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -153,7 +150,7 @@ const photos = [
           </div>
           <figure class="hero-photo">
             <img
-              src={url('/images/baicha/hero.webp')}
+              {...hero}
               alt="En Bai Cha-kopp med kolasås och tapiokapärlor framför den gröna neonskylten"
               width="1400"
               height="880"
@@ -210,10 +207,10 @@ const photos = [
                 <figure class={`photo photo-${index + 1}`}>
                   <div class="photo-media">
                     <img
-                      src={url(photo.src)}
+                      {...responsiveImage(photo.src, photo.width, imageWidths, photo.sizes)}
                       alt={photo.alt}
-                      width={index === 0 ? 680 : index === 1 ? 520 : index === 2 ? 520 : 640}
-                      height={index === 0 ? 720 : index === 1 ? 580 : index === 2 ? 620 : 620}
+                      width={photo.width}
+                      height={photo.height}
                       loading="lazy"
                       decoding="async"
                     />
@@ -230,7 +227,12 @@ const photos = [
         <div class="wrap about-grid">
           <figure class="about-photo">
             <img
-              src={url('/images/baicha/about.webp')}
+              {...responsiveImage(
+                '/images/baicha/about.webp',
+                1400,
+                imageWidths,
+                '(max-width: 520px) 313px, (max-width: 860px) 713px, 513px'
+              )}
               alt="En hand räcker över en Bai Cha-kopp med kolasås och tapiokapärlor"
               width="1400"
               height="880"
@@ -241,8 +243,7 @@ const photos = [
           <div class="about-copy">
             <h2 id="om-titel">Om Bai Cha</h2>
             <p>
-              Bai Cha öppnade 2020 och var först i Örebro med bubble tea. Här serveras söta drycker med
-              tapiokapärlor.
+              Här serveras söta drycker med tapiokapärlor.
             </p>
             <p class="rating">
               <strong>4,2 av 5</strong> på Google, 169 omdömen.
@@ -333,7 +334,7 @@ const photos = [
     margin: 0;
     background: var(--ink);
     color: var(--cream);
-    font-family: 'Asap', sans-serif;
+    font-family: 'Asap', 'Asap fallback', sans-serif;
     font-size: var(--step-0);
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -369,7 +370,7 @@ const photos = [
   h2,
   h3 {
     margin: 0;
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.02em;
@@ -447,7 +448,7 @@ const photos = [
   }
 
   .wordmark-name {
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
     font-weight: 800;
     font-size: 1.85rem;
     line-height: 1;
@@ -523,7 +524,7 @@ const photos = [
     padding: 0.8rem 1.4rem;
     background: var(--mint);
     color: var(--ink);
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
     font-size: 1.1rem;
     font-weight: 800;
     text-decoration: none;
@@ -666,7 +667,7 @@ const photos = [
   }
 
   .drink-name {
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
     font-size: 1.6rem;
     font-weight: 700;
     line-height: 1.1;
@@ -778,7 +779,7 @@ const photos = [
   }
 
   .rating strong {
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
     font-size: 1.35rem;
   }
 
@@ -809,7 +810,7 @@ const photos = [
   }
 
   .visit-address {
-    font-family: 'Baloo 2', sans-serif;
+    font-family: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
     font-size: var(--step-2);
     font-weight: 700;
     line-height: 1.15;

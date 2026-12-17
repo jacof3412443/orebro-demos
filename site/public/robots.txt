@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jacof3412443.github.io/orebro-demos/sitemap-index.xml
+Sitemap: https://jacof3412443.github.io/orebro-demos/sitemap.xml

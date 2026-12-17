@@ -71,7 +71,15 @@ const checks = {
       'https://www.instagram.com/kafe_karsbjer/',
       'https://www.google.com/maps/search/?api=1&query=Bertil+Wald%C3%A9ns+gata+1A%2C+702+15+%C3%96rebro'
     ],
-    og: 'og/kafe-karsbjer.jpg'
+    og: 'og/kafe-karsbjer.jpg',
+    ld: {
+      type: 'Bakery',
+      name: 'Kafé Karsbjer',
+      telephone: '+46721574873',
+      streetAddress: 'Bertil Waldéns gata 1A',
+      postalCode: '702 15',
+      locality: 'Örebro'
+    }
   },
   'bai-cha': {
     must: [
@@ -107,7 +115,15 @@ const checks = {
       'https://www.foodora.se/restaurant/futx/bai-cha',
       'https://www.google.com/maps/search/?api=1&query=Drottninggatan+27%2C+702+23+%C3%96rebro'
     ],
-    og: 'og/bai-cha.jpg'
+    og: 'og/bai-cha.jpg',
+    ld: {
+      type: 'CafeOrCoffeeShop',
+      name: 'Bai Cha',
+      telephone: '+46736462538',
+      streetAddress: 'Drottninggatan 27',
+      postalCode: '702 23',
+      locality: 'Örebro'
+    }
   },
   hairbykiiba: {
     must: [
@@ -144,7 +160,15 @@ const checks = {
       'https://www.google.com/maps/search/?api=1&query=Tr%C3%A4dg%C3%A5rdsgatan+22B%2C+702+12+%C3%96rebro'
     ],
     logo: 'logos/hairbykiiba-dark.webp',
-    og: 'og/hairbykiiba.jpg'
+    og: 'og/hairbykiiba.jpg',
+    ld: {
+      type: 'HairSalon',
+      name: 'HairbyKiiba',
+      telephone: '+46736431190',
+      streetAddress: 'Trädgårdsgatan 22B',
+      postalCode: '702 12',
+      locality: 'Örebro'
+    }
   },
   'rs-barber': {
     must: [
@@ -171,7 +195,15 @@ const checks = {
       'https://www.google.com/maps/search/?api=1&query=Jakobsgatan+23B%2C+703+54+%C3%96rebro'
     ],
     logo: 'logos/rs-barber-light.webp',
-    og: 'og/rs-barber.jpg'
+    og: 'og/rs-barber.jpg',
+    ld: {
+      type: 'BarberShop',
+      name: 'RS Barber',
+      telephone: '+46700476236',
+      streetAddress: 'Jakobsgatan 23B',
+      postalCode: '703 54',
+      locality: 'Örebro'
+    }
   },
   'salong-drottninggatan': {
     must: [
@@ -211,7 +243,15 @@ const checks = {
       'https://www.google.com/maps/search/?api=1&query=Drottninggatan+21%2C+702+10+%C3%96rebro'
     ],
     logo: 'logos/salong-skylt.webp',
-    og: 'og/salong-drottninggatan.jpg'
+    og: 'og/salong-drottninggatan.jpg',
+    ld: {
+      type: 'BarberShop',
+      name: 'Salong Drottninggatan',
+      telephone: '+46196110066',
+      streetAddress: 'Drottninggatan 21',
+      postalCode: '702 10',
+      locality: 'Örebro'
+    }
   }
 };
 
@@ -229,10 +269,111 @@ const fail = (msg) => {
   console.log('  FEL: ' + msg);
 };
 
+const BASE_URL = 'https://jacof3412443.github.io/orebro-demos';
+const canonicalFor = (label) =>
+  label === 'index' ? `${BASE_URL}/` : label === '404' ? `${BASE_URL}/404.html` : `${BASE_URL}/${label}/`;
+
 const meta = (html, property) => {
   const re = new RegExp(`<meta\\s+(?:property|name)="${property}"\\s+content="([^"]*)"`, 'i');
   return (html.match(re) || [])[1] || '';
 };
+
+const allowedLdKeys = new Set([
+  '@context',
+  '@type',
+  '@id',
+  'name',
+  'url',
+  'telephone',
+  'image',
+  'address',
+  'hasMap',
+  'sameAs'
+]);
+const allowedAddressKeys = new Set([
+  '@type',
+  'streetAddress',
+  'postalCode',
+  'addressLocality',
+  'addressCountry'
+]);
+
+function validateBusinessLd(html, label, expected, canonical) {
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  if (blocks.length !== 1) {
+    fail(`${label}: ska ha exakt ett JSON-LD-block, har ${blocks.length}`);
+    return;
+  }
+
+  let data;
+  try {
+    data = JSON.parse(blocks[0][1]);
+  } catch {
+    return;
+  }
+
+  if (Array.isArray(data)) {
+    fail(`${label}: JSON-LD ska vara ett objekt`);
+    return;
+  }
+
+  if (data['@type'] !== expected.type) {
+    fail(`${label}: JSON-LD @type är "${data['@type']}", ska vara "${expected.type}"`);
+  }
+  if (data['@id'] !== `${canonical}#business`) fail(`${label}: JSON-LD @id är fel`);
+  if (data.name !== expected.name) fail(`${label}: JSON-LD name är "${data.name}"`);
+  if (data.url !== canonical) fail(`${label}: JSON-LD url är "${data.url}"`);
+  if (!/^\+[1-9]\d{6,14}$/.test(data.telephone || '')) {
+    fail(`${label}: JSON-LD telephone har fel format`);
+  }
+  if (data.telephone !== expected.telephone) {
+    fail(`${label}: JSON-LD telephone är "${data.telephone}", ska vara "${expected.telephone}"`);
+  }
+
+  const imagePrefix = `${BASE_URL}/images/`;
+  if (typeof data.image !== 'string' || !data.image.startsWith(imagePrefix)) {
+    fail(`${label}: JSON-LD image saknas eller ligger utanför bilderna`);
+  } else if (!exists(data.image.slice(BASE_URL.length + 1))) {
+    fail(`${label}: JSON-LD image saknas i dist: ${data.image}`);
+  }
+
+  const addr = data.address || {};
+  if (addr['@type'] !== 'PostalAddress') fail(`${label}: JSON-LD address saknar @type PostalAddress`);
+  if (addr.streetAddress !== expected.streetAddress) fail(`${label}: JSON-LD streetAddress är fel`);
+  if (addr.postalCode !== expected.postalCode) fail(`${label}: JSON-LD postalCode är fel`);
+  if (addr.addressLocality !== expected.locality) fail(`${label}: JSON-LD addressLocality är fel`);
+  if (addr.addressCountry !== 'SE') fail(`${label}: JSON-LD addressCountry är inte SE`);
+
+  if (typeof data.hasMap !== 'string' || !data.hasMap.startsWith('https://www.google.com/maps/')) {
+    fail(`${label}: JSON-LD hasMap saknas eller är inte en Google Maps-adress`);
+  }
+  if (!Array.isArray(data.sameAs) || data.sameAs.length === 0) {
+    fail(`${label}: JSON-LD sameAs saknas`);
+  }
+  for (const u of Array.isArray(data.sameAs) ? data.sameAs : []) {
+    try {
+      const parsed = new URL(u);
+      if (parsed.protocol !== 'https:' || !allowedHosts.includes(parsed.host)) {
+        fail(`${label}: JSON-LD sameAs har otillåten adress: ${u}`);
+      }
+    } catch {
+      fail(`${label}: JSON-LD sameAs har ogiltig adress: ${u}`);
+    }
+  }
+
+  for (const key of Object.keys(data)) {
+    if (!allowedLdKeys.has(key)) fail(`${label}: JSON-LD har otillåtet fält "${key}"`);
+  }
+  for (const key of Object.keys(addr)) {
+    if (!allowedAddressKeys.has(key)) fail(`${label}: JSON-LD address har otillåtet fält "${key}"`);
+  }
+  if ('openingHoursSpecification' in data || 'openingHours' in data) {
+    fail(`${label}: JSON-LD innehåller öppettider som inte är bekräftade`);
+  }
+  if ('aggregateRating' in data || 'review' in data) {
+    fail(`${label}: JSON-LD innehåller betyg eller omdömen`);
+  }
+}
 
 function common(html, label, { requireNoindex = true } = {}) {
   if (requireNoindex && !/<meta name="robots" content="noindex, nofollow"/.test(html)) {
@@ -241,11 +382,24 @@ function common(html, label, { requireNoindex = true } = {}) {
   if (!/<html lang="sv"/.test(html)) fail(`${label}: lang="sv" saknas`);
   if (!/<title>[^<]+<\/title>/.test(html)) fail(`${label}: title saknas`);
   if (!meta(html, 'description')) fail(`${label}: meta description saknas`);
-  if (!/<link rel="canonical" href="https:\/\/jacof3412443\.github\.io\/orebro-demos\//.test(html)) {
-    fail(`${label}: canonical saknas`);
+  const canonical = (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || '';
+  const expectedCanonical = canonicalFor(label);
+  if (canonical !== expectedCanonical) {
+    fail(`${label}: canonical är "${canonical}", ska vara "${expectedCanonical}"`);
   }
   if (!meta(html, 'og:title') || !meta(html, 'og:description') || !meta(html, 'og:image')) {
     fail(`${label}: og-taggar saknas`);
+  }
+  if (meta(html, 'og:locale') !== 'sv_SE') fail(`${label}: og:locale saknas eller är inte sv_SE`);
+  if (!meta(html, 'og:site_name')) fail(`${label}: og:site_name saknas`);
+  if (meta(html, 'twitter:card') !== 'summary_large_image') {
+    fail(`${label}: twitter:card saknas eller är inte summary_large_image`);
+  }
+  if (!meta(html, 'twitter:title') || !meta(html, 'twitter:description') || !meta(html, 'twitter:image')) {
+    fail(`${label}: twitter-taggar saknas`);
+  }
+  if (meta(html, 'twitter:image') !== meta(html, 'og:image')) {
+    fail(`${label}: twitter:image skiljer sig från og:image`);
   }
 
   const h1s = (html.match(/<h1\b/g) || []).length;
@@ -273,6 +427,20 @@ function common(html, label, { requireNoindex = true } = {}) {
     const src = (im.match(/\bsrc="([^"]+)"/) || [])[1] || '';
     if (!src.startsWith('/orebro-demos/') && !src.startsWith('data:')) {
       fail(`${label}: bild utanför basadressen: ${src}`);
+    }
+    const srcset = (im.match(/\bsrcset="([^"]+)"/) || [])[1] || '';
+    const sizes = (im.match(/\bsizes="([^"]+)"/) || [])[1] || '';
+    if (srcset) {
+      if (!sizes) fail(`${label}: img med srcset saknar sizes: ${src.slice(0, 80)}`);
+      const parts = srcset.split(',').map((s) => s.trim()).filter(Boolean);
+      if (parts.length < 2) fail(`${label}: srcset har för få kandidater: ${src.slice(0, 80)}`);
+      for (const part of parts) {
+        const [u, w] = part.split(/\s+/);
+        if (!u.startsWith('/orebro-demos/')) fail(`${label}: srcset-adress utanför basadressen: ${u}`);
+        const rel = u.replace(/^\/orebro-demos\//, '');
+        if (!exists(rel)) fail(`${label}: srcset-fil saknas: ${rel}`);
+        if (!/^\d+w$/.test(w || '')) fail(`${label}: srcset saknar bredd: ${part}`);
+      }
     }
   }
 
@@ -307,10 +475,16 @@ function common(html, label, { requireNoindex = true } = {}) {
     if (!exists(`fonts/${m[1]}`)) fail(`${label}: typsnittsfil saknas: ${m[1]}`);
   }
 
-  // JSON-LD ska gå att tolka.
+  // JSON-LD ska gå att tolka och ha rätt @context.
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
-      JSON.parse(m[1]);
+      const data = JSON.parse(m[1]);
+      const items = Array.isArray(data) ? data : [data];
+      for (const item of items) {
+        if (item['@context'] !== 'https://schema.org') {
+          fail(`${label}: JSON-LD saknar @context https://schema.org`);
+        }
+      }
     } catch {
       fail(`${label}: JSON-LD går inte att tolka`);
     }
@@ -376,6 +550,23 @@ for (const [slug, c] of Object.entries(checks)) {
   checkUnique(html, slug);
 
   const { urls, imgs, scripts } = common(html, slug);
+
+  const preloadFonts = html.match(/<link rel="preload"[^>]*as="font"[^>]*>/g) || [];
+  const preloadImages = html.match(/<link rel="preload"[^>]*as="image"[^>]*>/g) || [];
+  if (preloadFonts.length !== 1) {
+    fail(`${slug}: ska preloada exakt en typsnittsfil, har ${preloadFonts.length}`);
+  }
+  if (preloadImages.length !== 1) {
+    fail(`${slug}: ska preloada exakt en hero-bild, har ${preloadImages.length}`);
+  }
+  const heroPreload = preloadImages[0] || '';
+  if (!/imagesrcset="/.test(heroPreload) || !/imagesizes="/.test(heroPreload)) {
+    fail(`${slug}: hero-preload saknar imagesrcset eller imagesizes`);
+  }
+  if (!/fetchpriority="high"/.test(heroPreload)) {
+    fail(`${slug}: hero-preload saknar fetchpriority high`);
+  }
+  validateBusinessLd(html, slug, c.ld, canonicalFor(slug));
   console.log(`  ok: ${c.must.length} faktatexter, ${imgs.length} bilder, ${urls.length} externa länkar, ${scripts.length} skript`);
 }
 
@@ -393,6 +584,31 @@ if (sharp) {
     const m = await sharp(path.join(DIST, f)).metadata();
     if (m.width !== 1200 || m.height !== 630) {
       fail(`${f}: og-bilden är ${m.width}x${m.height}, ska vara 1200x630`);
+    }
+  }
+
+  for (const rel of ['index.html', '404.html', ...Object.keys(checks).map((slug) => `${slug}/index.html`)]) {
+    const html = read(rel);
+    for (const im of html.matchAll(/<img\b[^>]*>/g)) {
+      const srcset = (im[0].match(/\bsrcset="([^"]+)"/) || [])[1] || '';
+      if (!srcset) continue;
+      const wAttr = Number((im[0].match(/\bwidth="(\d+)"/) || [])[1] || 0);
+      const parts = srcset.split(',').map((s) => s.trim()).filter(Boolean);
+      let maxWidth = 0;
+      for (const part of parts) {
+        const [u, w] = part.split(/\s+/);
+        const declared = parseInt(w, 10);
+        maxWidth = Math.max(maxWidth, declared);
+        const file = path.join(DIST, u.replace(/^\/orebro-demos\//, ''));
+        if (!fs.existsSync(file)) continue;
+        const m = await sharp(file).metadata();
+        if (m.width !== declared) {
+          fail(`${rel}: srcset-bredd stämmer inte för ${u} (${m.width}px, står ${declared}w)`);
+        }
+      }
+      if (wAttr && maxWidth !== wAttr) {
+        fail(`${rel}: width="${wAttr}" matchar inte största srcset-bredden ${maxWidth}w`);
+      }
     }
   }
 }
@@ -419,11 +635,31 @@ if (!nf.includes('Sidan hittades inte')) fail('404: text saknas');
 if (!nf.includes('/orebro-demos/')) fail('404: länk till översikten saknas');
 if (!nf.includes('og/404.jpg')) fail('404: og/404.jpg saknas i sidan');
 if (!exists('og/404.jpg')) fail('404: og/404.jpg saknas');
-console.log('  ok: svensk 404 med länk till översikten och egen OG-bild');
+for (const slug of Object.keys(checks)) {
+  if (!nf.includes(`/orebro-demos/${slug}/`)) fail(`404: länk saknas till ${slug}`);
+}
+console.log('  ok: svensk 404 med länkar till översikten och alla fem sidorna samt egen OG-bild');
 
 // Sitemap och robots
-for (const f of ['sitemap-index.xml', 'robots.txt', 'favicon.svg']) {
+for (const f of ['sitemap.xml', 'robots.txt', 'favicon.svg']) {
   if (!exists(f)) fail(`saknar fil i dist: ${f}`);
+}
+if (exists('sitemap.xml') && exists('robots.txt')) {
+  const sitemap = read('sitemap.xml');
+  const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const expectedLocs = [canonicalFor('index'), ...Object.keys(checks).map((slug) => canonicalFor(slug))];
+  if (locs.length !== expectedLocs.length) {
+    fail(`sitemap.xml har ${locs.length} adresser, ska ha ${expectedLocs.length}`);
+  }
+  for (const loc of expectedLocs) if (!locs.includes(loc)) fail(`sitemap.xml saknar ${loc}`);
+  for (const loc of locs) if (!expectedLocs.includes(loc)) fail(`sitemap.xml innehåller oväntad adress: ${loc}`);
+  const robots = read('robots.txt');
+  if (!/User-agent: \*/.test(robots) || !/Allow: \//.test(robots)) {
+    fail('robots.txt saknar User-agent eller Allow');
+  }
+  if (!robots.includes(`Sitemap: ${BASE_URL}/sitemap.xml`)) {
+    fail('robots.txt pekar inte på sitemap.xml');
+  }
 }
 
 console.log(fails === 0 ? '\nFAKTAKONTROLL: OK (0 fel)' : `\nFAKTAKONTROLL: ${fails} fel`);

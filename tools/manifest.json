@@ -1,0 +1,13 @@
+{
+  "entrypoint": "worker.js",
+  "compatibilityDate": "2026-12-15",
+  "modules": [
+    {
+      "name": "worker.js",
+      "type": "esm",
+      "path": "/workspace/chats/9c56add313d5a69cee6f10ac/orebro-demos/tools/worker.js"
+    }
+  ],
+  "assetsDirectory": "/workspace/chats/9c56add313d5a69cee6f10ac/orebro-demos/dist",
+  "spa": false
+}

@@ -1,5 +1,6 @@
 ---
 import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/salong-drottninggatan/');
 const title = 'Salong Drottninggatan – barbershop på Drottninggatan 21, Örebro';
@@ -11,17 +12,32 @@ const mapUrl =
 const bookingUrl =
   'https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295';
 const instagram = 'https://www.instagram.com/salong_drottninggatan/';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const logo = responsiveImage(
+  '/logos/salong-skylt.webp',
+  575,
+  [240, 320, 480],
+  '(max-width: 520px) 151px, 204px'
+);
+const hero = responsiveImage(
+  '/images/salongdrottninggatan/hero.webp',
+  886,
+  imageWidths,
+  '(max-width: 520px) 328px, (max-width: 860px) 480px, 496px'
+);
 
 const fontCss = `
 @font-face{font-family:'Rokkitt';src:url('${url('/fonts/rokkitt-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:'Cabin';src:url('${url('/fonts/cabin-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Rokkitt fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:101.56%;ascent-override:80.74%;descent-override:31.51%;line-gap-override:0%}
+@font-face{font-family:'Cabin fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:93.13%;ascent-override:104.15%;descent-override:26.84%;line-gap-override:0%}
 `;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BarberShop',
+  '@id': `${canonical}#business`,
   name: 'Salong Drottninggatan',
-  description,
   url: canonical,
   telephone: '+46196110066',
   image: absoluteUrl('/images/salongdrottninggatan/hero.webp'),
@@ -33,26 +49,6 @@ const jsonLd = {
     addressCountry: 'SE'
   },
   hasMap: mapUrl,
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '10:00',
-      closes: '18:00'
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Saturday'],
-      opens: '10:00',
-      closes: '16:00'
-    }
-  ],
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    reviewCount: '391',
-    bestRating: '5'
-  },
   sameAs: [instagram, bookingUrl]
 };
 
@@ -72,23 +68,38 @@ const prices = [
 const gallery = [
   {
     src: '/images/salongdrottninggatan/gallery-1.webp',
-    alt: 'Herrklippning med ljust hår stylat uppåt'
+    alt: 'Herrklippning med ljust hår stylat uppåt',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 599px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-2.webp',
-    alt: 'Svartvit bild av herrklippning bakifrån'
+    alt: 'Svartvit bild av herrklippning bakifrån',
+    width: 820,
+    height: 820,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 542px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-3.webp',
-    alt: 'Svartvit bild av pojke med sidbena utomhus'
+    alt: 'Svartvit bild av pojke med sidbena utomhus',
+    width: 820,
+    height: 820,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 542px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-4.webp',
-    alt: 'Fade och skäggstyling i profil'
+    alt: 'Fade och skäggstyling i profil',
+    width: 886,
+    height: 1182,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 599px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-5-shelf.webp',
-    alt: 'Hårvårdsprodukter i hyllan på salongen'
+    alt: 'Hårvårdsprodukter i hyllan på salongen',
+    width: 640,
+    height: 300,
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 542px'
   }
 ];
 ---
@@ -104,13 +115,14 @@ const gallery = [
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-salong.svg')} />
     <link rel="preload" href={url('/fonts/rokkitt-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={url('/fonts/cabin-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -125,7 +137,7 @@ const gallery = [
       <div class="wrap top-inner">
         <a class="brand" href="#innehall">
           <img
-            src={url('/logos/salong-skylt.webp')}
+            {...logo}
             alt="Salong Drottninggatan Barbershop, butiksskylt"
             width="575"
             height="175"
@@ -165,7 +177,7 @@ const gallery = [
           </div>
           <figure class="hero-photo">
             <img
-              src={url('/images/salongdrottninggatan/hero.webp')}
+              {...hero}
               alt="Entrén till Salong Drottninggatan Barbershop på Drottninggatan 21"
               width="886"
               height="1182"
@@ -209,10 +221,10 @@ const gallery = [
                 <figure class={`shot shot-${index + 1}`}>
                   <div class="shot-media">
                     <img
-                      src={url(image.src)}
+                      {...responsiveImage(image.src, image.width, imageWidths, image.sizes)}
                       alt={image.alt}
-                      width={index === 3 ? 886 : index === 1 || index === 2 ? 820 : 640}
-                      height={index === 3 ? 1182 : index === 1 || index === 2 ? 820 : index === 4 ? 300 : 640}
+                      width={image.width}
+                      height={image.height}
                       loading="lazy"
                       decoding="async"
                     />
@@ -314,7 +326,7 @@ const gallery = [
     margin: 0;
     background: var(--paper);
     color: var(--sign);
-    font-family: 'Cabin', sans-serif;
+    font-family: 'Cabin', 'Cabin fallback', sans-serif;
     font-size: var(--step-0);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -348,7 +360,7 @@ const gallery = [
   h2,
   h3 {
     margin: 0;
-    font-family: 'Rokkitt', serif;
+    font-family: 'Rokkitt', 'Rokkitt fallback', serif;
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.01em;
@@ -495,7 +507,7 @@ const gallery = [
     padding: 0.8rem 1.5rem;
     background: var(--butter);
     color: var(--sign);
-    font-family: 'Rokkitt', serif;
+    font-family: 'Rokkitt', 'Rokkitt fallback', serif;
     font-size: 1.3rem;
     font-weight: 700;
     text-decoration: none;
@@ -600,7 +612,7 @@ const gallery = [
   }
 
   .price-value {
-    font-family: 'Rokkitt', serif;
+    font-family: 'Rokkitt', 'Rokkitt fallback', serif;
     font-size: 1.35rem;
     font-weight: 700;
     white-space: nowrap;
@@ -679,7 +691,7 @@ const gallery = [
   }
 
   .visit-address {
-    font-family: 'Rokkitt', serif;
+    font-family: 'Rokkitt', 'Rokkitt fallback', serif;
     font-size: var(--step-2);
     font-weight: 700;
     line-height: 1.15;
@@ -742,7 +754,7 @@ const gallery = [
     margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 2px solid var(--sign);
-    font-family: 'Rokkitt', serif;
+    font-family: 'Rokkitt', 'Rokkitt fallback', serif;
     font-size: var(--step-1);
     font-weight: 700;
   }

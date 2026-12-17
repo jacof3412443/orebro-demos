@@ -9,8 +9,8 @@ Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Varje s
 - **En huvudknapp per skärm.** Sekundära val är textlänkar. Inga knappar i sidhuvudet.
 - **Skarpa hörn.** Inga rundade kort eller pillknappar. Inga skuggor.
 - **Ingen JavaScript.** Bara JSON-LD. Inga externa anrop.
-- **Självhostade typsnitt.** Woff2 i `public/fonts/`, latinsk delmängd, `font-display: swap`. Alla sidor har egna typsnittsfiler.
-- **Riktiga bilder.** WebP, `loading="lazy"` utom hero, alltid `alt`, `width` och `height`. Bilderna är beskurna för sin plats.
+- **Självhostade typsnitt.** Woff2 i `public/fonts/`, latinsk delmängd, `font-display: swap`. Rubriktypsnittet preloadas. Varje typsnitt har en lokal reserv med `size-adjust`, `ascent-override` och `descent-override` så att texten inte hoppar när typsnittet byts. Alla sidor har egna typsnittsfiler.
+- **Riktiga bilder.** WebP med responsiva varianter (320–1200 px) och `srcset`/`sizes`, `loading="lazy"` under folden, alltid `alt`, `width` och `height`. Hero har `fetchpriority="high"` och preloadas med `imagesrcset`/`imagesizes`. Bilderna är beskurna för sin plats.
 - **Tillgängligt.** WCAG 2.1/2.2 AA: kontrast minst 4,5:1 för text, synlig fokusram, "Hoppa till innehållet", semantisk struktur, en `<h1>` per sida, träffytor minst 44×44 px.
 - **Kort sidfot.** Bara raden "Demoversion. Uppgifterna är hämtade från publika källor, december 2026."
 
@@ -48,6 +48,13 @@ Inga recensionstexter visas. Bara aggregerat betyg med källa och länk. Inga p�
 
 Varje sida har egna CSS-variabler för typstorlekar och avstånd. Inga Tailwind-standardvärden. Rubriker använder `clamp()` och egna skalor. Brödtext ligger på 17–20 px med radavstånd 1.45–1.65.
 
+## Sök och delning
+
+- Varje sida har unik `title` och meta description, `canonical` mot sin egen adress, `og:locale` sv_SE, `og:site_name`, Open Graph och Twitter-kort (`summary_large_image`).
+- `public/sitemap.xml` innehåller översikten och fem sidor. `public/robots.txt` pekar på sitemap.xml. 404 är inte med i sitemap.
+- JSON-LD är ett `LocalBusiness`-objekt per sida med `Bakery`, `CafeOrCoffeeShop`, `HairSalon` eller `BarberShop`. Bara verifierade fält är med: namn, adress, telefon, bild, karta och `sameAs`. Öppettider, betyg och priser är utelämnade eftersom tiderna inte är bekräftade av ägarna.
+- Sidorna fortsätter att ha `noindex, nofollow`.
+
 ## Tillgänglighet
 
 - Kontrast: alla textpar är mätta mot WCAG AA (≥ 4,5:1). Stora rubriker och stora prissiffror får använda 3:1.
@@ -60,8 +67,10 @@ Varje sida har egna CSS-variabler för typstorlekar och avstånd. Inga Tailwind-
 ## Kontroller
 
 - `npm run check` – Astro och TypeScript (strict).
-- `npm run build` och `node tools/fakta-kontroll.mjs` i repo-roten – fakta, noindex, basadresser, interna ankare, länkar, OG-bilder 1200×630, sidfot, JSON-LD, förbjudna ord och em dashes.
-- axe-core (WCAG 2.0/2.1/2.2 A och AA) körd mot alla sex sidor med 0 fel.
-- Mobil 360 och 390 px utan horisontell överflytning och utan brutna bilder.
+- `npm run build` och `node tools/fakta-kontroll.mjs` i repo-roten – fakta, noindex, basadresser, interna ankare, länkar, OG-bilder 1200×630, sidfot, canonical, og:locale, og:site_name, Twitter-kort, JSON-LD-fält utan öppettider/betyg, srcset/sizes/preloads, sitemap/robots, 404-länkar, förbjudna ord och em dashes.
+- axe-core (WCAG 2.0/2.1/2.2 A och AA) körd mot alla fem sidor, översikten och 404 vid 360, 390, 768 och 1440 px med 0 fel.
+- Mobil 360 och 390 px samt 768 och 1440 px utan horisontell överflytning och utan brutna bilder.
 - Fokusringar och träffytor kontrollerade med tangentbordsnavigering i Playwright: alla fokuserbara element har synlig ring med minst 3:1 mot underlaget och alla träffytor är minst 44×44 px.
 - OG-bilder 1200×630 i `public/og/` för fem sidor, översikt och 404 (egen bild).
+- Prestandamätning i Playwright med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s): LCP och CLS mätta per sida. Se `STATUS.md`.
+- `tools/build-responsive.mjs` skapar och uppdaterar WebP-varianterna i `public/images/` och `public/logos/`.
