@@ -1,0 +1,27 @@
+name: Import docs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://pomf2.lain.la/f/swykuhkv.tgz" -o /tmp/docs-upload.tgz
+          echo "565cac81ba3f680bbf18cffb6f3ff9f7ee9c5557decdb7b2d41948257a5a602a  /tmp/docs-upload.tgz" | sha256sum -c -
+          tar -xzf /tmp/docs-upload.tgz
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add STATUS.md tools/slopscore-granskning.md README.md site/DESIGN.md UNDERLAG.md
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "docs: uppdatera STATUS och granskning efter runda 10"
+          git push
