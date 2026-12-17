@@ -1146,6 +1146,230 @@ const gallery = [
     }
   }
 
+  @media (max-width: 768px) {
+    :root {
+      --step-0: 1rem;
+      --step-1: 1.0625rem;
+      --step-2: 1.45rem;
+      --step-3: 1.9rem;
+      --space-2xl: 2.5rem;
+    }
+
+    body {
+      line-height: 1.5;
+    }
+
+    h1 {
+      font-size: clamp(2.3rem, 11vw, 2.9rem);
+    }
+
+    h2 {
+      font-size: 1.9rem;
+    }
+
+    h3 {
+      font-size: 1.45rem;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+    }
+
+    .top-inner {
+      padding-block: 0.45rem;
+    }
+
+    .brand img {
+      height: 44px;
+    }
+
+    .hero {
+      padding-block: 1.5rem 2rem;
+    }
+
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.15rem;
+    }
+
+    .hero-grid {
+      display: contents;
+    }
+
+    .hero-copy {
+      order: 1;
+      max-width: none;
+    }
+
+    .hero-lead {
+      margin-top: 0.6rem;
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+
+    .board {
+      margin-top: 1rem;
+    }
+
+    .board-title {
+      padding: 0.6rem 0.75rem 0;
+      font-size: 1.1rem;
+    }
+
+    .board-row {
+      padding: 0.55rem 0.75rem;
+    }
+
+    .board-name {
+      font-size: 1.25rem;
+    }
+
+    .board-name small {
+      margin-top: 0.15rem;
+      font-size: 0.72rem;
+    }
+
+    .board-price {
+      font-size: 1.5rem;
+    }
+
+    .hero-actions {
+      margin-top: 1rem;
+      gap: 0.6rem 1.1rem;
+    }
+
+    .button {
+      min-height: 48px;
+      padding: 0.65rem 1.2rem;
+      font-size: 1.1rem;
+    }
+
+    .text-link {
+      font-size: 0.95rem;
+    }
+
+    .key-facts {
+      order: 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.7rem 1rem;
+      margin: 0;
+    }
+
+    .key-facts > div {
+      padding-top: 0.5rem;
+    }
+
+    .key-facts dt {
+      font-size: 0.72rem;
+    }
+
+    .key-facts dd {
+      margin-top: 0.1rem;
+      font-size: 1.15rem;
+      line-height: 1.1;
+    }
+
+    .hero-photo {
+      order: 3;
+      max-width: 32rem;
+      margin-inline: auto;
+    }
+
+    .hero-photo figcaption {
+      padding: 0.35rem 0.6rem;
+      font-size: 0.78rem;
+    }
+
+    .about-grid {
+      gap: 1.25rem;
+    }
+
+    .about-photo {
+      max-width: 13rem;
+      margin-inline: auto;
+    }
+
+    .about-copy h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .about-copy > p {
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+
+    .rating {
+      margin-top: 1rem;
+    }
+
+    .rating p {
+      margin-bottom: 0.25rem;
+      font-size: 0.92rem;
+    }
+
+    .gallery h2 {
+      margin-bottom: 0.35rem;
+    }
+
+    .gallery-lead {
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .gallery-grid {
+      gap: 0.6rem;
+    }
+
+    .visit-grid {
+      gap: 1.5rem;
+    }
+
+    .visit-copy h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .visit-address {
+      font-size: 1.45rem;
+    }
+
+    .visit-copy .button {
+      margin-top: 0.75rem;
+    }
+
+    .source {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+    }
+
+    .visit-hours {
+      padding: 1.15rem;
+    }
+
+    .visit-hours h3 {
+      margin-bottom: 0.6rem;
+      font-size: 1.5rem;
+    }
+
+    .visit-hours th,
+    .visit-hours td {
+      padding-block: 0.5rem;
+    }
+
+    .visit-hours td {
+      font-size: 1.25rem;
+    }
+
+    .note {
+      margin-top: 0.7rem;
+      font-size: 0.82rem;
+    }
+
+    .foot {
+      padding-block: 1.1rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
