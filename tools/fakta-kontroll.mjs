@@ -415,7 +415,16 @@ function common(html, label, { requireNoindex = true } = {}) {
   const scripts = [...html.matchAll(/<script\b[^>]*>/g)].map((m) => m[0]);
   for (const s of scripts) {
     if (/\bsrc=/.test(s)) fail(`${label}: externt skript: ${s}`);
-    if (!/type="application\/ld\+json"/.test(s)) fail(`${label}: oväntat skript: ${s}`);
+    if (!/type="application\/ld\+json"/.test(s) && !/^<script(?:\s+type="text\/javascript")?>$/.test(s)) {
+      fail(`${label}: oväntat skript: ${s}`);
+    }
+  }
+  // Menyn ska finnas med knapp och meny som går att öppna och stänga.
+  if (!/<button\b[^>]*class="menu-toggle"[^>]*aria-expanded="false"[^>]*aria-controls="meny"/.test(html)) {
+    fail(`${label}: menyknappen saknas`);
+  }
+  if (!/<nav\b[^>]*id="meny"[^>]*>/.test(html)) {
+    fail(`${label}: menyn saknas`);
   }
 
   const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);

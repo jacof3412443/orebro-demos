@@ -5,7 +5,7 @@ import { responsiveImage } from '../../utils/images';
 const canonical = absoluteUrl('/rs-barber/');
 const title = 'RS Barber – klippning och skägg på Jakobsgatan 23B, Örebro';
 const description =
-  'RS Barber på Jakobsgatan 23B i Örebro. Klippning 250 kr, klippning med skägg 300 kr. Öppet alla dagar 10–20. 5,0 av 5 i betyg på Bokadirekt. Boka tid via Bokadirekt.';
+  'RS Barber på Jakobsgatan 23B i Örebro. Klippning 250 kr, klippning med skägg 300 kr. Öppet alla dagar 10–20. 5,0 av 5 i betyg på Bokadirekt. Boka tid via Bokadirekt eller ring 070-047 62 36.';
 const ogImage = absoluteUrl('/og/rs-barber.jpg');
 const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Jakobsgatan+23B%2C+703+54+%C3%96rebro';
@@ -95,6 +95,7 @@ const gallery = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -132,24 +133,46 @@ const gallery = [
           />
           <span class="sr">, till toppen av sidan</span>
         </a>
-        <nav class="nav" aria-label="Sidor">
-          <a href="#stolen">Från stolen</a>
-          <a href="#om">Om RS Barber</a>
-          <a href="#hitta">Hitta hit och boka</a>
-          <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr"> (öppnas i ny flik)</span></a>
-        </nav>
+        <div class="menu-wrap">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="meny">
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="sr menu-text">Öppna meny</span>
+          </button>
+          <nav class="menu-panel" id="meny" aria-label="Meny">
+            <div class="menu-group">
+              <p class="menu-heading">På sidan</p>
+              <ul>
+                <li><a href="#priser">Priser</a></li>
+                <li><a href="#om">Om RS Barber</a></li>
+                <li><a href="#stolen">Från stolen</a></li>
+                <li><a href="#hitta">Hitta hit och boka</a></li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <p class="menu-heading">Kontakt</p>
+              <ul>
+                <li><a href={bookingUrl} target="_blank" rel="noopener noreferrer">Boka tid på Bokadirekt<span class="sr"> (öppnas i ny flik)</span></a></li>
+                <li><a href="tel:+46700476236">Ring 070-047 62 36</a></li>
+                <li><a href={mapUrl} target="_blank" rel="noopener noreferrer">Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span></a></li>
+                <li><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr"> (öppnas i ny flik)</span></a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
       </div>
     </header>
 
     <main id="innehall">
       <section class="hero" aria-labelledby="hero-titel">
-        <div class="wrap hero-grid">
+        <div class="wrap">
+        <div class="hero-grid">
           <div class="hero-copy">
             <h1 id="hero-titel">Klippning <span class="red">&</span> skägg</h1>
             <p class="hero-lead">
               Klippning, skäggtrim och rakning på Jakobsgatan 23B.
             </p>
-            <div class="board" role="group" aria-label="Priser och öppettider">
+            <div class="board">
+              <h2 class="board-title" id="priser">Priser</h2>
               <div class="board-row">
                 <span class="board-name">Klippning <small>30 min</small></span>
                 <span class="board-price">250 kr</span>
@@ -157,10 +180,6 @@ const gallery = [
               <div class="board-row">
                 <span class="board-name">Klippning + skägg <small>30 min</small></span>
                 <span class="board-price">300 kr</span>
-              </div>
-              <div class="board-row board-hours">
-                <span class="board-name">Alla dagar</span>
-                <span class="board-price">10–20</span>
               </div>
             </div>
             <div class="hero-actions">
@@ -181,6 +200,68 @@ const gallery = [
             />
             <figcaption>Fasaden på Jakobsgatan 23B.</figcaption>
           </figure>
+        </div>
+        <dl class="key-facts">
+          <div>
+            <dt>Öppet</dt>
+            <dd>Alla dagar 10–20</dd>
+          </div>
+          <div>
+            <dt>Adress</dt>
+            <dd>Jakobsgatan 23B, 703 54 Örebro</dd>
+          </div>
+          <div>
+            <dt>Telefon</dt>
+            <dd><a href="tel:+46700476236">070-047 62 36</a></dd>
+          </div>
+          <div>
+            <dt>Boka</dt>
+            <dd>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Boka tid<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </dd>
+          </div>
+        </dl>
+        </div>
+      </section>
+
+      <section class="about" id="om" aria-labelledby="om-titel">
+        <div class="wrap about-grid">
+          <figure class="about-photo">
+            <img
+              {...responsiveImage(
+                '/images/rsbarber/about.webp',
+                900,
+                imageWidths,
+                '(max-width: 520px) 313px, (max-width: 900px) 384px, 405px'
+              )}
+              alt="RS Barbers logotyp på mörk botten med tunna mässingsränder"
+              width="900"
+              height="1125"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="about-copy">
+            <h2 id="om-titel">Om RS Barber</h2>
+            <p>Över sex års erfarenhet i branschen.</p>
+            <p>Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
+            <div class="rating">
+              <p>
+                <span><strong>5,0 av 5</strong> på Bokadirekt, 226 betyg.</span>
+                <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                  Se betyget<span class="sr"> (öppnas i ny flik)</span>
+                </a>
+              </p>
+              <p>
+                <span><strong>5,0 av 5</strong> på Google, 35 omdömen.</span>
+                <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                  Se omdömen<span class="sr"> (öppnas i ny flik)</span>
+                </a>
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -203,45 +284,6 @@ const gallery = [
                 </figure>
               ))
             }
-          </div>
-        </div>
-      </section>
-
-      <section class="about" id="om" aria-labelledby="om-titel">
-        <div class="wrap about-grid">
-          <figure class="about-photo">
-            <img
-              {...responsiveImage(
-                '/images/rsbarber/about.webp',
-                900,
-                imageWidths,
-                '(max-width: 520px) 313px, (max-width: 900px) 384px, 405px'
-              )}
-              alt="RS Barbers logotyp på mörk botten med tunna mässingsränder"
-              width="900"
-              height="1125"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-          <div class="about-copy">
-            <h2 id="om-titel">Bakom stolen</h2>
-            <p>Över sex års erfarenhet i branschen.</p>
-            <p>Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
-            <div class="rating">
-              <p>
-                <span><strong>5,0 av 5</strong> på Bokadirekt, 226 betyg.</span>
-                <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
-                  Se betyget<span class="sr"> (öppnas i ny flik)</span>
-                </a>
-              </p>
-              <p>
-                <span><strong>5,0 av 5</strong> på Google, 35 omdömen.</span>
-                <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                  Se omdömen<span class="sr"> (öppnas i ny flik)</span>
-                </a>
-              </p>
-            </div>
           </div>
         </div>
       </section>
@@ -293,6 +335,36 @@ const gallery = [
         <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
       </div>
     </footer>
+    <script is:inline>
+      (function () {
+        var toggle = document.querySelector('.menu-toggle');
+        var panel = document.getElementById('meny');
+        if (!toggle || !panel) return;
+        var label = toggle.querySelector('.menu-text');
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.classList.toggle('is-open', open);
+          if (label) label.textContent = open ? 'Stäng meny' : 'Öppna meny';
+        }
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', function (event) {
+          if (toggle.getAttribute('aria-expanded') !== 'true') return;
+          if (panel.contains(event.target) || toggle.contains(event.target)) return;
+          setOpen(false);
+        });
+        panel.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setOpen(false);
+        });
+      })();
+    </script>
   </body>
 </html>
 
@@ -415,15 +487,199 @@ const gallery = [
   }
 
   .top {
+    position: relative;
+    z-index: 30;
     border-bottom: 1px solid var(--line);
+    background: var(--black);
   }
 
   .top-inner {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1.5rem;
+    gap: 0.75rem 1rem;
     padding-block: 0.8rem;
+  }
+
+  .menu-wrap {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--black);
+    border: 2px solid var(--white);
+    color: var(--white);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .menu-toggle:hover {
+    background: var(--white);
+    color: var(--black);
+  }
+
+  .menu-bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+  }
+
+  .menu-bars span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  html:not(.js) .menu-wrap {
+    flex-basis: 100%;
+  }
+
+  .menu-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+  }
+
+  .menu-heading {
+    margin: 0;
+    color: var(--red-light);
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .menu-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .menu-panel a:hover {
+    color: var(--red-light);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  html.js .top-inner {
+    flex-wrap: nowrap;
+  }
+
+  html.js .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html.js .menu-wrap {
+    flex: none;
+  }
+
+  html.js .menu-toggle {
+    display: inline-flex;
+  }
+
+  html.js .menu-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 40;
+    width: min(19rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--gray);
+    border: 2px solid var(--white);
+    color: var(--white);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  html.js .menu-panel.is-open {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-group {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  html.js .menu-panel .menu-group + .menu-group {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  html.js .menu-panel ul {
+    display: block;
+  }
+
+  html.js .menu-panel li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  html.js .menu-panel a {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    font-weight: 500;
+  }
+
+  html.js .menu-panel .menu-group:first-child a {
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    text-transform: uppercase;
   }
 
   .brand {
@@ -441,31 +697,8 @@ const gallery = [
     height: 66px;
   }
 
-  .nav {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    gap: 0.2rem 1.3rem;
-    font-size: 0.95rem;
-    font-weight: 500;
-  }
-
-  .nav a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: 0.35rem;
-    margin-inline: -0.35rem;
-    color: var(--white);
-    text-decoration: none;
-  }
-
-  .nav a:hover {
-    color: var(--red-light);
-  }
-
   .hero {
-    padding-block: clamp(3rem, 7vw, 5rem) var(--space-2xl);
+    padding-block: clamp(3rem, 7vw, 5rem) clamp(2.5rem, 6vw, 4rem);
   }
 
   .hero-grid {
@@ -493,6 +726,15 @@ const gallery = [
   .board {
     margin-top: 2rem;
     background: var(--gray);
+  }
+
+  .board-title {
+    margin: 0;
+    padding: 0.8rem 1rem 0;
+    color: var(--red-light);
+    font-size: 1.35rem;
+    line-height: 1;
+    letter-spacing: 0.04em;
   }
 
   .board-row {
@@ -536,10 +778,6 @@ const gallery = [
     line-height: 1;
     color: var(--red-light);
     white-space: nowrap;
-  }
-
-  .board-hours .board-price {
-    color: var(--white);
   }
 
   .hero-actions {
@@ -609,8 +847,51 @@ const gallery = [
     text-wrap: pretty;
   }
 
+  .key-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1.25rem 2rem;
+    margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  }
+
+  .key-facts > div {
+    padding-top: 0.85rem;
+    border-top: 2px solid var(--white);
+  }
+
+  .key-facts dt {
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .key-facts dd {
+    margin: 0.2rem 0 0;
+    font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .key-facts dd a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--red-light);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .key-facts dd a:hover {
+    color: var(--white);
+  }
+
   .gallery {
-    padding-block: 0 var(--space-2xl);
+    padding-block: var(--space-2xl);
   }
 
   .gallery h2 {
@@ -681,6 +962,10 @@ const gallery = [
     object-fit: cover;
   }
 
+  .about-copy h2 {
+    margin-bottom: 1rem;
+  }
+
   .about-copy > p {
     max-width: 38rem;
     color: var(--muted);
@@ -714,6 +999,7 @@ const gallery = [
 
   .visit {
     padding-block: var(--space-2xl);
+    border-top: 1px solid var(--line);
   }
 
   .visit-grid {
@@ -802,17 +1088,6 @@ const gallery = [
   }
 
   @media (max-width: 860px) {
-    .top-inner {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .nav {
-      justify-content: flex-start;
-      gap: 0.1rem 1.1rem;
-    }
-
     .hero-grid,
     .about-grid,
     .visit-grid {
@@ -856,12 +1131,6 @@ const gallery = [
 
     .brand img {
       height: 54px;
-    }
-
-    .nav {
-      display: grid;
-      grid-template-columns: repeat(2, max-content);
-      gap: 0.1rem 1.1rem;
     }
 
     .board-row {
@@ -915,10 +1184,6 @@ const gallery = [
 
   .button {
     max-width: 100%;
-  }
-
-  .nav {
-    grid-template-columns: repeat(2, minmax(0, auto));
   }
 
   .board-row {
