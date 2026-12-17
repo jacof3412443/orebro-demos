@@ -1,0 +1,14 @@
+# Beroenden och byggresultat
+site/node_modules/
+site/dist/
+site/.astro/
+dist/
+deploy-gh/
+
+# Tillfälliga skärmbilder, testfiler och loggar
+tmp-shots/
+tools/screens*/
+tools/shots*/
+*.log
+.DS_Store
+Thumbs.db
