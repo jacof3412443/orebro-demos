@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 13: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 14: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
 
 ## Sammanfattning för morgonrapporten
 
@@ -26,6 +26,12 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
 - **MORGONRAPPORT.md:** kontrollerad mot dagens läge och uppdaterad med slutresultatet.
 
+### Runda 14 i korthet
+- **Favicon och apple-touch-icon:** alla sju sidor har egen favicon i SVG och apple-touch-icon i 180×180 PNG. Monogrammen är gjorda i sidans eget rubriktypsnitt och färg: K (Karsbjer), B (Bai Cha), H (HairbyKiiba), RS (RS Barber), S (Salong Drottninggatan), Ö (översikten) och 404 (404). Länkade i `<head>` på alla sidor.
+- **Färsk granskning:** tre verkliga svagheter åtgärdade. Salong Drottninggatans hero-rubrik bröt ordet "Drottninggatan" vid 1440 px; rubrikens maxstorlek är sänkt så ordet håller ihop. RS Barbers galleri hade en tom ruta; de två nedersta bilderna är nu centrerade. HairbyKiibas logotyp är större i sidhuvudet (74 px desktop, 54 px mobil).
+- **Omdömescitat:** `UNDERLAG.md` har inga verifierade korta citat ur Google-omdömen. Inga citat är tillagda.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
+
 ### Kvarvarande frågor
 - Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
 - Kafé Karsbjer: priser står i disken och är inte publicerade; telefonnummer och tider behöver stämma med verksamheten.
@@ -46,7 +52,14 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 14 – publicerad (favicons, färsk granskning och slutkontroll)
+
+- **Favicons och apple-touch-icons:** nya monogram i SVG (64×64) och PNG (180×180) i `site/public/logos/`: `favicon-karsbjer.svg`, `favicon-baicha.svg`, `favicon-hairbykiiba.svg`, `favicon-rsbarber.svg`, `favicon-salong.svg`, `favicon-oversikt.svg`, `favicon-404.svg` och motsvarande `apple-touch-*.png`. Bokstäverna är vektorpunkter från sidornas egna rubriktypsnitt (Bree Serif, Baloo 2, Bodoni Moda, Big Shoulders Display, Rokkitt och IBM Plex Sans för 404) och färgerna är sidornas egna. Alla sju sidor länkar till sin favicon och apple-touch-icon i `<head>`. `favicon.svg` finns kvar som översiktens ikon.
+- **Färsk granskning:** granskaren svarade på tre frågor per sida. Alla fem bedömdes som stolta och utan AI-mall. Tre verkliga svagheter åtgärdades: Salong Drottninggatans hero-rubrik bröt ordet "Drottninggatan" vid 1440 px (maxstorleken är sänkt från 6,4 rem till 5,1 rem och 8vw till 5,6vw), RS Barbers galleri hade en tom ruta (6-kolumnsrutnät med de två nedersta bilderna centrerade) och HairbyKiibas logotyp var liten (74 px desktop, 54 px mobil).
+- **Omdömescitat:** inga verifierade korta citat ur Google-omdömen finns i `UNDERLAG.md`; inga citat är tillagda.
+- **Kontroller:** `npm run check` 0/0/0, build 7 sidor, `fakta-kontroll` 0 fel. Lokalt 390 px + 200 % 0 överflytning på alla sju sidor. Skärmbilder granskade av Salong 1440/390, RS-galleriet 1440 och HairbyKiibas sidhuvud 390. Live: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
 
 ## Runda 13 – publicerad (slutputs och slutkontroll)
 
@@ -438,6 +451,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.

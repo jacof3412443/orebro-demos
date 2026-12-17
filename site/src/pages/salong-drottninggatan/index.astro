@@ -114,6 +114,7 @@ const gallery = [
     <link rel="canonical" href={canonical} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-salong.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/logos/apple-touch-salong.png')} />
     <link rel="preload" href={url('/fonts/rokkitt-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
     <meta property="og:type" content="website" />
@@ -319,7 +320,7 @@ const gallery = [
     --step-1: 1.25rem;
     --step-2: 1.7rem;
     --step-3: clamp(2.3rem, 5vw, 3.8rem);
-    --step-4: clamp(3.2rem, 8vw, 6.4rem);
+    --step-4: clamp(3.2rem, 5.6vw, 5.1rem);
     --space-2xl: clamp(4rem, 9vw, 7rem);
   }
 

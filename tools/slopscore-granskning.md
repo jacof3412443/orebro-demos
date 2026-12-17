@@ -83,6 +83,13 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - Slutkontroll live: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
 - `MORGONRAPPORT.md` kontrollerad och uppdaterad.
 
+## Runda 14 – favicons, färsk granskning och slutkontroll
+
+- **Favicons och apple-touch-icons:** alla sju sidor har eget monogram i sidans rubriktypsnitt och färg, som SVG och 180×180 PNG, länkat i `<head>`.
+- **Färsk granskning:** Salong Drottninggatans hero-rubrik bröt ordet "Drottninggatan" vid 1440 px; maxstorleken är sänkt. RS Barbers galleri har nu de två nedersta bilderna centrerade. HairbyKiibas logotyp är större i sidhuvudet.
+- **Omdömescitat:** inga verifierade korta citat ur Google-omdömen finns i `UNDERLAG.md`; inga citat är tillagda.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.
