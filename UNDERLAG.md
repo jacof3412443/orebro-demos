@@ -1,6 +1,6 @@
 # Underlag: fem demosidor för lokala bolag i Örebro
 
-Framtaget 15 december 2026 och uppdaterat 16 december 2026 som säljunderlag till Alvin. Inget är skickat till eller visat för bolagen. Sidorna är märkta med `noindex, nofollow`.
+Framtaget 15 december 2026 och uppdaterat 17 december 2026 som säljunderlag till Alvin. Inget är skickat till eller visat för bolagen. Sidorna är märkta med `noindex, nofollow`.
 
 ## Publika länkar
 
@@ -13,7 +13,7 @@ Framtaget 15 december 2026 och uppdaterat 16 december 2026 som säljunderlag til
 
 ## Teknisk översikt
 
-Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall, inga gemensamma sektioner, kort, knappar, sidhuvud eller sidfötter. Översikten `/` är en enkel förteckning och `404.html` är en enkel svensk sida.
+Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall, inga gemensamma sektioner, kort, knappar, sidhuvud eller sidfötter. Översikten `/` är en enkel förteckning med Bree Serif som rubriktypsnitt (lokalt, med preload och reservmått) och `404.html` är en enkel svensk sida.
 
 - Källkod och lokala bilder finns i `site/`.
 - Bygg med `cd site && npm ci && npm run build`.
@@ -108,7 +108,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 8. **Text:** Texterna är skrivna utifrån offentliga källor och innehåller inga påhittade priser, tider, telefonnummer, omdömen eller logotyper. Läs igenom formuleringar innan de visas för bolagen.
 9. **Publicering:** Sidorna ligger på GitHub Pages (repo `jacof3412443/orebro-demos`) eftersom Freebuff Sites-kvoten för publicerade sajter var full (20/20). Sidorna har `noindex, nofollow` och är avsedda som demos, inte som skarp produktionssajt.
 10. **E-post:** Saknas för alla fem och visas inte på sidorna.
-11. **Slop Score:** Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 % och Salong Drottninggatan 0 % (alla "Handmade", "No trace of AI"). Bai Cha fick 11 % och RS Barber 4 %. Tecknen på Bai Cha (lila och färgade kantstreck) och RS Barber (dim grå text och färgade kantstreck) är åtgärdade. Mät om dessa två och översikten när Anti Web Slop-kvoten fylls på. Se `tools/slopscore-granskning.md` och `STATUS.md`.
+11. **Slop Score:** Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 % och Salong Drottninggatan 0 % (alla "Handmade", "No trace of AI"). Bai Cha fick 11 % och RS Barber 4 %. Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Ingen ny mätning är gjord av oss. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontroller
 
@@ -120,7 +120,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - Prestanda lokalt i Playwright med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s): LCP under 2,0 s och CLS under 0,05 på alla fem sidor i senaste mätningen. Se `STATUS.md`.
 - Alla sju OG-bilder svarar 200 och alla tio typsnittfiler laddar på live-sajten. Alla interna ankare finns.
 - Alla bilder har alt, width, height, srcset och sizes. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
-- Slop Score (Alvins mätning 16 december 2026): Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %. Bai Cha och RS Barber är åtgärdade efter mätningen. Se `tools/slopscore-granskning.md` och `STATUS.md`.
+- Slop Score (Alvins mätning 17 december 2026 01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (Has taste). Tecknen på Bai Cha, RS Barber och översikten är åtgärdade i runda 8. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontakt med bolagen
 

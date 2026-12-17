@@ -13,7 +13,25 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 | Salong Drottninggatan | 0 % | Handmade | Inga |
 | Översikten `/` | Inte mätt | – | – |
 
-## Åtgärder efter mätningen
+## Resultat efter Alvins mätning 17 december 2026 (01:50)
+
+| Sida | Slop Score | Band | Tecken |
+| --- | --- | --- | --- |
+| Kafé Karsbjer | 0 % | Handmade | Inga |
+| Bai Cha | 3 % | Handmade | Cards with a colored stripe |
+| HairbyKiiba | 0 % | Handmade | Inga |
+| RS Barber | 1 % | Handmade | Dark mode with dim gray text |
+| Salong Drottninggatan | 0 % | Handmade | Inga |
+| Översikten `/` | 18 % | Has taste | The usual typeface |
+
+## Åtgärder i runda 8
+
+- **Bai Cha:** Korallblocket bakom herofotot (`.hero-photo::before`) är borttaget. Mintramarna runt herofakta är borttagna och ersatta med fet minttext och luft. De mörka toppstrecken på kategorilistan, dryckeslistan och betygsraden är borttagna. Korallen finns kvar i om-partiet och på hover på mörk knapp. Inga färgade kantstreck eller färgade pseudoelement finns kvar.
+- **RS Barber:** Bakgrunden är varmare: `#1c1815` och `#2f2a25` i stället för kolsvart och mörkgrå. All text är varm vit `#f7f3eb`; accenter och länkar är ljus korall `#ffa690` (7,51:1 mot varmgrå och 9,33:1 mot varm kolsvart). Knappens hover är `#b83a24` med vit text (5,17:1). Alla 47 textelement på sidan har minst 7,51:1 i kontrast. Den mörka känslan är kvar.
+- **Översikten `/`:** Rubriken använder Bree Serif (samma lokala woff2-fil som Kafé Karsbjer) med preload och lokalt reservmått (`size-adjust`, `ascent-override`, `descent-override`). Rubriken är 400 i stället för syntetisk fetstil. axe 0 fel vid 360, 390, 768 och 1440 px, synlig fokusram på alla länkar, träffytor 44 px och CLS 0.
+- **Kafé Karsbjer:** Mobil navigering har 1,5 rem kolumnavstånd så att länkarna byter rad redan före typsnittsbytet. CLS gick från 0,0402 till 0–0,0011.
+
+## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.
 - **RS Barber:** Sekundärtexten är ändrad från `#b9b2a6` till `#e6e0d4`. Den röda ramen runt pristavlan och de röda toppstrecken på betygsblocket och öppettidsrutan är borttagna. Pristavlan och öppettiderna är kvar som grå ytor med stor typ.
@@ -39,7 +57,7 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 - **Type:** Baloo 2 för rubriker och Asap för brödtext. Inget Inter. Egna storlekar och avstånd.
 - **Color:** Nästan svart grönt, mint, mango, korall och varm vit. Taro-lila är utbytt mot korall efter mätningen. Inga gradienter, glöder eller blobbar. Kontrast kontrollerad med axe.
 - **Layout:** Asymmetrisk hero, lista i två kolumner för kategorier och drycker, fotogrid, korallfärgat om-parti. Inte tre likadana kort eller allt centrerat.
-- **Components:** Inga ikonrutor, inga rundade hörn, inga färgade kantstreck på dryckeslistan. En huvudknapp per skärm och textlänkar som sekundära val.
+- **Components:** Inga ikonrutor, inga rundade hörn, inga färgade kantstreck på dryckeslistan, kategorilistan, betygsraden eller herofakta. Korallblocket bakom herofotot är borttaget i runda 8. En huvudknapp per skärm och textlänkar som sekundära val.
 - **Copy:** Adress, plan 3, tider, kända drycker och betyg med källa. Inga AI-fraser, emojis eller utropstecken. "Du hittar oss" ändrat till "Caféet ligger" så att sidan inte använder första person plural.
 - **Images:** Riktiga foton av drycker, neonskylten och koppen.
 
@@ -57,7 +75,7 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 
 - **Fingerprints:** Egen favicon, egen title och description, bolagets logotyp.
 - **Type:** Big Shoulders Display för rubriker och IBM Plex Sans för brödtext. Egna storlekar.
-- **Color:** Kolsvart, varm vit och signalröd. Sekundärtexten är ljus `#e6e0d4` efter mätningen. Inga gradienter eller glöder.
+- **Color:** Varm kolsvart, varm vit, ljus korall och varmgrå. All text har minst 7,5:1 i kontrast efter runda 8. Inga gradienter eller glöder.
 - **Layout:** Hero med pristavla, bildgalleri, om-del med logotyp och betyg, bokningsdel med öppettider. Inte tre kort.
 - **Components:** Inga ikonrutor, inga rundade hörn, inga färgade kantstreck på pristavla, betyg eller öppettider. En huvudknapp per skärm, textlänkar vid sidan.
 - **Copy:** Klippning 250 kr, klippning med skägg 300 kr, alla dagar 10–20, betyg med källor. Floskeln "med känsla för form och detaljer" är borttagen.

@@ -7,6 +7,11 @@ const description =
   'Enkel förteckning över fem demosidor för lokala bolag i Örebro: Kafé Karsbjer, Bai Cha, HairbyKiiba, RS Barber och Salong Drottninggatan.';
 const ogImage = absoluteUrl('/og/oversikt.jpg');
 
+const fontCss = `
+@font-face{font-family:'Bree Serif';src:url('${url('/fonts/bree-serif-400-latin.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:109.35%;ascent-override:98.76%;descent-override:25.61%;line-gap-override:0%}
+`;
+
 const pages = [
   {
     name: 'Kafé Karsbjer',
@@ -51,6 +56,8 @@ const pages = [
     <link rel="canonical" href={canonical} />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="preload" href={url('/fonts/bree-serif-400-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontCss}></style>
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -106,9 +113,11 @@ const pages = [
 
   h1 {
     margin: 0 0 0.75rem;
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
+    font-weight: 400;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
     line-height: 1.05;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
 
   p {

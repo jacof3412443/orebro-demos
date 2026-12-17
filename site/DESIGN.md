@@ -9,7 +9,7 @@ Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Varje s
 - **En huvudknapp per skärm.** Sekundära val är textlänkar. Inga knappar i sidhuvudet.
 - **Skarpa hörn.** Inga rundade kort eller pillknappar. Inga skuggor.
 - **Ingen JavaScript.** Bara JSON-LD. Inga externa anrop.
-- **Självhostade typsnitt.** Woff2 i `public/fonts/`, latinsk delmängd, `font-display: swap`. Rubriktypsnittet preloadas. Varje typsnitt har en lokal reserv med `size-adjust`, `ascent-override` och `descent-override` så att texten inte hoppar när typsnittet byts. Alla sidor har egna typsnittsfiler.
+- **Självhostade typsnitt.** Woff2 i `public/fonts/`, latinsk delmängd, `font-display: swap`. Rubriktypsnittet preloadas. Varje typsnitt har en lokal reserv med `size-adjust`, `ascent-override` och `descent-override` så att texten inte hoppar när typsnittet byts. Alla bolagssidor har egna typsnittsfiler; översikten använder Bree Serif (samma fil som Kafé Karsbjer) för rubriken.
 - **Riktiga bilder.** WebP med responsiva varianter (320–1200 px) och `srcset`/`sizes`, `loading="lazy"` under folden, alltid `alt`, `width` och `height`. Hero har `fetchpriority="high"` och preloadas med `imagesrcset`/`imagesizes`. Bilderna är beskurna för sin plats.
 - **Tillgängligt.** WCAG 2.1/2.2 AA: kontrast minst 4,5:1 för text, synlig fokusram, "Hoppa till innehållet", semantisk struktur, en `<h1>` per sida, träffytor minst 44×44 px.
 - **Kort sidfot.** Bara raden "Demoversion. Uppgifterna är hämtade från publika källor, december 2026."
@@ -21,10 +21,10 @@ Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Varje s
 | Kafé Karsbjer | Bree Serif / Karla | Linne `#f3ede2`, mörk roster `#2d1c12`, lingonröd `#9a3324`, smörgul `#d9a441` | Hero → Det finns i disken → Från bagarstugan → Hitta hit → Om Karsbjer |
 | Bai Cha | Baloo 2 / Asap | Nästan svart grönt `#0d1b15`, mint `#a8f0c2`, mango `#f6b94a`, korall `#e8835c`, varm vit `#f7f2e8` | Hero → Drycker på Foodora → Sött i flödet → Om Bai Cha → Hitta hit |
 | HairbyKiiba | Bodoni Moda / Jost | Ljus sten `#efedea`, espresso `#231b17`, taupe `#8d6f5b`, pudrig rosabeige `#d9c1b6` | Hero → Priser och tider → Om Kiiba → Lookbook → Hitta hit och boka |
-| RS Barber | Big Shoulders Display / IBM Plex Sans | Kolsvart `#131211`, varm vit `#f2eee5`, signalröd `#c8462d`, mörkgrå `#2a2825` | Hero med pristavla → Från stolen → Om RS Barber → Hitta hit och boka |
+| RS Barber | Big Shoulders Display / IBM Plex Sans | Varm kolsvart `#1c1815`, varm vit `#f7f3eb`, signalröd `#b83a24`, ljus korall `#ffa690`, varmgrå `#2f2a25` | Hero med pristavla → Från stolen → Om RS Barber → Hitta hit och boka |
 | Salong Drottninggatan | Rokkitt / Cabin | Skyltsvart `#171614`, papper `#f5f1e8`, buttergul `#e3d3a3`, gatstensgrå `#6e6b63` | Hero → Priser → Från salongen → Hitta hit |
 
-Översikten `/` och `404.html` använder systemtypsnitt och en enkel dokumentlayout.
+Översikten `/` använder Bree Serif för rubriken (lokalt, med preload och reservmått) och systemtypsnitt för texten i en enkel dokumentlayout. `404.html` använder systemtypsnitt.
 
 ## Logotyper
 

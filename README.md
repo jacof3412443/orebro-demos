@@ -77,8 +77,10 @@ Innehållet ändras i respektive sida under `site/src/pages/`, inte i någon gem
 
 Varje sida har unik `title` och meta description, `canonical` mot sin egen adress, `og:locale` sv_SE, `og:site_name`, Open Graph och Twitter-kort (`summary_large_image`). `sitemap.xml` och `robots.txt` ligger i `site/public/`. JSON-LD är ett `LocalBusiness`-objekt per sida med bara uppgifter från `UNDERLAG.md`: namn, adress, telefon, bild, karta och `sameAs`. Öppettider och omdömen är inte med i JSON-LD eftersom tiderna inte är bekräftade av ägarna. Sidorna har fortfarande `noindex, nofollow`.
 
-Bilderna har `width`/`height`, `srcset`/`sizes` och WebP-varianter i bredderna 320–1200 px. Hero och logotyp laddas direkt, övriga bilder har `loading="lazy"`. Första rubriktypsnittet och hero-bilden preloadas. Varje texttypsnitt har en lokal reserv med matchade mått så att layouten inte hoppar när typsnittet laddas.
+Bilderna har `width`/`height`, `srcset`/`sizes` och WebP-varianter i bredderna 320–1200 px. Hero och logotyp laddas direkt, övriga bilder har `loading="lazy"`. Första rubriktypsnittet preloadas och hero-bilden preloadas på bolagssidorna. Varje texttypsnitt har en lokal reserv med matchade mått så att layouten inte hoppar när typsnittet laddas. Översikten använder Bree Serif för rubriken, lokalt med preload och reservmått.
 
 ## Slop Score
 
-Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 %, Salong Drottninggatan 0 %, Bai Cha 11 % och RS Barber 4 %. Alla ligger i bandet "Handmade". Tecknen på Bai Cha och RS Barber är åtgärdade och ska mätas om. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.
+Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 %, Salong Drottninggatan 0 %, Bai Cha 11 % och RS Barber 4 %. Alla ligger i bandet "Handmade".
+
+Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.

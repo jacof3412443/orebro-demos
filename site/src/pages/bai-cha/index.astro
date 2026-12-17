@@ -568,36 +568,24 @@ const photos = [
   .hero-facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
+    gap: 0.35rem 1.25rem;
     margin: 2.2rem 0 0;
     padding: 0;
     list-style: none;
   }
 
   .hero-facts li {
-    padding: 0.45rem 0.8rem;
-    border: 1px solid var(--mint);
     color: var(--mint);
-    font-size: 0.92rem;
-    font-weight: 600;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
   }
 
   .hero-photo {
     margin: 0;
-    position: relative;
-  }
-
-  .hero-photo::before {
-    content: '';
-    position: absolute;
-    inset: 1rem -1rem -1rem 1rem;
-    background: var(--coral);
-    z-index: 0;
   }
 
   .hero-photo img {
-    position: relative;
-    z-index: 1;
     width: 100%;
     aspect-ratio: 1400 / 880;
     object-fit: cover;
@@ -645,7 +633,6 @@ const photos = [
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--ink);
   }
 
   .drinks-categories li {
@@ -658,7 +645,6 @@ const photos = [
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: 2px solid var(--ink);
   }
 
   .drink {
@@ -773,8 +759,7 @@ const photos = [
   }
 
   .rating {
-    padding-top: 1rem;
-    border-top: 2px solid var(--ink);
+    margin-top: 1.5rem;
     font-size: 1rem !important;
   }
 
@@ -892,10 +877,6 @@ const photos = [
 
     .hero-photo {
       max-width: 36rem;
-    }
-
-    .hero-photo::before {
-      inset: 0.75rem -0.75rem -0.75rem 0.75rem;
     }
 
     .photo-grid {
