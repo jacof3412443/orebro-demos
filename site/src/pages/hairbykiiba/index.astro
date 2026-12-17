@@ -984,4 +984,31 @@ const lookbook = [
       transition: none !important;
     }
   }
+  /* Textzoom 200 %: text och rutnät får krympa i stället för att ge horisontell överflytning. */
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a,
+  span,
+  dt,
+  dd,
+  th,
+  td,
+  figcaption,
+  cite,
+  blockquote {
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    max-width: 100%;
+  }
 </style>

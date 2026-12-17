@@ -884,4 +884,39 @@ const gallery = [
       transition: none !important;
     }
   }
+  /* Textzoom 200 %: text, rutnät och prislista får krympa eller bryta i stället för att ge horisontell överflytning. */
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a,
+  span,
+  dt,
+  dd,
+  th,
+  td,
+  figcaption,
+  cite,
+  blockquote {
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    max-width: 100%;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, auto));
+  }
+
+  .price-list li {
+    flex-wrap: wrap;
+  }
 </style>

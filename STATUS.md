@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 11: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 12: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
 
 ## Sammanfattning för morgonrapporten
 
@@ -14,6 +14,12 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - **Salong Drottninggatan:** Egen skyltsvart, papper och buttergul palett med Rokkitt och Cabin. Tio tjänster från Bokadirekt, Rawa-raden, betyg från Bokadirekt och Google, galleri. Mobil navigering 2 + 2, mobil galleri i två kolumner. Runda 11: mindre hero-rubrik under 380 px så att 320 px inte får horisontell överflytning.
 - **Översikten och 404:** Enkel dokumentlayout med Bree Serif-rubrik på översikten och 404, verifierade öppettider per rad, länkar till alla sidor och samma korta sidfot. Runda 11: inga ändringar, bara kontrollerad.
 
+### Runda 12 i korthet
+- **Alla fem bolagssidor:** skydd för textzoom 200 %: text och rutnät får krympa och bryta ord i stället för att ge horisontell överflytning. Bai Cha, RS Barber och Salong Drottninggatan har fått flexibla navkolumner; RS Barber och Salong Drottninggatan kan bryta pristavla och prislista på ny rad. 390 px + 200 % textzoom är nu ren på alla sju sidor.
+- **RS Barber:** galleri bild 1 visas i 376 px på bred skärm, 541 px på tablet och 343 px på mobil, så den inte förstoras. Bilden står kvar först. Pristavlan har `role="group"` för giltig `aria-label`.
+- **W3C HTML-validator:** alla sju sidorna utan fel och varningar.
+- **MORGONRAPPORT.md:** skriven för Alvin med live-URL:er, det unika per sida, Slop Score, kontroller och beslut som behövs.
+
 ### Kvarvarande frågor
 - Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
 - Kafé Karsbjer: priser står i disken och är inte publicerade; telefonnummer och tider behöver stämma med verksamheten.
@@ -23,7 +29,7 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: tio tjänster och priser från Bokadirekt behöver stämmas av mot salongen.
 - Logotyp- och bildrättigheter behöver kontrolleras med bolagen.
 - Ingen ny Slop Score-mätning är gjord efter runda 8. Runda 9, 10 och 11 är egna granskningar utan ny mätning.
-- RS Barbers galleri bild 1 har låg upplösning i källan (541 px) och visas därför något mjuk på bred skärm. Nytt originalfoto från bolaget behövs för skarp version.
+- RS Barbers galleri bild 1 har låg upplösning i källan (541 px). Den visas nu i 376 px på bred skärm, 541 px på tablet och 343 px på mobil så att den inte förstoras. Nytt originalfoto från bolaget behövs för ännu skarpare version.
 
 ## Slop Score från Alvins mätning (17 december, 01:50)
 
@@ -34,7 +40,16 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 12 – publicerad (kantfall, bild, HTML och morgonrapport)
+
+- **Textzoom 200 % vid 390 px:** alla fem bolagssidor hade horisontell överflytning. Nu får text, rutnät och knappar krympa och bryta ord i stället för att överflyta. Bai Cha, RS Barber och Salong Drottninggatan har flexibla navkolumner; RS Barbers pristavla och Salongs prislista kan bryta till ny rad. Alla sju sidor har 0 överflytning vid 390 px + 200 % och vid 768–1440 px + 200 %. Normal layout är oförändrad vid 320, 390, 1024 och 1920 px.
+- **RS Barber galleri bild 1:** ingen skarpare verifierad publik bild av samma motiv hittades. Bilden är kvar först men visas i 376 px på bred skärm (541 px på tablet, 343 px på mobil), alltså aldrig större än sin 541 px-källa. Desktop har nu tre bilder överst och två under; tablet och mobil har kvar den breda första bilden. `sizes` är uppdaterad.
+- **RS Barber HTML:** pristavlan är `<div class="board" role="group" aria-label="Priser och öppettider">`. W3C HTML-validator gav ett fel innan: `aria-label` på en `div` utan roll. Efter ändringen är alla sju sidorna utan fel och varningar.
+- **Externa länkar:** 14 unika länkar kontrollerade. Instagram (login-redirect), Google Maps och Bokadirekt svarar 200. Foodora svarar 403 för automatiska anrop; länkens mål är verifierat mot `UNDERLAG.md`.
+- **MORGONRAPPORT.md:** skriven för Alvin.
+- **Kontroller:** `npm run check` 0/0/0; build 7 sidor; `fakta-kontroll` 0 fel; lokal Playwright 390 px + 200 % alla sju 0 överflytning; normal 320/390/1024/1920 alla sju 0 överflytning; RS-galleri skärmbilder granskade vid 390, 768 och 1440 px. Live: alla sidor 200, axe 0 fel, 0 överflytning, 0 brutna bilder.
 
 ## Runda 11 – publicerad (slutgranskning och kantfall)
 
@@ -407,6 +422,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.

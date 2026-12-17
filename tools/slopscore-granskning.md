@@ -66,6 +66,15 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - Svenska: läst igenom utan stavfel eller påståenden utan stöd. Enda ändringen är Bai Chas rubrikrad.
 - Inga nya fakta är tillagda.
 
+## Runda 12 – kantfall, bild och HTML
+
+- **Alla fem bolagssidor:** skydd för textzoom 200 %: text och rutnät får krympa och bryta ord; flexibla navkolumner hos Bai Cha, RS Barber och Salong Drottninggatan; pristavla och prislista kan bryta hos RS Barber och Salong Drottninggatan. 390 px + 200 % är ren på alla sju sidor.
+- **RS Barber:** galleri bild 1 visas i 376 px på bred skärm, 541 px på tablet och 343 px på mobil så att den inte förstoras. Ingen skarpare verifierad publik bild hittades. Pristavlan har `role="group"` för giltig `aria-label`.
+- **W3C HTML-validator:** alla sju sidorna utan fel och varningar.
+- **Externa länkar:** Instagram, Google Maps och Bokadirekt svarar 200. Foodora svarar 403 för automatiska anrop men länken är verifierad mot `UNDERLAG.md`.
+- **MORGONRAPPORT.md:** skriven för Alvin.
+- Inga nya fakta är tillagda.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.

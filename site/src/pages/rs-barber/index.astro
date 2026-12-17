@@ -57,7 +57,7 @@ const gallery = [
     alt: 'Kund med fade och lockigt hår i stolen hos RS Barber',
     width: 541,
     height: 450,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 713px, 768px'
+    sizes: '(max-width: 350px) 289px, (max-width: 520px) 343px, (max-width: 900px) 541px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-2.webp',
@@ -148,7 +148,7 @@ const gallery = [
             <p class="hero-lead">
               Klippning, skäggtrim och rakning på Jakobsgatan 23B.
             </p>
-            <div class="board" aria-label="Priser och öppettider">
+            <div class="board" role="group" aria-label="Priser och öppettider">
               <div class="board-row">
                 <span class="board-name">Klippning <small>30 min</small></span>
                 <span class="board-price">250 kr</span>
@@ -638,12 +638,8 @@ const gallery = [
     object-fit: cover;
   }
 
-  .shot-1 {
-    grid-column: span 2;
-  }
-
   .shot-1 img {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1 / 1;
   }
 
   .shot-2 img,
@@ -828,6 +824,13 @@ const gallery = [
     .shot-1 {
       grid-column: span 2;
     }
+
+    .shot-1 img {
+      max-width: 541px;
+      height: auto;
+      margin-inline: auto;
+      aspect-ratio: 541 / 450;
+    }
   }
 
   @media (max-width: 520px) {
@@ -869,5 +872,40 @@ const gallery = [
       animation: none !important;
       transition: none !important;
     }
+  }
+  /* Textzoom 200 %: text, rutnät och pristavla får krympa eller bryta i stället för att ge horisontell överflytning. */
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a,
+  span,
+  dt,
+  dd,
+  th,
+  td,
+  figcaption,
+  cite,
+  blockquote {
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    max-width: 100%;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, auto));
+  }
+
+  .board-row {
+    flex-wrap: wrap;
   }
 </style>

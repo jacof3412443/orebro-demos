@@ -43,6 +43,7 @@ tools/fakta-kontroll.mjs   fakta-, SEO- och innehållskontroll av byggd sajt
 tools/fetch-fonts.mjs      hämtar självhostade typsnitt
 tools/slopscore-granskning.md   Slop Score och egen granskning
 STATUS.md                  kort status: ändringar och kvar
+MORGONRAPPORT.md           kort sammanfattning för Alvin
 UNDERLAG.md                källor och uppgifter per bolag
 ```
 
@@ -87,4 +88,4 @@ Bilderna har `width`/`height`, `srcset`/`sizes` och WebP-varianter i bredderna 3
 
 Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 %, Salong Drottninggatan 0 %, Bai Cha 11 % och RS Barber 4 %. Alla ligger i bandet "Handmade".
 
-Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Runda 9 är en hantverksrunda med copy och layout, runda 10 är en visuell och språklig finslipning och runda 11 är en slutgranskning med test av kantfall, alla utan ny mätning. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.
+Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Runda 9 är en hantverksrunda med copy och layout, runda 10 är en visuell och språklig finslipning och runda 11 är en slutgranskning med test av kantfall och runda 12 är små säkra förbättringar av kantfall, bild och HTML, alla utan ny mätning. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.

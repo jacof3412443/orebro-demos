@@ -1,0 +1,44 @@
+# Morgonrapport till Alvin – 17 december 2026
+
+## Live
+
+Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bolagen.
+
+- Översikt: https://jacof3412443.github.io/orebro-demos/
+- Kafé Karsbjer: https://jacof3412443.github.io/orebro-demos/kafe-karsbjer/
+- Bai Cha: https://jacof3412443.github.io/orebro-demos/bai-cha/
+- HairbyKiiba: https://jacof3412443.github.io/orebro-demos/hairbykiiba/
+- RS Barber: https://jacof3412443.github.io/orebro-demos/rs-barber/
+- Salong Drottninggatan: https://jacof3412443.github.io/orebro-demos/salong-drottninggatan/
+
+## Vad som är unikt för varje sida
+
+- **Kafé Karsbjer:** Linne, rostrött och Bree Serif. Bagarstuga i Wadköping med varugrupper i disken, priser står i disken och bilder på kanelbulle och bakverk.
+- **Bai Cha:** Mörkgrönt, mint och Baloo 2. Bubble tea på plan 3 i Krämaren, kategorier och drycker från Foodora, 2×2-fotogrid och tydlig skillnad mellan leveranspriser och butikspriser.
+- **HairbyKiiba:** Sten, espresso och Bodoni Moda. Frisör på Trädgårdsgatan 22B med grupperad prislista från Bokadirekt, citat från Kiiba och lookbook med fem bilder.
+- **RS Barber:** Varm kolsvart, korall och Big Shoulders Display. Pristavla i hero, galleri från salongen, betyg från Bokadirekt och Google och bokning via Bokadirekt.
+- **Salong Drottninggatan:** Skyltsvart, papper och Rokkitt. Barbershop och frisör med tio tjänster från Bokadirekt, Rawa-raden och galleri med bilder från salongen.
+- **Översikten:** Enkel förteckning med typ, adress och verifierade öppettider för alla fem.
+
+## Slop Score
+
+- 16 december 2026: Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %.
+- 17 december 2026 (01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (bandet "Has taste").
+- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–12 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
+
+## Kontrollerat
+
+- `npm run check`: 0 fel, 0 varningar, 0 tips. `npm run build`: 7 sidor. `node tools/fakta-kontroll.mjs`: 0 fel.
+- Live: alla sju sidor svarar 200. axe-core: 0 fel. Inga horisontella överflytningar och inga brutna bilder.
+- Kantfall: 320, 360, 390, 1024, 1440 och 1920 px utan överflytning. Textzoom 200 % vid 390 px och vid 768–1440 px utan överflytning. JavaScript av: innehåll och navigering fungerar. Tangentbord: alla fokuserbara element har synlig fokusram.
+- Bilder: alt-texter och bildtexter kontrollerade mot `UNDERLAG.md`. RS Barbers galleri bild 1 visas nu i en storlek där den inte förstoras.
+- W3C HTML-validator: alla sju sidorna utan fel och varningar. RS Barbers pristavla fick `role="group"` eftersom `aria-label` på en `div` utan roll gav ett HTML-fel.
+- Externa länkar: Instagram, Google Maps och Bokadirekt svarar. Foodora svarar 403 för automatiska anrop men mål och innehåll är verifierade mot `UNDERLAG.md`.
+- Dokumentation: `STATUS.md` har sammanfattning av alla rundor och kvarvarande frågor.
+
+## Vad Alvin behöver bestämma innan något skickas
+
+1. Bekräfta fakta med varje ägare: öppettider, telefonnummer, adresser, priser och betyg. Se `UNDERLAG.md`.
+2. Kontrollera att bolagen godkänner användningen av logotyper och bilder.
+3. Bestäm om RS Barber ska tillfrågas om ett nytt, skarpare originalfoto till galleriet. Bild 1 är lågupplöst i källan men visas nu utan förstoring.
+4. Bestäm om sidorna ska ligga kvar som noindex-demos eller göras indexerbara och kopplas till en egen domän först när fakta är bekräftad.
