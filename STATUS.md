@@ -2,7 +2,28 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 10: importcommit `f0b2a33`, workflowet togs bort i commit `beec129` och byggde om sajten.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 11: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+
+## Sammanfattning för morgonrapporten
+
+### Vad som ändrades per sida, runda 1–11
+- **Kafé Karsbjer:** Egen linne-, roströd- och lingonpalett med Bree Serif och Karla. Hero med kanelbulle och kaffe, varugrupper i disken utan priser, bildtexter i storyn, öppettider som tabell och omdelen kortad. Runda 11: platsraden och hero-fakta i normal skrift i stället för versala småetiketter.
+- **Bai Cha:** Egen mörkgrön, mint och mangopalett med Baloo 2 och Asap. Drycker från Foodora utan leveranspriser, betyg med källa, omdel och adress. Mobil navigering 3 + 2, mobil fotogrid i två kolumner. Runda 11: platsraden i normal skrift, skarp 2×2-fotogrid på bred skärm och rubrikstorlek så att "Drottninggatan 27" inte lämnar "27" ensam.
+- **HairbyKiiba:** Egen sten-, espresso- och rosabeigepalett med Bodoni Moda och Jost. Priser och tider från Bokadirekt, riktigt citat från Kiiba, lookbook med fem bilder, boknings- och SMS-rad. Mobil lookbook i två kolumner. Runda 11: citatets namn i normal skrift och skarpare bildvariant i lookbooken.
+- **RS Barber:** Egen varm kolsvart, korall och röd palett med Big Shoulders Display och IBM Plex Sans. Pristavla i hero, galleri, betyg från Bokadirekt och Google, erfarenhet och tjänster. Mobil navigering 2 + 2, mobil galleri i två kolumner. Runda 11: inga ändringar, bara kontrollerad.
+- **Salong Drottninggatan:** Egen skyltsvart, papper och buttergul palett med Rokkitt och Cabin. Tio tjänster från Bokadirekt, Rawa-raden, betyg från Bokadirekt och Google, galleri. Mobil navigering 2 + 2, mobil galleri i två kolumner. Runda 11: mindre hero-rubrik under 380 px så att 320 px inte får horisontell överflytning.
+- **Översikten och 404:** Enkel dokumentlayout med Bree Serif-rubrik på översikten och 404, verifierade öppettider per rad, länkar till alla sidor och samma korta sidfot. Runda 11: inga ändringar, bara kontrollerad.
+
+### Kvarvarande frågor
+- Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
+- Kafé Karsbjer: priser står i disken och är inte publicerade; telefonnummer och tider behöver stämma med verksamheten.
+- Bai Cha: Foodora-kategorierna är en ögonblicksbild; butikspriser och leveranspriser är skilda åt och behöver stämmas av.
+- HairbyKiiba: kampanjpriser gäller till 31 december 2026 enligt Bokadirekt och behöver uppdateras efter det.
+- RS Barber: skäggtrim och rakning visas utan pris; ägaren behöver bekräfta pris och tider.
+- Salong Drottninggatan: tio tjänster och priser från Bokadirekt behöver stämmas av mot salongen.
+- Logotyp- och bildrättigheter behöver kontrolleras med bolagen.
+- Ingen ny Slop Score-mätning är gjord efter runda 8. Runda 9, 10 och 11 är egna granskningar utan ny mätning.
+- RS Barbers galleri bild 1 har låg upplösning i källan (541 px) och visas därför något mjuk på bred skärm. Nytt originalfoto från bolaget behövs för skarp version.
 
 ## Slop Score från Alvins mätning (17 december, 01:50)
 
@@ -13,7 +34,60 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 11 – publicerad (slutgranskning och kantfall)
+
+### Kafé Karsbjer
+- Platsraden "Wadköping" och hero-fakta "Öppet" och "Adress" var versala småetiketter. De är nu normal skrift, 0,8–0,85 rem och fetare vikt.
+- Inga andra ändringar. Hero, story, tabell och navigering kontrollerade.
+
+### Bai Cha
+- Platsraden "Örebro" var versal. Den är nu normal skrift, 0,88 rem.
+- Den breda skärmens fotogrid var en hög bild till vänster och en bred bild under, vilket gjorde att bilderna förstorades 1,5–1,8 gånger. Den är nu 2×2 med 4:5-bilder, samma mått som Instagram. `sizes` är uppdaterad (600 px för första bilden, 544 px för övriga) så att 640- och 960-varianterna laddas. Mobil och tablet är oförändrade.
+- Hero-rubrikens storlek är ändrad från 5,6vw till 5vw så att "Drottninggatan 27" håller ihop på en rad vid 1024 px i stället för att lämna "27" ensam.
+
+### HairbyKiiba
+- Citatets namn "Kiiba" var en liten versal etikett. Det är nu normal skrift, 0,95 rem.
+- Första bilden i lookbooken hade `sizes` 463 px men visas cirka 570 px på bred skärm. `sizes` är nu 640 px så att 640-varianten laddas och bilden blir skarpare.
+
+### Salong Drottninggatan
+- Hero-rubriken gav horisontell överflytning vid 320–340 px. Under 380 px är rubriken nu `clamp(2.5rem, 12.5vw, 3.2rem)`. 320 px har ingen överflytning och 360 px är inte längre trång.
+
+### RS Barber, översikten och 404
+- Inga ändringar. Versalerna hos RS Barber är stora rubriker, knapptext och pristavlans etiketter, inte småetiketter.
+
+### Kantfall och granskning
+- **AI-slop:** Inga versala småetiketter kvar, inga ikoner i färgade rutor, inga glöder, blobbar, gradienter, skuggor eller rundade kort. Inga identiska kortrader. Ingen Tailwind-grå accent. Gräddvitt finns bara hos Kafé Karsbjer och där med eget typsnitt (Bree Serif och Karla). Alla fem har egna hero- och layoutsvarv.
+- **Bredder:** 320, 360, 1024 och 1920 px på alla sju sidor: 0 horisontell överflytning, en `<h1>` per sida, alla 33 bilder laddade, 0 brutna bilder.
+- **Textzoom 200 %:** 768, 1024, 1280 och 1440 px på alla sju sidor: 0 horisontell överflytning. Kombinationen 390 px och 200 % textzoom är extrem (motsvarar cirka 195 px) och är inte åtgärdad.
+- **JavaScript av:** Alla sju sidor svarar 200. Innehåll, rubriker, bilder, ankare och navigeringslänkar finns kvar (5–15 länkar per sida). Ingen funktion kräver JavaScript.
+- **Tangentbord:** Alla fokuserbara element nås med Tab på alla sju sidor vid 390 px, alla med synlig fokusram (5–15 per sida). Kontrollerat även vid 1440 px.
+- **Långsamt nätverk:** 400 ms RTT, cirka 500 kbit/s, 4× CPU, 360×800: last 1,33–4,93 s, LCP 0,57–1,62 s, CLS 0–0,028, 0 brutna bilder.
+- **Bilder:** Skärpan kontrollerad. Bai Chas och HairbyKiibas bilder är skarpare efter åtgärderna. RS Barbers galleri bild 1 (541 px källa) och Salongs galleri bild 1 (cirka 1,3 gånger förstoring) ligger kvar; RS bild behöver nytt originalfoto. Alt-texter beskriver vad bilderna visar och bildtexter stämmer med `UNDERLAG.md`.
+- **Svenska:** Varje sida läst igen. Inga stavfel, särskrivningar eller påståenden utan stöd hittades. Enda ändringen är rubrikens radbrytning hos Bai Cha.
+- Inga nya fakta är tillagda. Sidfoten är oförändrad.
+
+### Kontroller efter runda 11
+
+Lokalt:
+- `npm run check`: 0 fel, 0 varningar, 0 tips.
+- `npm run build`: 7 sidor byggda.
+- `node tools/fakta-kontroll.mjs`: 0 fel.
+- Playwright vid 320, 1024 och 1920 px: 0 överflytningar, 0 brutna bilder, en `<h1>` per sida, alla interna ankare har mål.
+- Playwright med textzoom 200 % vid 768, 1024, 1280 och 1440 px: 0 överflytningar.
+- JavaScript av vid 390 px: alla sju sidor 200 med innehåll och navigering.
+- Tangentbord vid 390 px: alla fokuserbara element nådda, 0 utan fokusram.
+- axe-core är körd live efter alla runda 11-ändringar: 0 fel.
+
+Live efter publicering:
+- Alla sju sidor, `robots.txt`, `sitemap.xml` och `favicon.svg` svarar 200.
+- axe-core live: 0 fel.
+- Playwright live: 0 överflytningar, 0 brutna bilder, alla interna länkar och resurser 200.
+- JSON-LD och `noindex, nofollow` kontrollerade.
+- Tangentbord och fokus live: alla fokuserbara element med synlig ram.
+- Skärmbilder live granskade av ändrade partier vid 320, 390, 1024 och 1440 px.
+- Sidorna har `noindex, nofollow`. Inget är skickat till bolagen.
 
 ## Runda 10 – publicerad (visuell och språklig finslipning)
 
@@ -333,6 +407,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.

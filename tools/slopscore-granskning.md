@@ -53,6 +53,19 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - `prefers-reduced-motion` stänger av alla övergångar och all animation på alla sidor.
 - Inga nya fakta är tillagda. Allt kommer från `UNDERLAG.md`.
 
+## Runda 11 – slutgranskning och kantfall
+
+- **Kafé Karsbjer:** Versala småetiketter är borttagna. Platsraden "Wadköping" och hero-fakta "Öppet" och "Adress" står i normal skrift.
+- **Bai Cha:** Versala platsraden är borttagen. Den breda skärmens fotogrid är 2×2 med 4:5-bilder och uppdaterad `sizes` så att bilderna blir skarpa. Hero-rubriken är 5vw så att "Drottninggatan 27" håller ihop vid 1024 px.
+- **HairbyKiiba:** Citatets namn står i normal skrift. Första lookbook-bilden har `sizes` 640 px för skarpare variant.
+- **Salong Drottninggatan:** Hero-rubriken är mindre under 380 px så att 320 px inte får horisontell överflytning.
+- **RS Barber, översikten och 404:** Inga ändringar. RS Barbers versaler är stora rubriker, knapptext och pristavlans etiketter.
+- AI-slop-checklistan: inga versala småetiketter, inga ikonrutor, inga glöder, blobbar, gradienter, skuggor eller rundade kort, inga identiska kortrader, ingen Tailwind-grå accent, gräddvitt bara hos Kafé Karsbjer med eget typsnitt.
+- Kantfall: 320, 360, 1024 och 1920 px rena; textzoom 200 % ren vid 768–1440 px; JavaScript av fungerar med innehåll och navigering; tangentbord når alla fokuserbara element med synlig ram; långsamt nätverk LCP 0,57–1,62 s och CLS 0–0,028. Kombinationen 390 px och 200 % textzoom är inte åtgärdad.
+- Bilder: 33 bilder per bredd, 0 brutna. Alt-texter och bildtexter kontrollerade mot `UNDERLAG.md`. RS Barbers galleri bild 1 har låg upplösning i källan.
+- Svenska: läst igenom utan stavfel eller påståenden utan stöd. Enda ändringen är Bai Chas rubrikrad.
+- Inga nya fakta är tillagda.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.

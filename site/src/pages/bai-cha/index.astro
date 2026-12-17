@@ -53,7 +53,7 @@ const photos = [
     caption: 'Mango sticky rice',
     width: 680,
     height: 720,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 483px'
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 600px'
   },
   {
     src: '/images/baicha/gallery-2.webp',
@@ -61,7 +61,7 @@ const photos = [
     caption: 'Mango sticky rice i mugg',
     width: 520,
     height: 580,
-    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 322px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 544px'
   },
   {
     src: '/images/baicha/gallery-3.webp',
@@ -69,7 +69,7 @@ const photos = [
     caption: 'Grönt te med vattenmelon',
     width: 520,
     height: 620,
-    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 322px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 544px'
   },
   {
     src: '/images/baicha/gallery-4.webp',
@@ -77,7 +77,7 @@ const photos = [
     caption: 'Dulce de Leche-milkshake',
     width: 640,
     height: 620,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 661px'
+    sizes: '(max-width: 520px) 313px, (max-width: 860px) 713px, 544px'
   }
 ];
 ---
@@ -318,7 +318,7 @@ const photos = [
     --step-1: 1.25rem;
     --step-2: 1.7rem;
     --step-3: clamp(2.2rem, 5vw, 3.6rem);
-    --step-4: clamp(2.6rem, 5.6vw, 4.1rem);
+    --step-4: clamp(2.6rem, 5vw, 4.1rem);
     --space-2xl: clamp(4rem, 9vw, 7rem);
   }
 
@@ -461,10 +461,9 @@ const photos = [
 
   .wordmark-place {
     color: var(--mango);
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
   }
 
   .nav {
@@ -687,11 +686,10 @@ const photos = [
 
   .photo-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
     grid-template-areas:
       'p1 p2'
-      'p1 p3'
-      'p4 p4';
+      'p3 p4';
     gap: 1rem;
   }
 
@@ -729,18 +727,11 @@ const photos = [
     grid-area: p4;
   }
 
-  .photo-1 .photo-media {
-    flex: 1 1 0;
-    min-height: 0;
-  }
-
+  .photo-1 .photo-media,
   .photo-2 .photo-media,
-  .photo-3 .photo-media {
-    aspect-ratio: 1 / 1;
-  }
-
+  .photo-3 .photo-media,
   .photo-4 .photo-media {
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 5;
   }
 
   .photo figcaption {
@@ -920,8 +911,16 @@ const photos = [
     }
 
     .photo-1 .photo-media {
-      flex: none;
       aspect-ratio: 16 / 10;
+    }
+
+    .photo-2 .photo-media,
+    .photo-3 .photo-media {
+      aspect-ratio: 1 / 1;
+    }
+
+    .photo-4 .photo-media {
+      aspect-ratio: 16 / 9;
     }
   }
 
