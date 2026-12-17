@@ -1,8 +1,8 @@
-# Status 16 december 2026
+# Status 17 december 2026
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 7, commit `68152e2` (importworkflowet togs bort och byggde om sajten).
 
 ## Slop Score från Alvins mätning (23:35–23:45)
 
@@ -12,6 +12,8 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - RS Barber: 4 %, Handmade. Två tecken: "Dark mode with dim gray text" och "Cards with a colored stripe".
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: inte mätt än.
+
+Ingen ny mätning är gjord. Kvoten var fortfarande slut hos Alvin (3/3). Inga uppgifter ligger på mätningen; Alvin mäter om och skickar siffrorna.
 
 ## Runda 4 – publicerad
 
@@ -43,33 +45,83 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - RS Barber: ordmärket har `min-width: 44px`, så mobil träffyta blir 44×54 px.
 - `UNDERLAG.md` och `tools/slopscore-granskning.md` är rättade till sju OG-bilder och tio typsnittsfiler.
 
-## Kontroller efter runda 5 och 6
+## Runda 7 – publicerad (SEO, prestanda, tillgänglighet, copy)
+
+### Sökoptimering och delning
+
+- Unik `title` och meta description på alla sju sidor. `canonical` pekar på respektive adress: översikten `/`, de fem sidorna med avslutande snedstreck och 404 `/404.html`.
+- `og:locale` sv_SE, `og:site_name`, Open Graph och Twitter-kort (`summary_large_image` med title, description och image) på alla sju sidor.
+- `site/public/sitemap.xml` innehåller översikten och de fem sidorna. `site/public/robots.txt` pekar på sitemap.xml. `@astrojs/sitemap` är borttagen ur `astro.config.mjs`; filerna är statiska och sitemap innehåller sex adresser.
+- JSON-LD per sida: `Bakery` (Kafé Karsbjer), `CafeOrCoffeeShop` (Bai Cha), `HairSalon` (HairbyKiiba), `BarberShop` (RS Barber och Salong Drottninggatan). Bara verifierade fält är med: `@context`, `@type`, `@id`, `name`, `url`, `telephone`, `image`, `address`, `hasMap` och `sameAs`.
+- Borttaget ur JSON-LD: `description`, `openingHoursSpecification` och `aggregateRating`. Öppettider och omdömen läggs inte till förrän ägarna har bekräftat tiderna.
+- `tools/fakta-kontroll.mjs` validerar nu canonical, og:locale, og:site_name, Twitter-kort, JSON-LD-typ, obligatoriska fält, E.164-telefon, adress, bild, sameAs, att inga otillåtna fält finns, sitemap/robots, srcset/sizes/preloads och 404-länkar. 0 fel lokalt och live.
+
+### Prestanda på mobil (360 px)
+
+- Alla bilder har `width`/`height`, `alt`, `srcset` och `sizes`. Hero och logotyp laddas direkt; övriga bilder har `loading="lazy"`.
+- Responsiva WebP-varianter i 320, 480, 640, 720, 800, 960 och 1200 px (under originalets bredd) för innehållsbilder. Logotyper har egna bredder. `tools/build-responsive.mjs --force` återskapar dem med kvalitet 75.
+- Hero-bilden preloadas med `imagesrcset`/`imagesizes` och `fetchpriority="high"`. Endast första (rubrik) typsnittsfilen preloadas.
+- Byte: Salong Drottninggatans hero valde tidigare `hero-800.webp` (94 KB) i 360-mätningen. Med 720-varianten laddas nu `hero-720.webp` (70 KB) i stället för originalet på 181 KB. Kafé Karsbjers hero är original 640 px (62 KB) eftersom originalet redan är 640 px. Bai Chas och HairbyKiibas hero laddar 640-varianter på 15–18 KB.
+- CLS-fix: varje typsnitt har en lokal reserv (`@font-face` med `local(...)`, `size-adjust`, `ascent-override` och `descent-override`). Bai Chas CLS gick från 0,1514 till 0. Salong Drottninggatan gick från 0,264 till 0,0001. Kafé Karsbjer har 0,0402 från att navigeringslänkarna byter rad när texttypsnittet laddas. Övriga ligger på 0–0,0001.
+- Mätning: Playwright/CDP med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s, kall cache). Lighthouse-binär fanns inte i miljön, så LCP och CLS är mätta med PerformanceObserver i stället för Lighthouse.
+
+Siffror live, senaste mätningen:
+
+| Sida | LCP | CLS | Första last | Efter full rullning |
+| --- | --- | --- | --- | --- |
+| Kafé Karsbjer | 0,72 s | 0,0402 | 135 KB | 135 KB |
+| Bai Cha | 0,75 s | 0 | 146 KB | 212 KB |
+| HairbyKiiba | 0,62 s | 0 | 119 KB | 395 KB |
+| RS Barber | 0,60 s | 0,0001 | 168 KB | 189 KB |
+| Salong Drottninggatan | 1,25 s | 0,0001 | 166 KB | 300 KB |
+
+Lokalt med samma profil och preview-servern: Kafé Karsbjer LCP 1040 ms/CLS 0,0402, Bai Cha 1880/0, HairbyKiiba 708/0, RS Barber 724/0,0001 och Salong Drottninggatan 1648/0,0001. Lokala siffror varierar mellan körningar på grund av preview-proxyn. Alla fem ligger under 2,5 s LCP och 0,1 CLS, alltså inom "bra" för båda måtten.
+
+### Tillgänglighet och robusthet
+
+- axe-core (WCAG 2.0/2.1/2.2 A och AA): 0 fel lokalt vid 360, 390, 768 och 1440 px på alla fem sidor, översikten och 404. Live: 0 fel vid 390 och 1440 px på alla sju sidor.
+- `prefers-reduced-motion`: `scroll-behavior: auto` och inga animationer på alla sidor.
+- Tangentbord: synlig fokusram på alla fokuserbara element (16 tabbar per sida kontrollerade live), meny och galleri nåbara, ingen fokusfälla. "Hoppa till innehållet" flyttar nästa steg till första länken i `<main>`.
+- `lang="sv"` på alla sju sidor. Inga engelska rester i text, `alt`, `title` eller `aria-label` enligt skriptkontroll.
+- 404 länkar till översikten och alla fem sidorna.
+- Alla interna länkar, bilder, bildvarianter, typsnitt, OG-bilder, CSS och sitemap/robots svarar 200 live: 181 adresser kontrollerade, 0 fel.
+- Playwright live vid 360 och 768 px: ingen horisontell överflytning, inga brutna bilder, inga träffytor under 44×44 px, en `<h1>` per sida och alla interna ankare har mål.
+
+### Avslutande copy- och designrunda
+
+- Kafé Karsbjer: "Från bagarstugan" och "Om Karsbjer" upprepar inte längre "bagarstuga i Wadköping" tre gånger. Kvar är kaffet från Pennybridge Roasters och "Här finns fika och bakverk."
+- Bai Cha: "Om Bai Cha" upprepar inte "öppnade 2020" och "först i Örebro", som står i hero. Kvar är "Här serveras söta drycker med tapiokapärlor."
+- HairbyKiiba: "Om Kiiba" upprepar inte adressen och FRISÖR&CO. Kvar är klippning, färg, balayage, extensions och bokningsraden.
+- RS Barber: "Om RS Barber" upprepar inte adressen och tjänstelistan. Kvar är "Över sex års erfarenhet i branschen" och "Skäggtrim och rakning finns. Fråga om pris vid bokning."
+- Varje sida har kvar minst en platsdetalj: Karsbjer (matt pappersram, Pennybridge Roasters), Bai Cha (neonskylt, Foodora-kategorier och drycker), HairbyKiiba (citat från Kiiba, lookbook), RS Barber (pristavla, sex års erfarenhet) och Salong Drottninggatan (Rawa-raden, "Från salongen"-galleriet).
+- Visuell kontroll av hero och om-partier på 360 px samt hero på 768 px för Salong Drottninggatan och HairbyKiiba. Inga nya fakta är tillagda.
+
+## Kontroller efter runda 7
 
 Lokalt:
 
 - `npm run check`: 0 fel, 0 varningar, 0 tips.
 - `npm run build`: 7 sidor byggda.
-- `node tools/fakta-kontroll.mjs`: 0 fel. Kontrollerar även 404:s egen OG-bild och OG-storlek för översikt och 404.
-- axe-core (WCAG 2.0/2.1/2.2 A och AA) på alla fem sidor, översikten och 404 vid 1440 och 390 px: 0 fel.
-- Tangentbordsnavigering i Playwright: alla fokuserbara element har synlig fokusram med minst 3:1 mot underlaget.
-- Träffytor i Playwright vid 360, 390 och 1440 px: inga länkar eller knappar under 44×44 px.
-- 360 och 390 px: ingen horisontell överflytning, inga brutna bilder, en `<h1>` per sida, alla interna ankare har mål.
-- Visuell kontroll av alla fem sidor på desktop och telefon, samt bildrutnäten i Bai Cha, HairbyKiiba och Salong Drottninggatan.
+- `node tools/fakta-kontroll.mjs`: 0 fel. Kontrollerar fakta, SEO-delning, JSON-LD, srcset/sizes/preloads, sitemap/robots, 404-länkar och OG-bilder.
+- axe-core vid 360, 390, 768 och 1440 px: 0 fel på alla sju sidor.
+- Playwright vid 360, 390, 768 och 1440 px: ingen horisontell överflytning, inga brutna bilder, inga träffytor under 44×44 px, en `<h1>` per sida, alla interna ankare har mål, `lang="sv"`.
+- `prefers-reduced-motion`: `scroll-behavior: auto`, 0 animationer.
+- Tangentbord och fokus: alla fokuserbara element har synlig fokusram, även skip-länken; nästa tabb efter skip går in i `<main>`.
+- Visuella skärmbilder på 360 px för alla fem sidor (hero och om-parti) samt 768 px för Salong Drottninggatan och HairbyKiiba.
 
 Live efter publicering:
 
-- Alla fem sidor, översikten och 404 svarar 200.
-- axe-core vid 1440 och 390 px: 0 fel på alla fem sidor, översikten och 404.
-- Playwright: inga träffytor under 44×44 px, synlig fokusram med minst 3:1, inga brutna bilder, ingen horisontell överflytning, en `<h1>` per sida och alla interna ankare har mål.
-- Bai Cha live: om-partiet har `rgb(232, 131, 92)` och dryckesraderna har `border-left: 0px`.
-- RS Barber live: brödtexten har `rgb(230, 224, 212)`, pristavla, betygsblock och öppettidsruta har `border-top: 0px` och ordmärket är 44×54 px vid 390 px.
-- Typsnitt live: RS Barber laddar `ibm-plex-sans-400-600-latin.woff2`; inga gamla IBM Plex-filer används.
-- Bai Cha och HairbyKiiba live: alla bildtexter ligger innanför sina figurer.
-- Salong Drottninggatan live: rubriken "Från salongen" och den nya tvåkolumnslayouten.
-- 404 live: `og:image` pekar på `og/404.jpg`; alla sju OG-bilder svarar 200.
+- Alla fem sidor, översikten, 404, `robots.txt`, `sitemap.xml` och `favicon.svg` svarar 200.
+- 181 interna resurser och länkar: 0 fel.
+- JSON-LD live: fem block med rätt `@type` och endast tillåtna fält. Inga öppettider, betyg eller priser.
+- axe-core live vid 390 och 1440 px: 0 fel på alla sju sidor.
+- Playwright live vid 360 och 768 px: 0 överflytningar, 0 brutna bilder, 0 träffytor under 44×44 px.
+- Playwright live vid 1440 px: synlig fokusram på skip-länk och 16 tabbar per sida; nästa tabb efter skip går in i `<main>`; menyerna nåbara.
+- Prestanda live enligt tabellen ovan.
+- Sidorna har `noindex, nofollow`. Inget är skickat till bolagen.
 
 ## Kvar
 
-1. Mät om Bai Cha och RS Barber på Anti Web Slop när kvoten fylls på. Mät också översikten `/`.
-2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`.
+1. Anti Web Slop: ingen ny mätning. Kvoten var slut hos Alvin (3/3); han mäter om och skickar siffrorna. Inga uppgifter ligger på mätningen.
+2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.
