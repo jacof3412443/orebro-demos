@@ -405,42 +405,70 @@ const fontCss = `
   @media (max-width: 768px) {
     body {
       font-size: 1rem;
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .top-inner {
-      padding-block: 0.6rem;
+      width: min(760px, calc(100% - 2.5rem));
+      padding-block: 0.65rem;
     }
 
     .wordmark {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
+    }
+
+    html.js .menu-panel {
+      top: calc(100% + 0.5rem);
+      width: min(21rem, calc(100vw - 2.5rem));
+      padding: 1.1rem 1.25rem 0.9rem;
+    }
+
+    html.js .menu-panel .menu-heading {
+      font-size: 0.875rem;
     }
 
     main {
-      padding-block: 1.75rem 2.25rem;
+      width: min(760px, calc(100% - 2.5rem));
+      padding-block: 2.25rem 2.5rem;
+    }
+
+    .code {
+      margin-bottom: 0.35rem;
+      font-size: 0.875rem;
     }
 
     h1 {
-      margin-bottom: 0.5rem;
-      font-size: clamp(1.8rem, 7.5vw, 2.25rem);
+      margin-bottom: 0.65rem;
+      font-size: clamp(1.9rem, 8vw, 2.3rem);
     }
 
     h2 {
-      margin: 1.5rem 0 0.35rem;
+      margin: 1.75rem 0 0.35rem;
       font-size: 1.0625rem;
     }
 
     p {
       margin-bottom: 0.85rem;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    a {
+      font-size: 1rem;
     }
 
     .links {
       gap: 0.15rem 1.25rem;
     }
 
+    .links a {
+      font-weight: 600;
+    }
+
     footer {
-      padding-block: 1.25rem 1.75rem;
-      font-size: 0.8125rem;
+      width: min(760px, calc(100% - 2.5rem));
+      padding-block: 1.35rem 1.75rem;
+      font-size: 0.875rem;
     }
   }
 
@@ -457,7 +485,7 @@ const fontCss = `
     .top-inner,
     main,
     footer {
-      width: min(760px, calc(100% - 2rem));
+      width: min(760px, calc(100% - 2.5rem));
     }
   }
 </style>

@@ -228,7 +228,7 @@ const lookbook = [
         <dl class="key-facts">
           <div>
             <dt>Öppet</dt>
-            <dd>Mån–tors 10–17, fre 10–18, lör 12–18</dd>
+            <dd>Mån–tors&nbsp;10–17, fre&nbsp;10–18, lör&nbsp;12–18</dd>
           </div>
           <div>
             <dt>Adress</dt>
@@ -425,6 +425,12 @@ const lookbook = [
         <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
       </div>
     </footer>
+    <div class="mobile-bar" role="group" aria-label="Snabbval">
+      <a class="mobile-bar-main" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+        Boka tid<span class="sr"> (öppnas i ny flik)</span>
+      </a>
+      <a class="mobile-bar-call" href="sms:+46736431190">Skicka SMS<span class="sr"> till 073-643 11 90</span></a>
+    </div>
     <script is:inline>
       (function () {
         var toggle = document.querySelector('.menu-toggle');
@@ -1250,31 +1256,41 @@ const lookbook = [
     }
   }
 
+  .mobile-bar {
+    display: none;
+  }
+
   @media (max-width: 768px) {
     :root {
       --step-0: 1rem;
       --step-1: 1.0625rem;
       --step-2: 1.125rem;
-      --step-3: 1.5rem;
-      --space-2xl: 3rem;
+      --step-3: 1.625rem;
+      --space-2xl: 3.25rem;
     }
 
     body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
       font-size: var(--step-0);
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 2.5rem));
     }
 
     p {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 8vw, 2.35rem);
+      font-size: clamp(2.1rem, 9vw, 2.7rem);
+      line-height: 1.04;
     }
 
     h2 {
-      font-size: 1.5rem;
-      line-height: 1.15;
+      font-size: 1.625rem;
+      line-height: 1.12;
     }
 
     h3 {
@@ -1282,16 +1298,31 @@ const lookbook = [
       line-height: 1.25;
     }
 
+
     .top-inner {
-      padding-block: 0.55rem;
+      padding-block: 0.6rem;
     }
 
     .brand img {
-      height: 46px;
+      height: 48px;
+    }
+
+    html.js .menu-panel {
+      top: calc(100% + 0.5rem);
+      width: min(21rem, calc(100vw - 2.5rem));
+      padding: 1.1rem 1.25rem 0.9rem;
+    }
+
+    html.js .menu-panel .menu-heading {
+      font-size: 0.875rem;
+    }
+
+    html.js .menu-panel .menu-group:first-child a {
+      font-size: 1.125rem;
     }
 
     .hero {
-      padding-block: 1.75rem 2.5rem;
+      padding-block: 1.75rem 2.75rem;
     }
 
     .hero .wrap {
@@ -1300,23 +1331,25 @@ const lookbook = [
       gap: 1.25rem;
     }
 
-    .hero-grid {
+    .hero-grid,
+    .hero-copy {
       display: contents;
     }
 
-    .hero-copy {
+    .hero-copy h1 {
       order: 1;
-      max-width: none;
     }
 
     .hero-lead {
-      margin-top: 0;
+      order: 2;
+      margin: 0;
       font-size: var(--step-1);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .hero-actions {
-      margin-top: 0;
+      order: 3;
+      margin: 0;
       gap: 0;
     }
 
@@ -1325,22 +1358,26 @@ const lookbook = [
     }
 
     .button {
-      min-height: 48px;
-      padding: 0.7rem 1.25rem;
-      font-size: 1rem;
+      min-height: 52px;
+      padding: 0.8rem 1.25rem;
+      font-size: 1.0625rem;
+    }
+
+    .hero-actions .button {
+      width: 100%;
     }
 
     .key-facts {
-      order: 2;
+      order: 4;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.45rem;
+      gap: 0.55rem;
       margin: 0;
     }
 
     .key-facts > div {
       display: grid;
-      grid-template-columns: 4.75rem minmax(0, 1fr);
+      grid-template-columns: 4.25rem minmax(0, 1fr);
       align-items: baseline;
       gap: 0.75rem;
       padding-top: 0;
@@ -1352,41 +1389,66 @@ const lookbook = [
     }
 
     .key-facts dt {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       letter-spacing: 0;
     }
 
     .key-facts dd {
+      text-wrap: pretty;
       margin: 0;
       font-size: 1rem;
-      line-height: 1.4;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .key-facts dd a {
       font-size: 1rem;
     }
 
+    .key-note {
+      font-size: 0.875rem;
+    }
+
     .hero-photo {
-      order: 3;
-      max-width: 20rem;
-      margin-inline: auto;
+      order: 5;
+      max-width: none;
+      margin: 0.25rem 0 0;
+    }
+
+    .prices {
+      padding-block: var(--space-2xl);
     }
 
     .price-list h2 {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
 
     .price-list th,
-    .price-list td,
-    .visit-hours th,
-    .visit-hours td {
-      padding-block: 0.4rem;
-      border-top: 0;
+    .price-list td {
+      padding-block: 0.55rem;
+      border-top: 1px solid rgba(35, 27, 23, 0.14);
+      vertical-align: baseline;
+    }
+
+    .price-list th {
+      padding-right: 1rem;
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    .price-list td {
+      font-size: 1rem;
+      font-weight: 600;
     }
 
     .price-list .price-group th {
-      padding-top: 1.1rem;
-      font-size: 1.0625rem;
+      padding: 1.4rem 0 0.4rem;
+      border-top: 0;
+      color: var(--espresso);
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: 0;
     }
 
     .price-list tbody:first-child .price-group th {
@@ -1394,42 +1456,66 @@ const lookbook = [
     }
 
     .note {
-      margin-top: 0.9rem;
-      font-size: 0.8125rem;
+      margin-top: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .price-list p {
+      margin-top: 0.4rem;
+      margin-bottom: 0;
+    }
+
+    .price-list p > a {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .about {
+      padding-block: var(--space-2xl);
     }
 
     .about-grid {
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     .about-copy h2 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.8rem;
     }
 
     .about-copy blockquote {
-      margin-bottom: 1.1rem;
-      padding-left: 0.9rem;
+      margin-bottom: 1rem;
+      padding-left: 1rem;
     }
 
     .about-copy blockquote p {
-      font-size: 1.2rem;
+      font-size: 1.3rem;
       line-height: 1.3;
     }
 
     .about-copy blockquote cite {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
     }
 
     .about-copy > p {
+      margin-bottom: 0.6rem;
       font-size: var(--step-1);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .rating {
-      margin-top: 1.1rem;
+      margin-top: 1rem;
       padding-top: 0;
       border-top: 0;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
+    }
+
+    .rating a {
+      font-size: 0.9375rem;
+    }
+
+    .lookbook {
+      border-top: 0;
+      padding-block: var(--space-2xl);
     }
 
     .lookbook h2 {
@@ -1438,38 +1524,80 @@ const lookbook = [
 
     .lookbook-lead {
       margin-bottom: 1.25rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .look-grid {
-      gap: 0.6rem;
+      gap: 0.5rem;
     }
 
     .look figcaption {
-      margin-top: 0.3rem;
-      font-size: 0.8125rem;
+      margin-top: 0.35rem;
+      font-size: 0.875rem;
+    }
+
+    .visit {
+      padding-block: var(--space-2xl);
     }
 
     .visit-grid {
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
 
     .visit-copy h2 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .visit-address {
+      margin-bottom: 0.4rem;
       font-size: 1.25rem;
-      line-height: 1.25;
+      line-height: 1.3;
+    }
+
+    .visit-copy p:has(> a) {
+      margin: 0 0 0.15rem;
+      color: var(--stone);
+      font-size: 0.875rem;
+    }
+
+    .visit-copy a:not(.button) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding-block: 0.25rem;
+      border-bottom: 1px solid rgba(239, 237, 234, 0.2);
+      color: var(--rose);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .visit-copy a:not(.button)::after {
+      content: "\2192";
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--stone);
+      opacity: 0.7;
+    }
+
+    .visit-copy a:not(.button):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
 
     .visit-copy .button {
-      margin-top: 0.85rem;
+      width: 100%;
+      margin-top: 1rem;
     }
 
     .source {
       margin-top: 1rem;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
     }
 
     .visit-side {
@@ -1477,24 +1605,99 @@ const lookbook = [
     }
 
     .visit-hours {
-      padding: 1.25rem;
+      padding: 1.25rem 1.3rem;
     }
 
     .visit-hours h3 {
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       font-size: 1.125rem;
     }
 
+    .visit-hours th,
+    .visit-hours td {
+      padding-block: 0.5rem;
+      border-top: 1px solid rgba(35, 27, 23, 0.16);
+    }
+
+    .visit-hours tr:first-child th,
+    .visit-hours tr:first-child td {
+      border-top: 0;
+    }
+
+    .visit-hours th {
+      font-size: 1rem;
+    }
+
     .visit-hours .note {
-      margin-top: 0.7rem;
+      margin-top: 0.65rem;
     }
 
     .visit-photo {
-      max-width: 20rem;
+      max-width: none;
+    }
+
+    .visit-photo img {
+      aspect-ratio: 5 / 4;
+      object-position: center top;
     }
 
     .foot {
-      padding-block: 1.25rem;
+      padding-block: 1.35rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .mobile-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      gap: 8px;
+      padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+      background: var(--stone);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -8px 24px rgba(35, 27, 23, 0.16);
+    }
+
+    .mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      text-decoration: none;
+      line-height: 1.1;
+    }
+
+    .mobile-bar-main {
+      flex: 1 1 auto;
+      padding: 6px 16px;
+      background: var(--espresso);
+      border: 2px solid var(--espresso);
+      color: var(--stone);
+      font-family: 'Jost', 'Jost fallback', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .mobile-bar-call {
+      flex: none;
+      padding: 6px 14px;
+      border: 2px solid var(--espresso);
+      color: var(--espresso);
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  @media (max-width: 300px) {
+    body {
+      padding-bottom: 0;
+    }
+
+    .mobile-bar {
+      display: none;
     }
   }
 

@@ -204,7 +204,7 @@ const gallery = [
         <dl class="key-facts">
           <div>
             <dt>Öppet</dt>
-            <dd>Alla dagar 10–20</dd>
+            <dd>Alla dagar&nbsp;10–20</dd>
           </div>
           <div>
             <dt>Adress</dt>
@@ -335,6 +335,12 @@ const gallery = [
         <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
       </div>
     </footer>
+    <div class="mobile-bar" role="group" aria-label="Snabbval">
+      <a class="mobile-bar-main" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+        Boka tid<span class="sr"> (öppnas i ny flik)</span>
+      </a>
+      <a class="mobile-bar-call" href="tel:+46700476236">Ring<span class="sr"> 070-047 62 36</span></a>
+    </div>
     <script is:inline>
       (function () {
         var toggle = document.querySelector('.menu-toggle');
@@ -1146,32 +1152,43 @@ const gallery = [
     }
   }
 
+  .mobile-bar {
+    display: none;
+  }
+
   @media (max-width: 768px) {
     :root {
       --step-0: 1rem;
       --step-1: 1.0625rem;
       --step-2: 1.125rem;
-      --step-3: 1.5rem;
-      --space-2xl: 3rem;
+      --step-3: 1.625rem;
+      --space-2xl: 3.25rem;
     }
 
     body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
       font-size: var(--step-0);
-      line-height: 1.5;
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 2.5rem));
     }
 
     p {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.9rem;
     }
 
     h1 {
-      font-size: clamp(2rem, 8.5vw, 2.4rem);
+      font-size: clamp(2.15rem, 9vw, 2.65rem);
+      line-height: 0.98;
+      letter-spacing: 0.01em;
       text-transform: uppercase;
     }
 
     h2 {
-      font-size: 1.5rem;
-      line-height: 1.1;
+      font-size: 1.625rem;
+      line-height: 1.08;
       letter-spacing: 0;
       text-transform: none;
     }
@@ -1183,17 +1200,28 @@ const gallery = [
       text-transform: none;
     }
 
+
     .top-inner {
-      padding-block: 0.5rem;
+      padding-block: 0.6rem;
+    }
+
+    .brand {
+      justify-content: flex-start;
     }
 
     .brand img {
-      height: 44px;
+      height: 46px;
+    }
+
+    html.js .menu-panel {
+      top: calc(100% + 0.5rem);
+      width: min(21rem, calc(100vw - 2.5rem));
+      padding: 1.1rem 1.25rem 0.9rem;
     }
 
     html.js .menu-panel .menu-heading {
       font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0;
       text-transform: none;
@@ -1206,7 +1234,7 @@ const gallery = [
     }
 
     .hero {
-      padding-block: 1.75rem 2.5rem;
+      padding-block: 1.75rem 2.75rem;
     }
 
     .hero .wrap {
@@ -1215,10 +1243,7 @@ const gallery = [
       gap: 1.25rem;
     }
 
-    .hero-grid {
-      display: contents;
-    }
-
+    .hero-grid,
     .hero-copy {
       display: contents;
     }
@@ -1229,14 +1254,14 @@ const gallery = [
 
     .hero-lead {
       order: 2;
-      margin-top: 0;
+      margin: 0;
       font-size: var(--step-1);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .hero-actions {
       order: 3;
-      margin-top: 0;
+      margin: 0;
       gap: 0;
     }
 
@@ -1245,24 +1270,28 @@ const gallery = [
     }
 
     .button {
-      min-height: 48px;
-      padding: 0.7rem 1.3rem;
-      font-size: 1rem;
-      letter-spacing: 0.01em;
+      min-height: 52px;
+      padding: 0.8rem 1.25rem;
+      font-size: 1.0625rem;
+      letter-spacing: 0.02em;
       text-transform: none;
+    }
+
+    .hero-actions .button {
+      width: 100%;
     }
 
     .key-facts {
       order: 4;
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 0.45rem;
+      gap: 0.55rem;
       margin: 0;
     }
 
     .key-facts > div {
       display: grid;
-      grid-template-columns: 4.75rem minmax(0, 1fr);
+      grid-template-columns: 4.25rem minmax(0, 1fr);
       align-items: baseline;
       gap: 0.75rem;
       padding-top: 0;
@@ -1274,16 +1303,18 @@ const gallery = [
     }
 
     .key-facts dt {
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
+      font-weight: 600;
       letter-spacing: 0;
     }
 
     .key-facts dd {
+      text-wrap: pretty;
       margin: 0;
       font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
       font-size: 1rem;
       font-weight: 600;
-      line-height: 1.4;
+      line-height: 1.45;
       letter-spacing: 0;
       text-transform: none;
     }
@@ -1294,29 +1325,35 @@ const gallery = [
 
     .board {
       order: 5;
-      margin-top: 0;
+      margin: 0;
       background: transparent;
     }
 
     .board-title {
-      margin: 0 0 0.35rem;
+      margin: 0 0 0.3rem;
       padding: 0;
       font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: 0;
       text-transform: none;
     }
 
     .board-row {
-      padding: 0.3rem 0;
+      padding: 0.6rem 0;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(247, 243, 235, 0.16);
+    }
+
+    .board-row:last-child {
+      padding-bottom: 0;
       border-bottom: 0;
     }
 
     .board-name {
-      font-size: 1.25rem;
+      font-size: 1.0625rem;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.25;
       letter-spacing: 0;
       text-transform: none;
     }
@@ -1326,48 +1363,65 @@ const gallery = [
     }
 
     .board-price {
-      font-size: 1.375rem;
+      font-size: 1.25rem;
       font-weight: 700;
     }
 
     .hero-photo {
       order: 6;
-      max-width: 20rem;
-      margin-inline: auto;
+      max-width: none;
+      margin: 0.25rem 0 0;
       border: 0;
     }
 
+    .hero-photo img {
+      aspect-ratio: 16 / 10;
+    }
+
     .hero-photo figcaption {
-      padding: 0.35rem 0 0;
+      padding: 0.4rem 0 0;
       border-top: 0;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
+    }
+
+    .about {
+      padding-block: var(--space-2xl);
     }
 
     .about-grid {
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     .about-photo {
-      max-width: 12rem;
-      margin-inline: auto;
+      max-width: 9rem;
+      margin: 0;
     }
 
     .about-copy h2 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .about-copy > p {
+      margin-bottom: 0.6rem;
       font-size: var(--step-1);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .rating {
-      margin-top: 1.1rem;
+      margin-top: 1rem;
     }
 
     .rating p {
-      margin-bottom: 0.25rem;
-      font-size: 0.875rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.9375rem;
+    }
+
+    .rating a {
+      font-size: 0.9375rem;
+    }
+
+    .gallery {
+      padding-block: var(--space-2xl);
     }
 
     .gallery h2 {
@@ -1376,50 +1430,106 @@ const gallery = [
 
     .gallery-lead {
       margin-bottom: 1.25rem;
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .gallery-grid {
-      gap: 0.6rem;
+      gap: 0.5rem;
+    }
+
+    .shot {
+      margin: 0;
+    }
+
+    .visit {
+      padding-block: var(--space-2xl);
+      border-top: 0;
     }
 
     .visit-grid {
-      gap: 1.5rem;
+      gap: 1.75rem;
     }
 
     .visit-copy h2 {
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.7rem;
     }
 
     .visit-address {
+      margin-bottom: 0.75rem;
       font-size: 1.25rem;
-      line-height: 1.25;
+      line-height: 1.3;
       letter-spacing: 0;
       text-transform: none;
     }
 
-    .visit-copy .button {
-      margin-top: 0.85rem;
+    .visit-copy p:has(> a) {
+      margin: 0 0 0.15rem;
+      color: var(--white);
+      font-size: 0.875rem;
+    }
+
+    .visit-copy a:not(.button) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding-block: 0.25rem;
+      border-bottom: 1px solid rgba(247, 243, 235, 0.22);
+      color: var(--red-light);
+      font-size: 1rem;
+      font-weight: 500;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .visit-copy a:not(.button)::after {
+      content: "\2192";
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+      color: var(--white);
+      opacity: 0.7;
+    }
+
+    .visit-copy a:not(.button):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
 
     .source {
       margin-top: 1rem;
-      font-size: 0.8125rem;
+      font-size: 0.875rem;
+    }
+
+    .visit-copy .button {
+      width: 100%;
+      margin-top: 1rem;
     }
 
     .visit-hours {
-      padding: 1.25rem;
+      padding: 1.25rem 1.3rem;
     }
 
     .visit-hours h3 {
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.45rem;
       font-size: 1.125rem;
     }
 
     .visit-hours th,
     .visit-hours td {
-      padding-block: 0.4rem;
+      padding-block: 0.55rem;
+      border-top: 1px solid rgba(247, 243, 235, 0.14);
+    }
+
+    .visit-hours tr:first-child th,
+    .visit-hours tr:first-child td {
       border-top: 0;
+    }
+
+    .visit-hours th {
+      font-size: 1rem;
     }
 
     .visit-hours td {
@@ -1427,12 +1537,69 @@ const gallery = [
     }
 
     .note {
-      margin-top: 0.7rem;
-      font-size: 0.8125rem;
+      margin-top: 0.65rem;
+      font-size: 0.875rem;
     }
 
     .foot {
-      padding-block: 1.25rem;
+      padding-block: 1.35rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .mobile-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      gap: 8px;
+      padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+      background: var(--black);
+      border-top: 1px solid var(--line);
+      box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      text-decoration: none;
+      line-height: 1.1;
+    }
+
+    .mobile-bar-main {
+      flex: 1 1 auto;
+      padding: 6px 16px;
+      background: var(--white);
+      border: 2px solid var(--white);
+      color: var(--black);
+      font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .mobile-bar-call {
+      flex: none;
+      min-width: 84px;
+      padding: 6px 16px;
+      border: 2px solid var(--white);
+      color: var(--white);
+      font-size: 16px;
+      font-weight: 600;
+    }
+  }
+
+  @media (max-width: 300px) {
+    body {
+      padding-bottom: 0;
+    }
+
+    .mobile-bar {
+      display: none;
     }
   }
 
