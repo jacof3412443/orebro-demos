@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 16: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 17: städning av repot. Senaste sajtcommit är `76241707a3db918b9efc34a764e634ca5f78bb4a` (städning inför överlämning, runda 17). Alla 334 filer i bygget matchar GitHub Pages byte för byte. Dokumentcommit efter den ändrar bara dokumentationen; sajten är oförändrad.
 
 ## Sammanfattning för morgonrapporten
 
@@ -64,6 +64,13 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
 Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider i översikten och Bai Chas hero, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 17 – publicerad (städning och slutkontroll)
+
+- **Städning av repot:** gamla statiska byggverktyg och testfiler är borttagna: `tools/build.mjs`, `tools/data.mjs`, `tools/make-gh.mjs`, `tools/site.js`, `tools/style.css`, `tools/img_urls.txt`, `tools/site_urls.txt`, `tools/manifest.json`, `tools/upload.log`, `tools/upload_imgs.sh` och `tools/worker.js`. Kvar i `tools/` är `build-responsive.mjs`, `fakta-kontroll.mjs`, `fetch-fonts.mjs`, `slopscore-granskning.md` och `slopscore-karsbjer.png`, som README och dokumentationen refererar till. Lokala skärmbilder och tillfälliga byggmappar är borttagna (`tools/screens*`, `tools/shots*`, `deploy-gh/`, `dist/` och root `.claude/`). `site/.claude/` är kvar eftersom `site/CLAUDE.md` refererar till den.
+- **.gitignore:** ny root `.gitignore` täcker `site/node_modules/`, `site/dist/`, `site/.astro/`, `dist/`, `deploy-gh/`, `tmp-shots/`, `tools/screens*/`, `tools/shots*/`, `*.log`, `.DS_Store` och `Thumbs.db`. `site/.gitignore` täcker `node_modules/`, `dist/` och `.astro/`.
+- **Live mot bygge:** senaste sajtcommit är `76241707a3db918b9efc34a764e634ca5f78bb4a` (städning inför överlämning). Alla 334 filer i lokala `site/dist` jämfördes byte för byte med GitHub Pages: 334 av 334 identiska, 0 avvikelser. Dokumentcommiten efter den ändrar bara dokumentationen.
+- **Kontroller:** `npm run check` 0 fel/0 varningar/0 tips, build 7 sidor, `fakta-kontroll` 0 fel. Live: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar. Alla 6 interna länkar, 14 ikoner och 14 externa länkar svarar 200. Inget är skickat till bolagen.
 
 ## Runda 16 – publicerad (blintest och överlämningsguide)
 
@@ -476,6 +483,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Runda 17 är en städning och slutkontroll, utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.
