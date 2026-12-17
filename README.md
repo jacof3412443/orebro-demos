@@ -1,6 +1,6 @@
 # Örebro-demos
 
-Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Byggda med Astro som fem fristående sidor och publicerade på GitHub Pages med GitHub Actions. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall.
+Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Byggda med Astro som fem fristående sidor och publicerade på GitHub Pages med GitHub Actions. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall. Alla sju sidor har en hamburgermeny i sidhuvudets övre högra hörn och bolagssidorna följer samma logiska ordning.
 
 ## Live
 
@@ -16,6 +16,14 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 ## Översikt
 
 Översikten listar de fem demosidorna med typ, adress och verifierade öppettider. Varje bolagssida är byggd för sig med egen typografi, palett, layout och copy. Alla fem visar egna bilder och har länkar till Instagram, karta och bokning eller meny. `STATUS.md` har en kort sammanfattning av alla rundor och kvarvarande frågor.
+
+## Meny och upplägg
+
+Alla sju sidor har en hamburgerknapp i sidhuvudets övre högra hörn på alla bredder, även desktop. Knappen är 48×48 px, har text för skärmläsare ("Öppna meny"/"Stäng meny"), `aria-expanded` och `aria-controls="meny"`. Menyn innehåller sidans sektioner eller de fem sidorna och kontaktvägar (ring, boka, SMS, Foodora, Google Maps och Instagram där de finns). Den stängs med klick utanför, Escape och när en länk väljs, och går att använda med tangentbord. Utan JavaScript döljs knappen och menyn visas som en synlig enkel lista.
+
+Menyn är inline i varje sida och följer sidans egna färger och typsnitt. Det finns inget externt skript. Utöver menyskriptet finns bara JSON-LD och ett litet skript som lägger till klassen `js`.
+
+Alla fem bolagssidor har samma ordning: hero med snabbfakta (Öppet, Adress, Telefon och Boka/Hitta hit/Beställ) → priser eller utbud → om → bilder → hitta hit. Rubriker, sektionsbakgrunder och avgränsare skiljer avsnitten. Inga priser eller tider är ändrade och inga nya fakta är tillagda.
 
 ## Struktur
 
@@ -94,7 +102,7 @@ Följ stegen i ordning när en sida ska bli kundens skarpa sajt. Varje bolagssid
 4. **Byt ut demotexten i sidfoten.** Sidfoten är raden `Demoversion. Uppgifterna är hämtade från publika källor, december 2026.` Byt den mot kundens egen sidfot i sidan (och i `site/src/pages/404.astro` om 404 följer med). `fakta-kontroll.mjs` kontrollerar den gamla raden exakt; uppdatera kontrollen. Om översikten följer med: byt titeln "Örebro-demos" och texten "Sidorna i demon".
 5. **Lägg in kundens egna bilder.** Byt filerna i `site/public/images/<bolag>/` och `site/public/logos/`. Använd WebP. Hero bör vara 1400–1600 px bred, galleribilder 540–900 px och logotyper 360–580 px breda. Behåll filnamnen om du inte samtidigt ändrar `src`, `width`, `height` och `sizes` i sidan. Kör sedan `node tools/build-responsive.mjs` från repo-roten så skapas varianterna 320–1200 px (lägg till `--force` för att bygga om alla). OG-bilden ska vara 1200×630 i `site/public/og/`. Favicon är SVG 64×64 och apple-touch-icon är 180×180 PNG i `site/public/logos/`. Kontrollera alt-texter och bildtexter mot bilderna.
 6. **Uppdatera fakta.** Ändra priser, öppettider, telefonnummer, adress, betyg och länkar i sidan och i JSON-LD när ägaren har bekräftat dem. Uppdatera `UNDERLAG.md` med källorna. Lägg inte in uppgifter som inte är bekräftade.
-7. **Bygg och kontrollera.** Kör `cd site && npm run check && npm run build`, sedan `cd .. && node tools/fakta-kontroll.mjs` (efter att kontrollen av `noindex` och sidfot har uppdaterats). Starta `npm run preview` i `site/` och testa 320, 390, 768 och 1440 px, 200 % textzoom, tangentbord och alla länkar. Kör gärna axe-core igen.
+7. **Bygg och kontrollera.** Kör `cd site && npm run check && npm run build`, sedan `cd .. && node tools/fakta-kontroll.mjs` (efter att kontrollen av `noindex` och sidfot har uppdaterats). Starta `npm run preview` i `site/` och testa 320, 390, 768 och 1440 px, 200 % textzoom, tangentbord, hamburgermenyn (Escape, klick utanför, länkval och med JavaScript avstängt) och alla länkar. Kör gärna axe-core igen. Menyn ligger inline i varje sida och följer med när sidan kopieras.
 8. **Publicera.** GitHub Pages-workflowet `.github/workflows/deploy.yml` bygger och publicerar `site/dist` vid push till `main`. Sajten kan också laddas upp från `site/dist` till valfritt webbhotell. Aktivera HTTPS och kontrollera att domänen svarar.
 9. **Efter publicering.** Kontrollera att sidan svarar 200, att `noindex` är borta, att `robots.txt` och `sitemap.xml` pekar på kundens domän, att delningsbilden visas rätt och att telefon, karta, Instagram, bokning och Foodora fungerar. Ta bort eller skydda översikten och 404-demon om de inte ska vara publika.
 
@@ -104,4 +112,4 @@ Följ stegen i ordning när en sida ska bli kundens skarpa sajt. Varje bolagssid
 
 Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 %, Salong Drottninggatan 0 %, Bai Cha 11 % och RS Barber 4 %. Alla ligger i bandet "Handmade".
 
-Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Runda 9 är en hantverksrunda med copy och layout, runda 10 är en visuell och språklig finslipning och runda 11 är en slutgranskning med test av kantfall och runda 12 är små säkra förbättringar av kantfall, bild och HTML och runda 13 är en sista puts- och slutkontroll och runda 14 lägger till egna favicons och apple-touch-icons och runda 15 är en mobilbesökargranskning med kompletta öppettider och runda 16 är ett blindtest och en överlämningsguide, alla utan ny mätning. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.
+Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Runda 9 är en hantverksrunda med copy och layout, runda 10 är en visuell och språklig finslipning och runda 11 är en slutgranskning med test av kantfall och runda 12 är små säkra förbättringar av kantfall, bild och HTML och runda 13 är en sista puts- och slutkontroll, runda 14 lägger till egna favicons och apple-touch-icons, runda 15 är en mobilbesökargranskning med kompletta öppettider, runda 16 är ett blindtest och en överlämningsguide, runda 17 är en städning och slutkontroll och runda 18 lägger till hamburgermeny och tydligare upplägg, alla utan ny mätning. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.

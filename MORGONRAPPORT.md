@@ -13,18 +13,18 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 
 ## Vad som är unikt för varje sida
 
-- **Kafé Karsbjer:** Linne, rostrött och Bree Serif. Bagarstuga i Wadköping med varugrupper i disken, priser står i disken och bilder på kanelbulle och bakverk.
-- **Bai Cha:** Mörkgrönt, mint och Baloo 2. Bubble tea på plan 3 i Krämaren, kategorier och drycker från Foodora, 2×2-fotogrid och tydlig skillnad mellan leveranspriser och butikspriser.
-- **HairbyKiiba:** Sten, espresso och Bodoni Moda. Frisör på Trädgårdsgatan 22B med grupperad prislista från Bokadirekt, citat från Kiiba och lookbook med fem bilder.
-- **RS Barber:** Varm kolsvart, korall och Big Shoulders Display. Pristavla i hero, galleri från salongen, betyg från Bokadirekt och Google och bokning via Bokadirekt.
-- **Salong Drottninggatan:** Skyltsvart, papper och Rokkitt. Barbershop och frisör med tio tjänster från Bokadirekt, Rawa-raden och galleri med bilder från salongen.
-- **Översikten:** Enkel förteckning med typ, adress och verifierade öppettider för alla fem.
+- **Kafé Karsbjer:** Linne, rostrött och Bree Serif. Hamburgermeny och snabbfakta i sidans stil. Bagarstuga i Wadköping med varugrupper i disken, priser står i disken och bilder på kanelbulle och bakverk.
+- **Bai Cha:** Mörkgrönt, mint och Baloo 2. Hamburgermeny och snabbfakta i sidans stil. Bubble tea på plan 3 i Krämaren, kategorier och drycker från Foodora, 2×2-fotogrid och tydlig skillnad mellan leveranspriser och butikspriser.
+- **HairbyKiiba:** Sten, espresso och Bodoni Moda. Hamburgermeny och snabbfakta i sidans stil. Frisör på Trädgårdsgatan 22B med grupperad prislista från Bokadirekt, Om Kiiba med citat och betyg, lookbook med fem bilder och öppettider i besökssektionen.
+- **RS Barber:** Varm kolsvart, korall och Big Shoulders Display. Hamburgermeny och snabbfakta i sidans stil. Pristavla i hero, galleri från salongen, Om RS Barber med betyg från Bokadirekt och Google och bokning via Bokadirekt.
+- **Salong Drottninggatan:** Skyltsvart, papper och Rokkitt. Hamburgermeny och snabbfakta i sidans stil. Barbershop och frisör med tio tjänster från Bokadirekt, Om salongen med Rawa-raden och betygen och galleri med bilder från salongen.
+- **Översikten:** Enkel förteckning med hamburgermeny, typ, adress och verifierade öppettider för alla fem.
 
 ## Slop Score
 
 - 16 december 2026: Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %.
 - 17 december 2026 (01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (bandet "Has taste").
-- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–16 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
+- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–18 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
 
 ## Kontrollerat
 
@@ -40,6 +40,7 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 - Runda 16: blintest av skärmbilder utan kod och utan chatt. Granskaren bedömde att alla fem bolagssidor ser ut som riktiga småföretag i Örebro och inte som AI-byggda. Det enda som avslöjade demo var de avsiktliga demotexterna i sidfoten, översiktens titel och 404:ans text. Inga visuella svagheter åtgärdades. En steg-för-steg-överlämningsguide för kundens egen domän finns nu i `README.md`.
 - Slutkontroll live efter runda 16: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
 - Runda 17: städning av repot. Gamla statiska byggverktyg och testfiler är borttagna, root `.gitignore` är tillagd och alla 334 filer i bygget matchar GitHub Pages byte för byte. Slutkontroll live: alla sju sidor 200, axe 0 fel, inga brutna bilder eller länkar.
+- Runda 18: tre-strecksmeny i sidhuvudets övre högra hörn på alla sju sidor (48×48 px, fokusram, skärmläsartext, tangentbord, Escape, klick utanför och länkval) och samma logiska ordning på bolagssidorna (hero med snabbfakta → priser eller utbud → om → bilder → hitta hit). Menyn följer varje sidas färger och typsnitt och visas som en synlig lista utan JavaScript. Inga nya fakta, priser eller tider ändrade. Slutkontroll live: alla sju sidor 200 med `noindex, nofollow`, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % textzoom utan överflytning, meny med tangentbord och stängning, JS av fungerar, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel. Alla 335 filer i bygget matchar GitHub Pages byte för byte.
 - Dokumentation: `STATUS.md` har sammanfattning av alla rundor och kvarvarande frågor.
 
 ## Vad Alvin behöver bestämma innan något skickas

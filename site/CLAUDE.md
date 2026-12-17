@@ -15,7 +15,7 @@ Säljunderlag till Alvin. Varje sida visar hur ett lokalt bolag kan se ut på we
 
 ### Sidor
 
-- **Översikt** (`/`): enkel förteckning med länkar till de fem sidorna.
+- **Översikt** (`/`): enkel förteckning med hamburgermeny och länkar till de fem sidorna.
 - **Kafé Karsbjer** (`/kafe-karsbjer/`)
 - **Bai Cha** (`/bai-cha/`)
 - **HairbyKiiba** (`/hairbykiiba/`)
@@ -45,7 +45,7 @@ Säljunderlag till Alvin. Varje sida visar hur ett lokalt bolag kan se ut på we
 - **Publicering:** GitHub Actions bygger och publicerar `site/dist` till GitHub Pages.
 - **Typsnitt:** självhostade woff2 i `public/fonts/`. Hämtas med `node tools/fetch-fonts.mjs`.
 - **Bilder:** WebP i `public/images/<bolag>/`. Logotyper, favicons och skyltutsnitt i `public/logos/`. OG-bilder 1200×630 i `public/og/`.
-- **JavaScript:** inget utöver JSON-LD. Inga externa skript eller anrop.
+- **JavaScript:** bara inline: JSON-LD, ett litet skript i `<head>` som lägger till klassen `js` och ett litet skript i `<body>` som öppnar och stänger hamburgermenyn. Inga externa skript eller anrop.
 - **Sitemap:** `@astrojs/sitemap`.
 
 ## Vanliga kommandon
@@ -62,6 +62,8 @@ I repo-roten: `node tools/fakta-kontroll.mjs` kontrollerar fakta, noindex, basad
 
 - All text på svenska, `lang="sv"`.
 - Alla sidor har `noindex, nofollow` (demosidor).
+- Varje sida har en hamburgermeny i sidhuvudets övre högra hörn på alla bredder. Menyn är inline i sidan med sidans färger och typsnitt, och knappen har `aria-expanded`, `aria-controls="meny"`, skärmläsartext ("Öppna meny"/"Stäng meny") och minst 44×44 px. Utan JavaScript visas menyn som en synlig enkel lista.
+- Bolagssidorna har samma logiska ordning i stora drag: hero med snabbfakta (Öppet, Adress, Telefon och Boka/Hitta hit/Beställ), priser eller utbud, om, bilder och hitta hit. Rubriker, ytor och rytm är egna per sida.
 - Externa länkar: `target="_blank" rel="noopener noreferrer"` och skärmläsartext.
 - Håll sidan fri från externa anrop: inga typsnitt, skript eller bilder från andra domäner.
 - Alla bild- och fillänkar ska gå genom `url()` i `src/utils/url.ts` så att basadressen `/orebro-demos` följer med.
