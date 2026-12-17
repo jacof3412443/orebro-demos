@@ -17,7 +17,7 @@ jobs:
           ref: main
       - name: Ladda ner och packa upp
         run: |
-          curl -fsSL --max-time 120 "https://pomf2.lain.la/f/uwzn44y7.tgz" -o /tmp/runda22docs.tgz
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 --max-time 120 "https://pomf2.lain.la/f/uwzn44y7.tgz" -o /tmp/runda22docs.tgz
           echo "0952c11b5372a1abe2d670577d8c55c535b9bf5f92369c8c995b1ad8db6c6ddc  /tmp/runda22docs.tgz" | sha256sum -c -
           tar -xzf /tmp/runda22docs.tgz -C .
       - name: Committa
