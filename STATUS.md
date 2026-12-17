@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 9: importcommit `e411430`, workflowet togs bort i commit `9425e7c` och byggde om sajten.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 10: importcommit `f0b2a33`, workflowet togs bort i commit `beec129` och byggde om sajten.
 
 ## Slop Score från Alvins mätning (17 december, 01:50)
 
@@ -13,7 +13,87 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 10 – publicerad (visuell och språklig finslipning)
+
+### Kafé Karsbjer
+Svagheter som rättades:
+- Hero-fotot saknade en egen bildtext och bakstugedetalj. Rubriken under fotot är nu "Kanelbulle och kaffe."
+- Länkar och knappar bytte färg direkt utan mjuk övergång. De har nu en kort övergång på 0,18 s.
+- Rubriker och brödtext saknade skydd mot ensamma ord. Rubriker använder `text-wrap: balance` och brödtext `text-wrap: pretty`.
+- `prefers-reduced-motion` stänger av alla övergångar och all animation.
+
+### Bai Cha
+- Navigeringen lämnade "Instagram" ensam på andra raden vid 360 och 390 px. Navigeringen är nu ett rutnät med tre kolumner och två rader (3 + 2).
+- Fotogalleriet föll till en enda lång kolumn på mobil. "Sött i flödet" är nu två kolumner även vid 360 och 390 px: en bred bild överst, två sidor vid sidan av varandra och en bred bild underst. Bildstorlekarna är justerade för det.
+- Omdömesraden bröt mellan "169" och "omdömen." på mobil. Texten och länken ligger nu i en flexrad som bryter före länken.
+- Mjuka övergångar, `text-wrap` och avstängning med `prefers-reduced-motion`.
+
+### HairbyKiiba
+- Lookbooken föll till en enda lång kolumn på mobil. Den är nu två kolumner även vid 360 och 390 px: en bred bild överst och fyra bilder i två rader under. Bildstorlekarna är justerade.
+- Citatet låg för nära rubriken "Kiiba om färg och balayage". Rubriken har nu luft under sig.
+- Länkar och knappar saknade mjuka övergångar. De har nu 0,18 s övergång, och `prefers-reduced-motion` stänger av dem.
+- `text-wrap: balance` på rubriker och `text-wrap: pretty` på brödtext och bildtexter.
+
+### RS Barber
+- Navigeringen lämnade "Instagram" ensam på andra raden vid 390 px. Navigeringen är nu två kolumner och två rader (2 + 2).
+- Galleriet föll till en enda lång kolumn på mobil. Det är nu två kolumner även vid 360 och 390 px: en bred bild överst och fyra bilder i två rader under. Bildstorlekarna är justerade.
+- Omdömesraden bröt mellan "35" och "omdömen." på mobil. Texten och länken ligger nu i en flexrad som bryter före länken.
+- Hero-fotot har bildtexten "Fasaden på Jakobsgatan 23B." Mjuka övergångar, `text-wrap` och avstängning med `prefers-reduced-motion`.
+
+### Salong Drottninggatan
+- Galleriet föll till en enda lång kolumn på mobil. Det är nu två kolumner även vid 360 och 390 px: en bred bild överst och fyra bilder i två rader under. Bildstorlekarna är justerade.
+- Hero-fotot saknade en platsdetalj. Rubriken under fotot är nu "Skylten och entrén på Drottninggatan 21."
+- Länkar och knappar saknade mjuka övergångar. De har nu 0,18 s övergång, och `prefers-reduced-motion` stänger av dem.
+- Navigeringen är två kolumner och två rader vid 360 px så att "Instagram" inte blir ensam. `text-wrap: balance` på rubriker och `text-wrap: pretty` på brödtext.
+
+### Översikten
+- Raderna visade bara typ och adress. Nu visas också verifierade öppettider till höger på bred skärm och under adressen på mobil: Karsbjer tis–sön 10–16, Bai Cha mån–fre 10–19, HairbyKiiba mån–tors 10–17, RS Barber alla dagar 10–20 och Salong Drottninggatan mån–fre 10–18.
+- Mjuka övergångar på länkarna och `text-wrap` på rubrik och text.
+
+### 404
+- Rubriken använder Bree Serif med samma lokala fil och preload som översikten.
+- Mjuka övergångar på länkarna och `text-wrap` på rubrik och text.
+
+### Prestanda live efter runda 10
+
+Mätt i Playwright/CDP med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s, kall cache). Lighthouse-binär finns inte i miljön, så LCP och CLS är mätta med PerformanceObserver.
+
+| Sida | LCP | CLS | Första last | Efter full rullning |
+| --- | --- | --- | --- | --- |
+| Översikten `/` | 0,32 s | 0 | 11 KB | 11 KB |
+| Kafé Karsbjer | 0,55 s | 0 | 116 KB | 135 KB |
+| Bai Cha | 0,61 s | 0 | 115 KB | 181 KB |
+| HairbyKiiba | 0,59 s | 0 | 96 KB | 268 KB |
+| RS Barber | 0,58 s | 0,0002 | 150 KB | 150 KB |
+| Salong Drottninggatan | 0,62 s | 0,0003 | 174 KB | 223 KB |
+
+Alla ligger under 2,5 s LCP och 0,1 CLS. Siffrorna varierar något mellan körningar. De nya bildrutnäten på mobil gör att sidorna blir kortare och att färre bilder laddas när man rullar.
+
+### Kontroller efter runda 10
+
+Lokalt:
+- `npm run check`: 0 fel, 0 varningar, 0 tips.
+- `npm run build`: 7 sidor byggda.
+- `node tools/fakta-kontroll.mjs`: 0 fel.
+- axe-core vid 360, 390, 768 och 1440 px: 0 fel på alla sju sidor.
+- Playwright vid 360, 390, 768 och 1440 px: ingen horisontell överflytning, inga brutna bilder, inga träffytor under 44×44 px, en `<h1>` per sida, alla interna ankare har mål.
+- Övergångar: 0,18 s på länkar och knappar. `prefers-reduced-motion`: `scroll-behavior: auto` och 0 s övergång.
+- Tangentbord och fokus: synlig fokusram på alla fokuserbara element.
+- Skärmbilder granskade lokalt: alla sju sidor vid 360, 390, 768 och 1440 px, plus närbilder av betyg, navigering och lookbook.
+
+Live efter publicering:
+- Alla fem sidor, översikten, 404, `robots.txt`, `sitemap.xml` och `favicon.svg` svarar 200.
+- 170 interna resurser och länkar kontrollerade: 0 fel.
+- JSON-LD live: fem block med rätt `@type` och endast tillåtna fält. `noindex, nofollow` på alla sju sidor.
+- axe-core live vid 390 och 1440 px: 0 fel på alla sju sidor. Översikten även vid 360 och 768 px: 0 fel.
+- Playwright live vid 360 och 768 px: 0 överflytningar, 0 brutna bilder, 0 träffytor under 44×44 px, alla interna ankare har mål.
+- Playwright live vid 1440 px: 18 tabbar per sida, alla med synlig fokusram.
+- `prefers-reduced-motion` live: `scroll-behavior: auto` och 0 s övergång.
+- Skärmbilder live granskade: alla sju sidor vid 390 och 1440 px. Bildtexter, navigering, fotogalleri, lookbook, galleri, öppettider i översikten och 404-rubriken är kontrollerade.
+- Prestanda live enligt tabellen ovan.
+- Sidorna har `noindex, nofollow`. Inget är skickat till bolagen.
 
 ## Runda 9 – publicerad (hantverksgranskning och copy)
 
@@ -253,6 +333,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.

@@ -41,6 +41,18 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - **Översikten:** Salong Drottninggatan visas som barbershop och frisör.
 - Inga nya fakta är tillagda. Allt kommer från `UNDERLAG.md`.
 
+## Runda 10 – visuell och språklig finslipning
+
+- **Kafé Karsbjer:** Hero-fotot har bildtexten "Kanelbulle och kaffe." Länkar och knappar har mjuka övergångar på 0,18 s. Rubriker använder `text-wrap: balance` och brödtext `text-wrap: pretty`.
+- **Bai Cha:** Navigeringen är 3 + 2 i ett rutnät vid 360 och 390 px. Fotogalleriet är två kolumner även på mobil: en bred bild, två sidor vid sidan av varandra och en bred bild. Omdömesraden bryter före länken. Mjuka övergångar och `text-wrap`.
+- **HairbyKiiba:** Lookbooken är två kolumner även på mobil: en bred bild överst och fyra bilder i två rader under. Citatet har fått luft under rubriken. Mjuka övergångar och `text-wrap`.
+- **RS Barber:** Navigeringen är 2 + 2 vid 390 px. Galleriet är två kolumner även på mobil. Omdömesraden bryter före länken. Hero-fotot har bildtexten "Fasaden på Jakobsgatan 23B." Mjuka övergångar och `text-wrap`.
+- **Salong Drottninggatan:** Galleriet är två kolumner även på mobil. Hero-fotot har bildtexten "Skylten och entrén på Drottninggatan 21." Navigeringen är 2 + 2 vid 360 px. Mjuka övergångar och `text-wrap`.
+- **Översikten:** Verifierade öppettider visas per rad. Mjuka övergångar och `text-wrap`.
+- **404:** Rubriken använder Bree Serif med lokal fil och preload. Mjuka övergångar och `text-wrap`.
+- `prefers-reduced-motion` stänger av alla övergångar och all animation på alla sidor.
+- Inga nya fakta är tillagda. Allt kommer från `UNDERLAG.md`.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.
@@ -111,5 +123,5 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 - Alla interna ankare finns. 170 interna resurser och länkar svarar 200 live. Alla sju OG-bilder svarar 200 och alla tio typsnittsfiler laddar.
 - JSON-LD live: fem block med rätt `@type` och endast tillåtna fält. `noindex, nofollow` på alla sju sidor.
 - Tangentbord live vid 1440 px: 18 tabbar per sida, alla med synlig fokusram; skip-länken fungerar.
-- Prestanda live efter runda 9: se `STATUS.md`.
+- Prestanda live efter runda 10: se `STATUS.md`.
 - Externa länkar: Instagram, Bokadirekt och Google Maps svarar. Foodora svarar 403 mot curl men länken är densamma som används i `UNDERLAG.md`.

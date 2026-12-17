@@ -120,7 +120,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - Prestanda lokalt i Playwright med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s): LCP under 2,0 s och CLS under 0,05 på alla fem sidor i senaste mätningen. Se `STATUS.md`.
 - Alla sju OG-bilder svarar 200 och alla tio typsnittfiler laddar på live-sajten. Alla interna ankare finns.
 - Alla bilder har alt, width, height, srcset och sizes. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
-- Slop Score (Alvins mätning 17 december 2026 01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (Has taste). Tecknen på Bai Cha, RS Barber och översikten är åtgärdade i runda 8. Runda 9 putsade copy och layout utan nya fakta. Se `tools/slopscore-granskning.md` och `STATUS.md`.
+- Slop Score (Alvins mätning 17 december 2026 01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (Has taste). Tecknen på Bai Cha, RS Barber och översikten är åtgärdade i runda 8. Runda 9 putsade copy och layout och runda 10 finslipade typografi, bildrutnät och övergångar, båda utan nya fakta. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontakt med bolagen
 
