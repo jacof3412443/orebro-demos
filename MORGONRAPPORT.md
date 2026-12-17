@@ -24,7 +24,7 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 
 - 16 december 2026: Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %.
 - 17 december 2026 (01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (bandet "Has taste").
-- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–18 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
+- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–19 är egna granskningar och anpassningar utan ny mätning. Ingen ny mätning är gjord av oss.
 
 ## Kontrollerat
 
@@ -41,6 +41,7 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 - Slutkontroll live efter runda 16: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
 - Runda 17: städning av repot. Gamla statiska byggverktyg och testfiler är borttagna, root `.gitignore` är tillagd och alla 334 filer i bygget matchar GitHub Pages byte för byte. Slutkontroll live: alla sju sidor 200, axe 0 fel, inga brutna bilder eller länkar.
 - Runda 18: tre-strecksmeny i sidhuvudets övre högra hörn på alla sju sidor (48×48 px, fokusram, skärmläsartext, tangentbord, Escape, klick utanför och länkval) och samma logiska ordning på bolagssidorna (hero med snabbfakta → priser eller utbud → om → bilder → hitta hit). Menyn följer varje sidas färger och typsnitt och visas som en synlig lista utan JavaScript. Inga nya fakta, priser eller tider ändrade. Slutkontroll live: alla sju sidor 200 med `noindex, nofollow`, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % textzoom utan överflytning, meny med tangentbord och stängning, JS av fungerar, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel. Alla 335 filer i bygget matchar GitHub Pages byte för byte.
+- Runda 19: mobilanpassning (360, 390 och 768 px) utan ändringar på datorn. Mindre brödtext (16 px), ingresser (17 px) och rubriker; tightare avstånd mellan sektioner, kort och knappar; snabbfakta i två kolumner och före hero-bilden på mobil så att öppet, adress, telefon och boka syns på första skärmen. Hamburgermeny, ordning, fakta, priser, färger och typsnitt är kvar. Slutkontroll: `npm run check` 0/0/0, build 7 sidor, `fakta-kontroll` 0 fel, axe 0 fel vid 360/390/768/1440 px samt med menyn öppen vid 360/390/768 px, 390 px + 200 % textzoom utan överflytning, 320 px utan överflytning, inga brutna bilder. Alla 336 filer matchar GitHub Pages byte för byte.
 - Dokumentation: `STATUS.md` har sammanfattning av alla rundor och kvarvarande frågor.
 
 ## Vad Alvin behöver bestämma innan något skickas

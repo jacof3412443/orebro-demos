@@ -64,6 +64,7 @@ I repo-roten: `node tools/fakta-kontroll.mjs` kontrollerar fakta, noindex, basad
 - Alla sidor har `noindex, nofollow` (demosidor).
 - Varje sida har en hamburgermeny i sidhuvudets övre högra hörn på alla bredder. Menyn är inline i sidan med sidans färger och typsnitt, och knappen har `aria-expanded`, `aria-controls="meny"`, skärmläsartext ("Öppna meny"/"Stäng meny") och minst 44×44 px. Utan JavaScript visas menyn som en synlig enkel lista.
 - Bolagssidorna har samma logiska ordning i stora drag: hero med snabbfakta (Öppet, Adress, Telefon och Boka/Hitta hit/Beställ), priser eller utbud, om, bilder och hitta hit. Rubriker, ytor och rytm är egna per sida.
+- På mobil (max 768 px) har alla sju sidor en tightare skala i en egen `@media (max-width: 768px)` sist i CSS:en: brödtext 1 rem, ingress 1,0625 rem, mindre rubriker, `--space-2xl` 2,5 rem, snabbfakta i två kolumner och före hero-bilden (med `.hero-grid { display: contents }`). Ändra inte layouten över 768 px när du gör mobiljusteringar.
 - Externa länkar: `target="_blank" rel="noopener noreferrer"` och skärmläsartext.
 - Håll sidan fri från externa anrop: inga typsnitt, skript eller bilder från andra domäner.
 - Alla bild- och fillänkar ska gå genom `url()` i `src/utils/url.ts` så att basadressen `/orebro-demos` följer med.
