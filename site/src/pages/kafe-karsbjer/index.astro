@@ -1050,35 +1050,36 @@ const goods = [
     :root {
       --step-0: 1rem;
       --step-1: 1.0625rem;
-      --step-2: 1.35rem;
-      --step-3: 1.7rem;
-      --space-2xl: 2.5rem;
+      --step-2: 1.125rem;
+      --step-3: 1.5rem;
+      --space-2xl: 3rem;
     }
 
     body {
+      font-size: var(--step-0);
       line-height: 1.5;
     }
 
+    p {
+      margin-bottom: 0.85rem;
+    }
+
     h1 {
-      font-size: clamp(2rem, 9vw, 2.5rem);
+      font-size: clamp(1.95rem, 8vw, 2.3rem);
     }
 
     h2 {
-      font-size: 1.7rem;
-      line-height: 1.1;
-    }
-
-    h3 {
-      font-size: 1.35rem;
+      font-size: 1.5rem;
       line-height: 1.15;
     }
 
-    p {
-      margin-bottom: 0.75rem;
+    h3 {
+      font-size: 1.125rem;
+      line-height: 1.25;
     }
 
     .top-inner {
-      padding-block: 0.55rem;
+      padding-block: 0.6rem;
     }
 
     .wordmark-name {
@@ -1091,13 +1092,13 @@ const goods = [
     }
 
     .hero {
-      padding-block: 1.5rem 2rem;
+      padding-block: 1.75rem 2.5rem;
     }
 
     .hero .wrap {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.15rem;
+      gap: 1.25rem;
     }
 
     .hero-grid {
@@ -1110,92 +1111,105 @@ const goods = [
     }
 
     .hero-lead {
-      margin-top: 0.6rem;
-      font-size: 1.0625rem;
+      margin-top: 0;
+      font-size: var(--step-1);
       line-height: 1.45;
     }
 
     .hero-actions {
-      margin-top: 1rem;
-      gap: 0.6rem 1.1rem;
+      margin-top: 0;
+      gap: 0;
+    }
+
+    .hero-actions .text-link {
+      display: none;
     }
 
     .button {
-      min-height: 46px;
-      padding: 0.65rem 1.1rem;
-      font-size: 0.95rem;
-    }
-
-    .text-link {
-      font-size: 0.95rem;
+      min-height: 48px;
+      padding: 0.7rem 1.25rem;
+      font-size: 1rem;
     }
 
     .key-facts {
       order: 2;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
       margin: 0;
     }
 
     .key-facts > div {
-      padding-top: 0.5rem;
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .key-facts > div:nth-child(4) {
+      display: none;
     }
 
     .key-facts dt {
-      font-size: 0.78rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0;
     }
 
     .key-facts dd {
-      margin-top: 0.1rem;
-      font-size: 0.95rem;
-      line-height: 1.3;
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.4;
     }
 
     .key-facts dd a {
-      font-size: 0.95rem;
+      font-size: 1rem;
     }
 
     .hero-photo {
       order: 3;
-      max-width: 20rem;
+      max-width: 17rem;
       margin-inline: auto;
-      padding: 0.5rem;
+      padding: 0;
+      border: 0;
     }
 
     .hero-photo figcaption {
       margin-top: 0.35rem;
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
     }
 
     .menu-head {
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.75rem;
       gap: 0.5rem;
     }
 
     .menu-head p {
-      font-size: 1.05rem;
+      font-size: var(--step-1);
       line-height: 1.45;
     }
 
     .goods-grid {
-      gap: 1.15rem;
+      gap: 1.5rem;
     }
 
     .goods-group h3 {
       margin-bottom: 0.35rem;
-      font-size: 1.05rem;
+      font-size: 1.125rem;
     }
 
     .goods-group li {
-      padding-block: 0.55rem;
+      padding-block: 0.4rem;
+      border-top: 0;
     }
 
     .goods-name {
-      font-size: 1.1rem;
+      font-size: 1.0625rem;
     }
 
     .about-grid {
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
     .about-copy h2 {
@@ -1203,29 +1217,33 @@ const goods = [
     }
 
     .about-copy p {
-      font-size: 1.05rem;
-      line-height: 1.5;
+      font-size: var(--step-1);
+      line-height: 1.45;
     }
 
     .rating {
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      gap: 0.25rem 1rem;
-      padding: 1.15rem;
+      gap: 0.25rem 0.9rem;
+      padding: 0;
+      background: transparent;
+      color: var(--roast);
     }
 
     .rating-number {
-      font-size: 2.6rem;
+      font-size: 2.25rem;
+      color: var(--lingon);
     }
 
     .rating-text {
       margin: 0;
-      font-size: 0.9rem;
+      color: var(--muted);
+      font-size: 0.875rem;
     }
 
     .story-grid {
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
     .story-photos {
@@ -1235,7 +1253,7 @@ const goods = [
 
     .story-photo figcaption {
       margin-top: 0.35rem;
-      font-size: 0.8rem;
+      font-size: 0.8125rem;
     }
 
     .story-copy h2 {
@@ -1243,8 +1261,8 @@ const goods = [
     }
 
     .story-copy p {
-      font-size: 1.05rem;
-      line-height: 1.5;
+      font-size: var(--step-1);
+      line-height: 1.45;
     }
 
     .visit-grid {
@@ -1256,30 +1274,33 @@ const goods = [
     }
 
     .visit-address {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
+      line-height: 1.25;
     }
 
     .source {
       margin-top: 1rem;
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
     }
 
     .visit-hours {
-      padding-top: 0.75rem;
+      padding-top: 0;
+      border-top: 0;
     }
 
     .visit-hours h3 {
-      margin-bottom: 0.6rem;
-      font-size: 1.35rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.125rem;
     }
 
     .visit-hours th,
     .visit-hours td {
-      padding-block: 0.5rem;
+      padding-block: 0.4rem;
+      border-top: 0;
     }
 
     .foot {
-      padding-block: 1.1rem;
+      padding-block: 1.25rem;
     }
   }
 

@@ -1150,47 +1150,69 @@ const gallery = [
     :root {
       --step-0: 1rem;
       --step-1: 1.0625rem;
-      --step-2: 1.45rem;
-      --step-3: 1.9rem;
-      --space-2xl: 2.5rem;
+      --step-2: 1.125rem;
+      --step-3: 1.5rem;
+      --space-2xl: 3rem;
     }
 
     body {
+      font-size: var(--step-0);
       line-height: 1.5;
     }
 
+    p {
+      margin-bottom: 0.85rem;
+    }
+
     h1 {
-      font-size: clamp(2.3rem, 11vw, 2.9rem);
+      font-size: clamp(2rem, 8.5vw, 2.4rem);
+      text-transform: uppercase;
     }
 
     h2 {
-      font-size: 1.9rem;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     h3 {
-      font-size: 1.45rem;
-    }
-
-    p {
-      margin-bottom: 0.75rem;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     .top-inner {
-      padding-block: 0.45rem;
+      padding-block: 0.5rem;
     }
 
     .brand img {
       height: 44px;
     }
 
+    html.js .menu-panel .menu-heading {
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    html.js .menu-panel .menu-group:first-child a {
+      font-size: 1.125rem;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
     .hero {
-      padding-block: 1.5rem 2rem;
+      padding-block: 1.75rem 2.5rem;
     }
 
     .hero .wrap {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.15rem;
+      gap: 1.25rem;
     }
 
     .hero-grid {
@@ -1198,95 +1220,135 @@ const gallery = [
     }
 
     .hero-copy {
+      display: contents;
+    }
+
+    .hero-copy h1 {
       order: 1;
-      max-width: none;
     }
 
     .hero-lead {
-      margin-top: 0.6rem;
-      font-size: 1.0625rem;
-      line-height: 1.4;
-    }
-
-    .board {
-      margin-top: 1rem;
-    }
-
-    .board-title {
-      padding: 0.6rem 0.75rem 0;
-      font-size: 1.1rem;
-    }
-
-    .board-row {
-      padding: 0.55rem 0.75rem;
-    }
-
-    .board-name {
-      font-size: 1.25rem;
-    }
-
-    .board-name small {
-      margin-top: 0.15rem;
-      font-size: 0.72rem;
-    }
-
-    .board-price {
-      font-size: 1.5rem;
+      order: 2;
+      margin-top: 0;
+      font-size: var(--step-1);
+      line-height: 1.45;
     }
 
     .hero-actions {
-      margin-top: 1rem;
-      gap: 0.6rem 1.1rem;
+      order: 3;
+      margin-top: 0;
+      gap: 0;
+    }
+
+    .hero-actions .text-link {
+      display: none;
     }
 
     .button {
       min-height: 48px;
-      padding: 0.65rem 1.2rem;
-      font-size: 1.1rem;
-    }
-
-    .text-link {
-      font-size: 0.95rem;
+      padding: 0.7rem 1.3rem;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      text-transform: none;
     }
 
     .key-facts {
-      order: 2;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.7rem 1rem;
+      order: 4;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
       margin: 0;
     }
 
     .key-facts > div {
-      padding-top: 0.5rem;
+      display: grid;
+      grid-template-columns: 4.75rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.75rem;
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .key-facts > div:nth-child(4) {
+      display: none;
     }
 
     .key-facts dt {
-      font-size: 0.72rem;
+      font-size: 0.8125rem;
+      letter-spacing: 0;
     }
 
     .key-facts dd {
-      margin-top: 0.1rem;
-      font-size: 1.15rem;
-      line-height: 1.1;
+      margin: 0;
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .key-facts dd a {
+      font-size: 1rem;
+    }
+
+    .board {
+      order: 5;
+      margin-top: 0;
+      background: transparent;
+    }
+
+    .board-title {
+      margin: 0 0 0.35rem;
+      padding: 0;
+      font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .board-row {
+      padding: 0.3rem 0;
+      border-bottom: 0;
+    }
+
+    .board-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .board-name small {
+      display: none;
+    }
+
+    .board-price {
+      font-size: 1.375rem;
+      font-weight: 700;
     }
 
     .hero-photo {
-      order: 3;
-      max-width: 32rem;
+      order: 6;
+      max-width: 20rem;
       margin-inline: auto;
+      border: 0;
     }
 
     .hero-photo figcaption {
-      padding: 0.35rem 0.6rem;
-      font-size: 0.78rem;
+      padding: 0.35rem 0 0;
+      border-top: 0;
+      font-size: 0.8125rem;
     }
 
     .about-grid {
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
     .about-photo {
-      max-width: 13rem;
+      max-width: 12rem;
       margin-inline: auto;
     }
 
@@ -1295,17 +1357,17 @@ const gallery = [
     }
 
     .about-copy > p {
-      font-size: 1.05rem;
-      line-height: 1.5;
+      font-size: var(--step-1);
+      line-height: 1.45;
     }
 
     .rating {
-      margin-top: 1rem;
+      margin-top: 1.1rem;
     }
 
     .rating p {
       margin-bottom: 0.25rem;
-      font-size: 0.92rem;
+      font-size: 0.875rem;
     }
 
     .gallery h2 {
@@ -1313,7 +1375,7 @@ const gallery = [
     }
 
     .gallery-lead {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       font-size: 0.95rem;
     }
 
@@ -1330,43 +1392,47 @@ const gallery = [
     }
 
     .visit-address {
-      font-size: 1.45rem;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      letter-spacing: 0;
+      text-transform: none;
     }
 
     .visit-copy .button {
-      margin-top: 0.75rem;
+      margin-top: 0.85rem;
     }
 
     .source {
       margin-top: 1rem;
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
     }
 
     .visit-hours {
-      padding: 1.15rem;
+      padding: 1.25rem;
     }
 
     .visit-hours h3 {
-      margin-bottom: 0.6rem;
-      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.125rem;
     }
 
     .visit-hours th,
     .visit-hours td {
-      padding-block: 0.5rem;
+      padding-block: 0.4rem;
+      border-top: 0;
     }
 
     .visit-hours td {
-      font-size: 1.25rem;
+      font-size: 1.125rem;
     }
 
     .note {
       margin-top: 0.7rem;
-      font-size: 0.82rem;
+      font-size: 0.8125rem;
     }
 
     .foot {
-      padding-block: 1.1rem;
+      padding-block: 1.25rem;
     }
   }
 
