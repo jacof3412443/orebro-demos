@@ -111,5 +111,5 @@ Anti Web Slop ger bara en gratis mätning per anslutning och kräver inloggning 
 - Alla interna ankare finns. 170 interna resurser och länkar svarar 200 live. Alla sju OG-bilder svarar 200 och alla tio typsnittsfiler laddar.
 - JSON-LD live: fem block med rätt `@type` och endast tillåtna fält. `noindex, nofollow` på alla sju sidor.
 - Tangentbord live vid 1440 px: 18 tabbar per sida, alla med synlig fokusram; skip-länken fungerar.
-- Prestanda live efter runda 8: se `STATUS.md`.
+- Prestanda live efter runda 9: se `STATUS.md`.
 - Externa länkar: Instagram, Bokadirekt och Google Maps svarar. Foodora svarar 403 mot curl men länken är densamma som används i `UNDERLAG.md`.

@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 8: importcommit `6e20db8`, workflowet togs bort i commit `c7cf5b5` och byggde om sajten.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 9: importcommit `e411430`, workflowet togs bort i commit `9425e7c` och byggde om sajten.
 
 ## Slop Score från Alvins mätning (17 december, 01:50)
 
@@ -13,7 +13,76 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 9 – publicerad (hantverksgranskning och copy)
+
+### Kafé Karsbjer
+- Varorna i disken är grupperade i Bakat, Matigt och Dryck i stället för en lång lista. Rubriken och navigeringen är "I disken".
+- Storybilderna har bildtexter. Storyn nämner kanelbullar och pain au chocolat från Visit Örebro.
+- Öppettiderna är en enkel tabell på den gula ytan i stället för en ruta. Rubriken är "Hitta till bagarstugan".
+- Hero-leaden upprepar inte Wadköping. Om-delen säger "Kafé och bagarstuga i Wadköping. Här finns fika och bakverk."
+
+### Bai Cha
+- Kategorierna är en lös textrad i stället för tabellrader och Snacks är tillagt.
+- Fotogriden är två kolumner med en hög bild och en bred bild, olika HairbyKiibas lookbook. Bildtexterna är mer specifika, till exempel "Mango sticky rice i mugg".
+- Rubrikerna är "Bubble tea sedan 2020" och "Hitta till Krämaren". Fotosektionen har raden "Några bilder från Instagram."
+
+### HairbyKiiba
+- Prislistan är grupperad i Klippning, Färg, Extensions och Övrigt.
+- Rubrikerna är "Kiiba om färg och balayage" och "Hitta till FRISÖR&CO". Lookbook-bildtexterna är mer specifika.
+- Hero-rubriken är "Färg och balayage i Örebro" och leaden nämner extensions.
+
+### RS Barber
+- Pristavlan visar 30 min för klippning och klippning + skägg.
+- Rubrikerna är "Bakom stolen" och "Hitta till Jakobsgatan". Galleriet har inledningen "Klippningar och interiör från salongen."
+- Hero-leaden är "Klippning, skäggtrim och rakning på Jakobsgatan 23B."
+
+### Salong Drottninggatan
+- Google-betyget 4,5 av 5 och 48 omdömen är tillagt i hero. Rawa-raden ligger i hero.
+- Rubrikerna är "Prislista" och "Hitta till Drottninggatan". Prislistan har inledningen "Tio tjänster, från maskinklippning till klippning med skägg." och galleriet "Klippningar och miljö från salongen."
+- Beskrivningen säger barbershop och frisör. Källraden nämner Google Maps.
+
+### Översikten
+- Salong Drottninggatan visas som barbershop och frisör.
+
+### Prestanda live efter runda 9
+
+Mätt i Playwright/CDP med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s, kall cache). Lighthouse-binär finns inte i miljön, så LCP och CLS är mätta med PerformanceObserver.
+
+| Sida | LCP | CLS | Första last | Efter full rullning |
+| --- | --- | --- | --- | --- |
+| Översikten `/` | 0,32 s | 0 | 11 KB | 11 KB |
+| Kafé Karsbjer | 0,59 s | 0 | 116 KB | 135 KB |
+| Bai Cha | 0,63 s | 0 | 115 KB | 212 KB |
+| HairbyKiiba | 0,59 s | 0 | 96 KB | 395 KB |
+| RS Barber | 0,58 s | 0,0001 | 137 KB | 189 KB |
+| Salong Drottninggatan | 0,60 s | 0 | 134 KB | 300 KB |
+
+Alla ligger under 2,5 s LCP och 0,1 CLS. Siffrorna varierar något mellan körningar.
+
+### Kontroller efter runda 9
+
+Lokalt:
+- `npm run check`: 0 fel, 0 varningar, 0 tips.
+- `npm run build`: 7 sidor byggda.
+- `node tools/fakta-kontroll.mjs`: 0 fel.
+- axe-core vid 360, 390, 768 och 1440 px: 0 fel på alla sju sidor.
+- Playwright vid 360, 390, 768 och 1440 px: ingen horisontell överflytning, inga brutna bilder, inga träffytor under 44×44 px, en `<h1>` per sida, alla interna ankare har mål, `lang="sv"`.
+- `prefers-reduced-motion`: `scroll-behavior: auto`, 0 animationer.
+- Tangentbord och fokus: synlig fokusram på alla fokuserbara element, även skip-länken.
+- Skärmbilder granskade lokalt: Karsbjer 360/390/1440 (meny, story, hitta hit), Bai Cha 360/390/768/1440 (drycker, foton, om), HairbyKiiba 360/390/768/1440 (priser, om, lookbook), RS Barber 360/390/1440 (hero, om), Salong Drottninggatan 360/390/1440 (hero, prislista).
+
+Live efter publicering:
+- Alla fem sidor, översikten, 404, `robots.txt`, `sitemap.xml` och `favicon.svg` svarar 200.
+- 170 interna resurser och länkar kontrollerade: 0 fel.
+- JSON-LD live: fem block med rätt `@type` och endast tillåtna fält. Inga öppettider, betyg eller priser. `noindex, nofollow` på alla sju sidor.
+- axe-core live vid 390 och 1440 px: 0 fel på alla sju sidor. Översikten även vid 360 och 768 px: 0 fel.
+- Playwright live vid 360 och 768 px: 0 överflytningar, 0 brutna bilder, 0 träffytor under 44×44 px, alla interna ankare har mål.
+- Playwright live vid 1440 px: 18 tabbar per sida, alla med synlig fokusram.
+- Skärmbilder live granskade: Karsbjer 390 (meny, hitta hit), Bai Cha 390 (drycker, foton), HairbyKiiba 390 (priser), RS Barber 390 (hero), Salong Drottninggatan 390 (hero, prislista).
+- Prestanda live enligt tabellen ovan.
+- Sidorna har `noindex, nofollow`. Inget är skickat till bolagen.
 
 ## Runda 8 – publicerad (tre sista sloptecknen och kvalitetsrunda)
 
@@ -184,6 +253,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.
