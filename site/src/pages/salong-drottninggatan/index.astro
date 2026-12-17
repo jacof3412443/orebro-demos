@@ -78,28 +78,28 @@ const gallery = [
     alt: 'Svartvit bild av herrklippning bakifrån',
     width: 820,
     height: 820,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 542px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 542px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-3.webp',
     alt: 'Svartvit bild av pojke med sidbena utomhus',
     width: 820,
     height: 820,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 542px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 542px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-4.webp',
     alt: 'Fade och skäggstyling i profil',
     width: 886,
     height: 1182,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 599px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 599px'
   },
   {
     src: '/images/salongdrottninggatan/gallery-5-shelf.webp',
     alt: 'Hårvårdsprodukter i hyllan på salongen',
     width: 640,
     height: 300,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 542px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 542px'
   }
 ];
 ---
@@ -193,6 +193,7 @@ const gallery = [
               fetchpriority="high"
               decoding="async"
             />
+            <figcaption>Skylten och entrén på Drottninggatan 21.</figcaption>
           </figure>
         </div>
       </section>
@@ -350,6 +351,7 @@ const gallery = [
   a {
     color: var(--sign);
     text-underline-offset: 0.18em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   a:hover {
@@ -373,6 +375,7 @@ const gallery = [
     font-weight: 700;
     line-height: 0.98;
     letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   h1 {
@@ -389,6 +392,7 @@ const gallery = [
 
   p {
     margin: 0 0 1rem;
+    text-wrap: pretty;
   }
 
   .wrap {
@@ -530,6 +534,7 @@ const gallery = [
     font-weight: 700;
     text-decoration: none;
     border: 2px solid var(--butter);
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .button:hover {
@@ -595,6 +600,13 @@ const gallery = [
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+  }
+
+  .hero-photo figcaption {
+    margin-top: 0.6rem;
+    color: #d8d2c6;
+    font-size: 0.85rem;
+    text-wrap: pretty;
   }
 
   .prices {
@@ -846,19 +858,26 @@ const gallery = [
     .brand img {
       height: 46px;
     }
+  }
 
-    .gallery-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .shot-1 {
-      grid-column: auto;
+  @media (max-width: 380px) {
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 0.1rem 1.1rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

@@ -64,28 +64,28 @@ const gallery = [
     alt: 'Barberare trimmar en fade med maskin',
     width: 540,
     height: 450,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-3.webp',
     alt: 'Barberare klipper överkammen med maskin',
     width: 540,
     height: 450,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-4.webp',
     alt: 'Interiör med spegel och handfat hos RS Barber',
     width: 541,
     height: 450,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 376px'
   },
   {
     src: '/images/rsbarber/gallery-5.webp',
     alt: 'Kund i RS Barber-kappa med logotypen på ryggen',
     width: 541,
     height: 457,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 376px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 376px'
   }
 ];
 ---
@@ -178,6 +178,7 @@ const gallery = [
               fetchpriority="high"
               decoding="async"
             />
+            <figcaption>Fasaden på Jakobsgatan 23B.</figcaption>
           </figure>
         </div>
       </section>
@@ -228,13 +229,13 @@ const gallery = [
             <p>Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
             <div class="rating">
               <p>
-                <strong>5,0 av 5</strong> på Bokadirekt, 226 betyg.
+                <span><strong>5,0 av 5</strong> på Bokadirekt, 226 betyg.</span>
                 <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
                   Se betyget<span class="sr"> (öppnas i ny flik)</span>
                 </a>
               </p>
               <p>
-                <strong>5,0 av 5</strong> på Google, 35 omdömen.
+                <span><strong>5,0 av 5</strong> på Google, 35 omdömen.</span>
                 <a href={mapUrl} target="_blank" rel="noopener noreferrer">
                   Se omdömen<span class="sr"> (öppnas i ny flik)</span>
                 </a>
@@ -339,6 +340,7 @@ const gallery = [
   a {
     color: var(--red-light);
     text-underline-offset: 0.18em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   a:hover {
@@ -359,6 +361,7 @@ const gallery = [
     line-height: 0.9;
     letter-spacing: 0.01em;
     text-transform: uppercase;
+    text-wrap: balance;
   }
 
   h1 {
@@ -375,6 +378,7 @@ const gallery = [
 
   p {
     margin: 0 0 1rem;
+    text-wrap: pretty;
   }
 
   .wrap {
@@ -560,6 +564,7 @@ const gallery = [
     text-transform: uppercase;
     text-decoration: none;
     border: 2px solid var(--white);
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .button:hover {
@@ -593,6 +598,14 @@ const gallery = [
     width: 100%;
     aspect-ratio: 1200 / 750;
     object-fit: cover;
+  }
+
+  .hero-photo figcaption {
+    padding: 0.5rem 0.75rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-wrap: pretty;
   }
 
   .gallery {
@@ -674,6 +687,10 @@ const gallery = [
   }
 
   .rating p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.35rem;
     margin-bottom: 0.5rem;
     color: var(--muted);
   }
@@ -687,8 +704,6 @@ const gallery = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-left: 0.35rem;
-    vertical-align: middle;
   }
 
   .visit {
@@ -824,12 +839,10 @@ const gallery = [
       height: 54px;
     }
 
-    .gallery-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .shot-1 {
-      grid-column: auto;
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(2, max-content);
+      gap: 0.1rem 1.1rem;
     }
 
     .board-row {
@@ -848,6 +861,13 @@ const gallery = [
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

@@ -61,7 +61,7 @@ const photos = [
     caption: 'Mango sticky rice i mugg',
     width: 520,
     height: 580,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 322px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 322px'
   },
   {
     src: '/images/baicha/gallery-3.webp',
@@ -69,7 +69,7 @@ const photos = [
     caption: 'Grönt te med vattenmelon',
     width: 520,
     height: 620,
-    sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 322px'
+    sizes: '(max-width: 520px) 155px, (max-width: 860px) 349px, 322px'
   },
   {
     src: '/images/baicha/gallery-4.webp',
@@ -247,7 +247,7 @@ const photos = [
               Ett bubble tea-café på plan 3 i Krämaren. Här serveras söta drycker med tapiokapärlor.
             </p>
             <p class="rating">
-              <strong>4,2 av 5</strong> på Google, 169 omdömen.
+              <span><strong>4,2 av 5</strong> på Google, 169 omdömen.</span>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer">
                 Se omdömen<span class="sr"> (öppnas i ny flik)</span>
               </a>
@@ -350,6 +350,7 @@ const photos = [
   a {
     color: var(--mint);
     text-underline-offset: 0.18em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   a:hover {
@@ -375,6 +376,7 @@ const photos = [
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   h1 {
@@ -391,6 +393,7 @@ const photos = [
 
   p {
     margin: 0 0 1rem;
+    text-wrap: pretty;
   }
 
   .wrap {
@@ -530,6 +533,7 @@ const photos = [
     font-weight: 800;
     text-decoration: none;
     border: 2px solid var(--mint);
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .button:hover {
@@ -744,6 +748,7 @@ const photos = [
     margin-top: 0.5rem;
     color: var(--muted);
     font-size: 0.9rem;
+    text-wrap: pretty;
   }
 
   .about {
@@ -780,6 +785,10 @@ const photos = [
   }
 
   .rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
     margin-top: 1.5rem;
     font-size: 1rem !important;
   }
@@ -793,9 +802,7 @@ const photos = [
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-left: 0.4rem;
     font-weight: 700;
-    vertical-align: middle;
   }
 
   .visit {
@@ -923,20 +930,23 @@ const photos = [
       width: min(1160px, calc(100% - 2rem));
     }
 
-    .photo-grid {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        'p1'
-        'p2'
-        'p3'
-        'p4';
+    .nav {
+      display: grid;
+      grid-template-columns: repeat(3, max-content);
+      gap: 0.1rem 1.1rem;
     }
-
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>

@@ -97,7 +97,7 @@ const lookbook = [
     caption: 'Ljust, rakt hår bakifrån',
     width: 640,
     height: 640,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 342px'
   },
   {
     src: '/images/hairbykiiba/gallery-3.webp',
@@ -105,7 +105,7 @@ const lookbook = [
     caption: 'Långt ljust hår bakifrån',
     width: 640,
     height: 640,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 342px'
   },
   {
     src: '/images/hairbykiiba/gallery-4.webp',
@@ -113,7 +113,7 @@ const lookbook = [
     caption: 'Kort blont bob',
     width: 640,
     height: 640,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 342px'
   },
   {
     src: '/images/hairbykiiba/gallery-5.webp',
@@ -121,7 +121,7 @@ const lookbook = [
     caption: 'Uppsatt brunt hår med knut',
     width: 960,
     height: 599,
-    sizes: '(max-width: 520px) 313px, (max-width: 900px) 349px, 342px'
+    sizes: '(max-width: 520px) 155px, (max-width: 900px) 349px, 342px'
   }
 ];
 ---
@@ -426,6 +426,7 @@ const lookbook = [
   a {
     color: var(--link);
     text-underline-offset: 0.18em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   a:hover {
@@ -449,6 +450,7 @@ const lookbook = [
     font-weight: 500;
     line-height: 0.98;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   h1 {
@@ -465,6 +467,7 @@ const lookbook = [
 
   p {
     margin: 0 0 1rem;
+    text-wrap: pretty;
   }
 
   .wrap {
@@ -591,6 +594,7 @@ const lookbook = [
     letter-spacing: 0.02em;
     text-decoration: none;
     border: 2px solid var(--espresso);
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
 
   .button:hover {
@@ -744,6 +748,10 @@ const lookbook = [
     object-fit: cover;
   }
 
+  .about-copy h2 {
+    margin-bottom: 1.25rem;
+  }
+
   .about-copy blockquote {
     margin: 0 0 1.75rem;
     padding-left: 1.25rem;
@@ -832,6 +840,7 @@ const lookbook = [
     margin-top: 0.45rem;
     color: var(--muted);
     font-size: 0.85rem;
+    text-wrap: pretty;
   }
 
   .visit {
@@ -961,19 +970,18 @@ const lookbook = [
     .brand img {
       height: 46px;
     }
-
-    .look-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .look-1 {
-      grid-column: auto;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
     }
   }
 </style>
