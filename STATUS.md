@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 19: mobilanpassning. Senaste sajtcommit är `9bd152c9eb12fc789fe9274127af35e00a65634f` (mobilanpassning, runda 19). Alla 336 filer i bygget matchar GitHub Pages byte för byte. Publiceringscommiten `378554ada7f1bcfe77b3badddb880d17aed75111` tar bort det tillfälliga importflödet; dokumentcommitar efter den ändrar bara dokumentationen.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 20: mobilrensning. Senaste sajtcommit är `ab17eab096ec0884a5432fe341356a7c82b5b37a` (mobilrensning, runda 20). Alla 336 filer i bygget matchar GitHub Pages byte för byte. Publiceringscommiten `bfbeca16579763a2735d1bb24408d267d0c8c3ad` tar bort det tillfälliga importflödet; dokumentcommitar efter den ändrar bara dokumentationen.
 
 ## Sammanfattning för morgonrapporten
 
@@ -49,6 +49,12 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - **Behållet:** hamburgermenyn i övre högra hörnet, samma ordning på sektionerna, samma fakta, priser, färger och typsnitt. Inga nya fakta.
 - **Kontroller:** se runda 19 nedan.
 
+### Runda 20 i korthet
+- **Lugnare första skärm (max 768 px):** hero har rubrik, kort ingress, en tydlig huvudknapp och tre enkla snabbfakta-rader (Öppet, Adress, Telefon). Den fjärde rutan (Boka/Hitta hit/Beställ) och den sekundära textlänken i hero är dolda på mobil eftersom samma sak finns i knappen eller längre ner.
+- **Mindre versaler och färre linjer:** RS Barber använder normal skrift på mobil för allt utom H1, och underraden "30 min" är dold. Snabbfakta, prislistor, öppettider och foton har färre ramar och linjer; betygskortet hos Kafé Karsbjer är ren text på mobil.
+- **Större bilder blir mindre:** hero-bild och innerbilder är mindre och centrerade, och hero-bilden ligger efter snabbfakta och pris på RS Barber.
+- **Kontroller:** se runda 20 nedan.
+
 ### Kvarvarande frågor
 - Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
 - Kafé Karsbjer: priser står i disken och är inte publicerade; telefonnummer och tider behöver stämma med verksamheten.
@@ -69,7 +75,21 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider i översikten och Bai Chas hero, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Runda 17 är en städning och slutkontroll, runda 18 är en meny- och uppläggsrunda och runda 19 är en mobilanpassning, också utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider i översikten och Bai Chas hero, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Runda 17 är en städning och slutkontroll, runda 18 är en meny- och uppläggsrunda, runda 19 är en mobilanpassning och runda 20 är en mobilrensning, också utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 20 – publicerad (mobilrensning)
+
+- **Bara mobil, max 768 px:** ändringarna ligger i `@media (max-width: 768px)` sist i CSS:en på alla sju sidor. Datorlayouten över 768 px är oförändrad (kontrollerad vid 1440 px: brödtext 17 px, fyra synliga snabbfaktakolumner, samma rubriker och RS Barbers versaler kvar).
+- **Hero förenklad på alla fem bolagssidor:** rubrik, kort ingress, en tydlig huvudknapp och snabbfakta. Den sekundära textlänken i hero (Se Instagram, Hitta hit, Se priser) är dold på mobil eftersom samma sak finns i menyn eller längre ner. Den fjärde snabbfaktarutan (Hitta hit, Beställ eller Boka) är dold på mobil eftersom knappen eller besökssektionen redan har det. Kvar i snabbfakta är Öppet, Adress och Telefon.
+- **Snabbfakta som tre rader:** en kolumn med etikett och värde på samma rad, mindre etikett (13 px) och värde i brödtextstorlek (16 px). Inga övre linjer eller rutor. Telefonlänken behåller 44 px träffyta.
+- **Färre teckenstorlekar:** brödtext 16 px, ingress 17 px, H1 cirka 31–33 px, H2 24 px, H3 18 px och små texter 13 px. Rubrikerna är tydliga men konkurrerar inte med varandra.
+- **RS Barber:** endast H1 ("KLIPPNING & SKÄGG") har versaler på mobil. H2, H3, meny, knappar, snabbfakta, priser och besöksadress använder normal skrift. Pristavlan är ingen grå ruta längre: rubriken "Priser" är en liten etikett och raderna har inga linjer. Underraden "30 min" är dold. Hero-ordningen är rubrik, ingress, Boka tid, tre snabbfakta-rader, priser och sist den mindre bilden.
+- **Övriga bolagssidor:** Kafé Karsbjer har ingen ram runt hero-bilden och betygskortet är ren text (siffran i lingonrött). Bai Chas drycker och Kafé Karsbjers varor har inga radlinjer kvar. HairbyKiiba och Salong Drottninggatan har inga radlinjer i prislistor och öppettider, inga linjer runt betyget och mindre bilder. Alla hero-bilder är mindre och centrerade (Karsbjer 17 rem, Bai Cha och HairbyKiiba 20 rem, RS Barber 20 rem, Salong 15 rem).
+- **Mer luft:** sektionsluft 48 px, hero-avstånd 20 px mellan blocken och mindre inre trängsel. Färre synliga linjer, rutor och avgränsare.
+- **Översikten och 404:** lite större radavstånd och luft i listan, mindre rubrik och samma enkla utseende.
+- **Behållet:** hamburgermenyn, sektionsordningen, samma fakta, priser, tider, färger och typsnitt. Inga nya fakta.
+- **Live mot bygge:** senaste sajtcommit är `ab17eab096ec0884a5432fe341356a7c82b5b37a` (mobilrensning, runda 20). Alla 336 filer i lokala `site/dist` jämfördes byte för byte med GitHub Pages: 336 av 336 identiska, 0 avvikelser. Publiceringscommiten `bfbeca16579763a2735d1bb24408d267d0c8c3ad` ändrar bara att det tillfälliga importflödet tas bort.
+- **Kontroller:** `npm run check` 0 fel/0 varningar/0 tips, build 7 sidor, `fakta-kontroll` 0 fel. Lokalt och live: alla sju sidor 200 med `noindex, nofollow`, axe 0 fel vid 360/390/768/1440 px samt med menyn öppen vid 360/390/768 px, 320 px och 390 px + 200 % textzoom utan överflytning, inga brutna bilder. Meny: Enter/Space öppnar, Tab in i menyn, Escape stänger och fokuserar knappen, klick utanför och länkval stänger. Skärmbilder av alla sju sidor vid 390 px och RS Barber och Salong vid 768 px granskade. Inget är skickat till bolagen.
 
 ## Runda 19 – publicerad (mobilanpassning)
 
@@ -512,6 +532,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Runda 17 är en städning och slutkontroll, runda 18 är en meny- och uppläggsrunda och runda 19 är en mobilanpassning, alla utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Runda 17 är en städning och slutkontroll, runda 18 är en meny- och uppläggsrunda, runda 19 är en mobilanpassning och runda 20 är en mobilrensning, alla utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.
