@@ -154,12 +154,12 @@ const lookbook = [
     <style is:inline set:html={fontCss}></style>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
-  <body>
+  <body id="topp">
     <a class="skip" href="#innehall">Hoppa till innehållet</a>
 
     <header class="top">
       <div class="wrap top-inner">
-        <a class="brand" href="#innehall">
+        <a class="brand" href="#topp">
           <img
             {...logo}
             alt="HairbyKiiba logotyp"
@@ -419,6 +419,10 @@ const lookbook = [
         </div>
       </section>
     </main>
+
+    <div class="wrap">
+      <a class="to-top" href="#topp">Till toppen<span class="to-top-arrow" aria-hidden="true">↑</span></a>
+    </div>
 
     <footer class="foot">
       <div class="wrap">
@@ -1256,6 +1260,10 @@ const lookbook = [
     }
   }
 
+  .to-top {
+    display: none;
+  }
+
   .mobile-bar {
     display: none;
   }
@@ -1646,6 +1654,32 @@ const lookbook = [
       font-size: 0.875rem;
     }
 
+    .to-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 0.75rem;
+      padding-block: 0.35rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--espresso);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .to-top-arrow {
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    .to-top:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
     .mobile-bar {
       display: flex;
       position: fixed;
@@ -1653,7 +1687,7 @@ const lookbook = [
       right: 0;
       bottom: 0;
       z-index: 25;
-      gap: 8px;
+      gap: 10px;
       padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
       background: var(--stone);
       border-top: 1px solid var(--line);
