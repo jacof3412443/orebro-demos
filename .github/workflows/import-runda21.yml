@@ -1,0 +1,33 @@
+name: Importera runda 21
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  importera:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ladda ner och packa upp
+        run: |
+          curl -fsSL --max-time 120 "https://pomf2.lain.la/f/mupd3myz.tgz" -o /tmp/runda21.tgz
+          echo "feb85a9bd7ed9a733b8459616da4680ed02d327b3c9f81baf3338799ef0ef360  /tmp/runda21.tgz" | sha256sum -c -
+          tar -xzf /tmp/runda21.tgz -C .
+      - name: Committa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Inga ändringar"
+          else
+            git commit -m "importera Astro-källkod runda 21"
+            git push origin main
+          fi
