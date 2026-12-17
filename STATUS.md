@@ -2,18 +2,80 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 7, commit `68152e2` (importworkflowet togs bort och byggde om sajten).
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 8: importcommit `6e20db8`, workflowet togs bort i commit `c7cf5b5` och byggde om sajten.
 
-## Slop Score från Alvins mätning (23:35–23:45)
+## Slop Score från Alvins mätning (17 december, 01:50)
 
 - Kafé Karsbjer: 0 %, Handmade, "No trace of AI".
-- Bai Cha: 11 %, Handmade. Två tecken: "AI purple" och "Cards with a colored stripe".
+- Bai Cha: 3 %, Handmade (ner från 11 %). 1 tecken: "Cards with a colored stripe".
 - HairbyKiiba: 0 %, Handmade, "No trace of AI".
-- RS Barber: 4 %, Handmade. Två tecken: "Dark mode with dim gray text" och "Cards with a colored stripe".
+- RS Barber: 1 %, Handmade (ner från 4 %). 1 tecken: "Dark mode with dim gray text".
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
-- Översikten `/`: inte mätt än.
+- Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Ingen ny mätning är gjord. Kvoten var fortfarande slut hos Alvin (3/3). Inga uppgifter ligger på mätningen; Alvin mäter om och skickar siffrorna.
+Alla tre tecknen är åtgärdade i runda 8. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 8 – publicerad (tre sista sloptecknen och kvalitetsrunda)
+
+### Bai Cha
+- Korallblocket bakom herofotot (`.hero-photo::before`) är borttaget. Herofotot står utan ram och utan förskjutet färgblock.
+- Mintramarna runt herofakta är borttagna. Fakta står som fet minttext med luft mellan raderna.
+- De mörka toppstrecken på kategorilistan, dryckeslistan och betygsraden är borttagna. Listraderna har kvar sin tunna neutrala underlinje.
+- Korallen finns kvar i om-partiet och på hover på mörk knapp.
+- Livekontroll 390 och 1440 px: inga färgade pseudoelement, inga färgade enkelsidiga kanter på kort eller listor. Kvar är bara sidhuvudets och sidfotens mintlinjer samt knapparnas ramar. Korall finns bara på om-partiet.
+
+### RS Barber
+- Bakgrunden är varmare: `#1c1815` och `#2f2a25` i stället för kolsvart `#131211` och mörkgrå `#2a2825`.
+- All text är varm vit `#f7f3eb`. Accenter, priser och länkar är ljus korall `#ffa690`. Knappens hover är `#b83a24` med vit text.
+- Livekontroll 390 och 1440 px: 47 textelement mätta, lägsta kontrast 7,51:1 (`#ffa690` mot `#2f2a25`), 0 element under 7:1. Endast tre textfärger finns: `#ffa690`, `#f7f3eb` och `#1c1815`. Den mörka känslan är kvar.
+
+### Översikten `/`
+- Rubriken använder Bree Serif (samma lokala woff2-fil som Kafé Karsbjer) i vikt 400. Filen preloadas och har en lokal reserv med matchade mått (`size-adjust`, `ascent-override`, `descent-override`).
+- axe-core 0 fel vid 360, 390, 768 och 1440 px. Tangentbord: alla fem länkar har synlig fokusram, träffytor 44 px, ingen horisontell överflytning och inga brutna bilder.
+- CLS 0 och LCP 0,32 s live.
+
+### Kafé Karsbjer
+- Mobil navigering har 1,5 rem kolumnavstånd så att länkarna byter rad redan före typsnittsbytet. CLS gick från 0,0402 till 0,0011.
+
+### Prestanda live efter runda 8
+
+Mätt i Playwright/CDP med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s, kall cache). Lighthouse-binär finns inte i miljön, så LCP och CLS är mätta med PerformanceObserver.
+
+| Sida | LCP | CLS | Första last | Efter full rullning |
+| --- | --- | --- | --- | --- |
+| Översikten `/` | 0,32 s | 0 | 11 KB | 11 KB |
+| Kafé Karsbjer | 0,54 s | 0,0011 | 135 KB | 135 KB |
+| Bai Cha | 0,60 s | 0 | 93 KB | 212 KB |
+| HairbyKiiba | 0,50 s | 0 | 96 KB | 395 KB |
+| RS Barber | 0,54 s | 0,0001 | 152 KB | 189 KB |
+| Salong Drottninggatan | 1,06 s | 0 | 134 KB | 300 KB |
+
+Alla ligger under 2,5 s LCP och 0,1 CLS. Siffrorna varierar något mellan körningar.
+
+### Kontroller efter runda 8
+
+Lokalt:
+- `npm run check`: 0 fel, 0 varningar, 0 tips.
+- `npm run build`: 7 sidor byggda.
+- `node tools/fakta-kontroll.mjs`: 0 fel.
+- axe-core vid 360, 390, 768 och 1440 px: 0 fel på alla sju sidor.
+- Playwright vid 360, 390, 768 och 1440 px: ingen horisontell överflytning, inga brutna bilder, inga träffytor under 44×44 px, en `<h1>` per sida, alla interna ankare har mål, `lang="sv"`.
+- `prefers-reduced-motion`: `scroll-behavior: auto`, 0 animationer.
+- Tangentbord och fokus: synlig fokusram på alla fokuserbara element, även skip-länken; nästa tabb efter skip går in i `<main>`.
+- Skärmbilder granskade lokalt: översikten 390 och 1440, Bai Cha hero 390/1440 samt drycker och om 390, RS Barber hero 390/1440 samt om och hitta hit 390.
+
+Live efter publicering:
+- Alla fem sidor, översikten, 404, `robots.txt`, `sitemap.xml` och `favicon.svg` svarar 200.
+- 170 interna resurser och länkar kontrollerade: 0 fel.
+- JSON-LD live: fem block med rätt `@type` och endast tillåtna fält. Inga öppettider, betyg eller priser. `noindex, nofollow` på alla sju sidor.
+- axe-core live vid 390 och 1440 px: 0 fel på alla sju sidor. Översikten även vid 360 och 768 px: 0 fel.
+- Playwright live vid 360 och 768 px: 0 överflytningar, 0 brutna bilder, 0 träffytor under 44×44 px, alla interna ankare har mål.
+- Playwright live vid 1440 px: 18 tabbar per sida, alla med synlig fokusram; skip-länken fungerar och menyerna är nåbara.
+- Översikten live: Bree Serif laddad, alla fem länkar 44 px och synlig fokusram.
+- Livekontroll av Bai Cha och RS Barber enligt ovan.
+- Skärmbilder live granskade: översikten 390 och 1440, Bai Cha 390, RS Barber 390.
+- Prestanda live enligt tabellen ovan.
+- Sidorna har `noindex, nofollow`. Inget är skickat till bolagen.
 
 ## Runda 4 – publicerad
 
@@ -122,6 +184,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning. Kvoten var slut hos Alvin (3/3); han mäter om och skickar siffrorna. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.
