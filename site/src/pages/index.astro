@@ -24,14 +24,14 @@ const pages = [
     name: 'Bai Cha',
     kind: 'Bubble tea-café',
     address: 'Drottninggatan 27, plan 3 i Krämaren',
-    hours: 'Öppet mån–fre 10–19',
+    hours: 'Öppet mån–fre 10–19, lör 10–17, sön 11–17',
     href: '/bai-cha/'
   },
   {
     name: 'HairbyKiiba',
     kind: 'Frisör',
     address: 'Trädgårdsgatan 22B',
-    hours: 'Öppet mån–tors 10–17',
+    hours: 'Öppet mån–tors 10–17, fre 10–18, lör 12–18',
     href: '/hairbykiiba/'
   },
   {
@@ -45,7 +45,7 @@ const pages = [
     name: 'Salong Drottninggatan',
     kind: 'Barbershop och frisör',
     address: 'Drottninggatan 21',
-    hours: 'Öppet mån–fre 10–18',
+    hours: 'Öppet mån–fre 10–18, lör 10–16',
     href: '/salong-drottninggatan/'
   }
 ];
@@ -183,7 +183,8 @@ const pages = [
   .hours {
     color: #444444;
     font-size: 0.95rem;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: break-word;
   }
 
   footer {

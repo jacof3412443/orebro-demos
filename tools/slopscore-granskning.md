@@ -90,6 +90,13 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - **Omdömescitat:** inga verifierade korta citat ur Google-omdömen finns i `UNDERLAG.md`; inga citat är tillagda.
 - **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
 
+## Runda 15 – mobilbesökare, länkar och kompletta öppettider
+
+- **Mobilbesökargranskning:** alla sidor, knappar och länkar kontrollerade. Alla externa länkar svarar 200, telefon- och SMS-länkar pekar rätt, alla interna ankare har mål. Tonen är konsekvent och fakta stämmer.
+- **Översikten:** kompletta öppettider för Bai Cha, HairbyKiiba och Salong Drottninggatan. Tiderna får bryta rad.
+- **Bai Cha:** hero visar hela veckans öppettider.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.

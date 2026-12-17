@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 14: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 15: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
 
 ## Sammanfattning för morgonrapporten
 
@@ -32,6 +32,12 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - **Omdömescitat:** `UNDERLAG.md` har inga verifierade korta citat ur Google-omdömen. Inga citat är tillagda.
 - **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
 
+### Runda 15 i korthet
+- **Mobilbesökargranskning:** alla sidor, knappar och länkar genomgångna. Alla externa länkar svarar 200 (även Foodora nu), telefon- och SMS-länkar pekar rätt, alla interna ankare har mål. Tonen är konsekvent, firmanamnen stämmer och priser och tider stämmer inom varje sida.
+- **Översikten:** kompletta öppettider för Bai Cha (mån–fre 10–19, lör 10–17, sön 11–17), HairbyKiiba (mån–tors 10–17, fre 10–18, lör 12–18) och Salong Drottninggatan (mån–fre 10–18, lör 10–16). Tiderna får bryta rad i stället för att överflyta.
+- **Bai Cha:** hero visar nu även lör 10–17 och sön 11–17.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
+
 ### Kvarvarande frågor
 - Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
 - Kafé Karsbjer: priser står i disken och är inte publicerade; telefonnummer och tider behöver stämma med verksamheten.
@@ -52,7 +58,15 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider i översikten och Bai Chas hero, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 15 – publicerad (mobilbesökare, länkar och kompletta öppettider)
+
+- **Mobilbesökargranskning:** en färsk granskare gick igenom alla sidor som mobilbesökare vid 390 px och kontrollerade alla knappar och länkar. Alla 14 externa länkar svarar 200, inklusive Foodora. Telefon- och SMS-länkar har rätt nummer och format. Alla interna ankare har mål. Inga knappar eller länkar fastnar.
+- **Tone och fakta:** tonen är konsekvent (neutral beskrivning och imperativ, inga du/ni), firmanamnen stämmer och priser och öppettider stämmer mellan sektionerna på varje sida. Inga påhittade fakta hittades.
+- **Översikten:** visade bara vardagstider för tre sidor. Nu visas kompletta verifierade tider: Bai Cha mån–fre 10–19, lör 10–17, sön 11–17; HairbyKiiba mån–tors 10–17, fre 10–18, lör 12–18; Salong Drottninggatan mån–fre 10–18, lör 10–16. `.hours` har `white-space: normal` och `overflow-wrap: break-word` så tiderna bryter rad i stället för att överflyta vid 320 px och 200 % textzoom.
+- **Bai Cha:** hero-fakta visar nu hela veckan: mån–fre 10–19, lör 10–17, sön 11–17. Inga nya fakta; tiderna kommer från sidans egen öppettidstabell och `UNDERLAG.md`.
+- **Kontroller:** `npm run check` 0/0/0, build 7 sidor, `fakta-kontroll` 0 fel. Lokalt översikt och Bai Cha vid 320, 390 och 1440 px samt 390 px + 200 %: 0 överflytning. Skärmbilder granskade av översikten 390 och Bai Chas hero 390. Live: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
 
 ## Runda 14 – publicerad (favicons, färsk granskning och slutkontroll)
 
@@ -451,6 +465,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.
