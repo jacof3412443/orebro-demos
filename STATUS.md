@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 15: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 16: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
 
 ## Sammanfattning för morgonrapporten
 
@@ -38,6 +38,11 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - **Bai Cha:** hero visar nu även lör 10–17 och sön 11–17.
 - **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
 
+### Runda 16 i korthet
+- **Blintest:** en färsk granskare tittade bara på skärmbilder av alla sidor (390 och 1440 px) utan kod och utan chatt. Alla fem bolagssidor bedömdes se ut som riktiga småföretag i Örebro och inte som AI-byggda. Det enda som avslöjade demo var de avsiktliga demotexterna i sidfoten, översiktens titel och 404:ans text. Inga visuella svagheter åtgärdades.
+- **Överlämningsguide:** `README.md` har nu en steg-för-steg-guide för Alvin: välja sida, sätta kundens domän, ta bort `noindex, nofollow`, byta sidfot, lägga in kundens bilder och köra `build-responsive.mjs`, uppdatera fakta, bygga och kontrollera, publicera och stämma av med ägaren.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
+
 ### Kvarvarande frågor
 - Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
 - Kafé Karsbjer: priser står i disken och är inte publicerade; telefonnummer och tider behöver stämma med verksamheten.
@@ -58,7 +63,13 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider i översikten och Bai Chas hero, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till egna favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider i översikten och Bai Chas hero, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 16 – publicerad (blintest och överlämningsguide)
+
+- **Blintest:** en färsk granskare fick bara skärmbilder av översikten, 404 och de fem bolagssidorna vid 390 och 1440 px, utan kod och utan chatt. Alla fem bolagssidor bedömdes se ut som riktiga småföretag i Örebro. Ingen av dem bedömdes som AI-byggd eller mallartad. Det enda som avslöjade demo var de avsiktliga demotexterna i sidfoten, översiktens titel "Örebro-demos" och 404:ans "Sidorna i demon". HairbyKiibas logotyp på mobil noterades som liten men syns och stör inte. Inga ändringar gjordes i sidorna.
+- **Överlämningsguide:** `README.md` har en ny sektion "Överlämning till kundens egen domän" med nio steg: välja sida och kopiera repot, sätta `site` och `base` i `astro.config.mjs`, uppdatera `robots.txt`/`sitemap.xml`/`CNAME`, ta bort `noindex, nofollow`, byta sidfot och demotexter, lägga in kundens bilder och köra `tools/build-responsive.mjs`, uppdatera fakta och `UNDERLAG.md`, bygga och kontrollera, publicera samt kontrollera efter publicering. Guiden listar också vad som ska stämmas av med ägaren.
+- **Kontroller:** `npm run check` 0/0/0, build 7 sidor, `fakta-kontroll` 0 fel. Live: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
 
 ## Runda 15 – publicerad (mobilbesökare, länkar och kompletta öppettider)
 
@@ -465,6 +476,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Runda 14 lägger till favicons och apple-touch-icons och åtgärdar tre fynd från en färsk granskare, utan ny mätning. Runda 15 är en mobilbesökargranskning med kompletta öppettider, utan ny mätning. Runda 16 är ett blintest och en överlämningsguide, utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.

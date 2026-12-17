@@ -97,6 +97,12 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - **Bai Cha:** hero visar hela veckans öppettider.
 - **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
 
+## Runda 16 – blintest och överlämningsguide
+
+- **Blintest:** en färsk granskare tittade bara på skärmbilder av alla sidor vid 390 och 1440 px. Alla fem bolagssidor bedömdes se ut som riktiga småföretag i Örebro och inte som AI-byggda. Endast de avsiktliga demotexterna avslöjade demo. Inga ändringar i sidorna.
+- **Överlämningsguide:** `README.md` har en steg-för-steg-guide för kundens egen domän, bilder, borttagning av `noindex`, sidfot och publicering.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.

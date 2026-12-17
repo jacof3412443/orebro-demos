@@ -24,7 +24,7 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 
 - 16 december 2026: Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %.
 - 17 december 2026 (01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (bandet "Has taste").
-- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–15 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
+- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–16 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
 
 ## Kontrollerat
 
@@ -37,7 +37,8 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 - Slutkontroll runda 13: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel. Alla sju OG-bilder är 1200×630 med firmanamn och JSON-LD är kontrollerad.
 - Runda 14: egen favicon och apple-touch-icon (180×180 PNG) till alla sju sidor, gjorda i sidans eget typsnitt och färg. Färsk granskare hittade tre saker som åtgärdades: Salong Drottninggatans hero-rubrik bröt ordet "Drottninggatan" vid 1440 px, RS Barbers galleri hade en tom ruta och HairbyKiibas logotyp var liten. Inga verifierade korta citat ur Google-omdömen finns i `UNDERLAG.md`, så inga omdömescitat visas.
 - Runda 15: mobilbesökargranskning av alla sidor och alla knappar och länkar. Alla externa länkar svarar 200, telefon- och SMS-länkar pekar rätt och alla interna ankare har mål. Tonen är konsekvent (neutral beskrivning och imperativ, inga du/ni), firmanamnen stämmer och priser och tider stämmer inom varje sida. Två verkliga friktioner åtgärdades: översikten visar nu kompletta öppettider för Bai Cha, HairbyKiiba och Salong Drottninggatan, och Bai Chas hero visar även lördag och söndag. Översiktens tider får bryta rad i stället för att överflyta. Inga nya fakta är tillagda.
-- Slutkontroll live efter runda 15: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
+- Runda 16: blintest av skärmbilder utan kod och utan chatt. Granskaren bedömde att alla fem bolagssidor ser ut som riktiga småföretag i Örebro och inte som AI-byggda. Det enda som avslöjade demo var de avsiktliga demotexterna i sidfoten, översiktens titel och 404:ans text. Inga visuella svagheter åtgärdades. En steg-för-steg-överlämningsguide för kundens egen domän finns nu i `README.md`.
+- Slutkontroll live efter runda 16: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
 - Dokumentation: `STATUS.md` har sammanfattning av alla rundor och kvarvarande frågor.
 
 ## Vad Alvin behöver bestämma innan något skickas
