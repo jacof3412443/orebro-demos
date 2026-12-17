@@ -2,7 +2,7 @@
 
 ## Live
 
-Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 12: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
+Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jacof3412443.github.io/orebro-demos/`. Sidorna har `noindex, nofollow`. Inget är skickat till bolagen. Senaste publiceringen är runda 13: den importerades med `import-update.yml` och workflowet togs bort direkt efteråt.
 
 ## Sammanfattning för morgonrapporten
 
@@ -19,6 +19,12 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - **RS Barber:** galleri bild 1 visas i 376 px på bred skärm, 541 px på tablet och 343 px på mobil, så den inte förstoras. Bilden står kvar först. Pristavlan har `role="group"` för giltig `aria-label`.
 - **W3C HTML-validator:** alla sju sidorna utan fel och varningar.
 - **MORGONRAPPORT.md:** skriven för Alvin med live-URL:er, det unika per sida, Slop Score, kontroller och beslut som behövs.
+
+### Runda 13 i korthet
+- **Inga ändringar i sidorna:** hero-rubriker, första skärmen på mobil, bildskärpa, bildbeskärning, avstånd och sidfot granskades på nytt. Inga verkliga svagheter hittades och strukturen är oförändrad.
+- **Delningsbilder:** alla sju OG-bilder är 1200×630 och visar firmanamn eller sidtitel. Översikten och 404 har egna bilder. JSON-LD och fakta kontrollerade igen; inga påhittade fakta.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel.
+- **MORGONRAPPORT.md:** kontrollerad mot dagens läge och uppdaterad med slutresultatet.
 
 ### Kvarvarande frågor
 - Alla uppgifter (tider, telefonnummer, priser, adresser och omdömen) behöver bekräftas av respektive ägare innan sidorna visas. Se `UNDERLAG.md`.
@@ -40,7 +46,17 @@ Alla fem sidor, översikten och 404 ligger på samma adresser under `https://jac
 - Salong Drottninggatan: 0 %, Handmade, "No trace of AI".
 - Översikten `/`: 18 %, bandet "Has taste". 1 tecken: "The usual typeface".
 
-Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+Alla tre tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall, också utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML, utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Ingen ny mätning är gjord av oss. Inga uppgifter ligger på mätningen.
+
+## Runda 13 – publicerad (slutputs och slutkontroll)
+
+- **MORGONRAPPORT.md:** läst och kontrollerad mot live-URL:er, Slop Score 16 och 17 december, kvarvarande frågor och dagens läge. Uppdaterad med slutkontrollen.
+- **Första skärmen på mobil:** alla fem bolagssidor och översikten granskade vid 390 px. Hero-rubrik, lead, knappar, fakta och bild börjar inom första skärmen utan klippning. Inga ändringar behövdes.
+- **Bilder och avstånd:** bildskärpa, beskärning, avstånd mellan rubrik och brödtext samt sidfot kontrollerade. Inga ändringar behövdes. Sidfoten är samma korta rad på alla sidor.
+- **Delningsbilder:** alla sju OG-bilder är 1200×630 och visar firmanamn eller sidtitel: Kafé Karsbjer, Bai Cha, HairbyKiiba, RS Barber, Salong Drottninggatan, Örebro-demos och 404. Granskade visuellt; inga ändringar behövdes.
+- **JSON-LD och fakta:** fem `LocalBusiness`-block med rätt `@type` och endast verifierade fält. `fakta-kontroll` 0 fel. Inga påhittade fakta.
+- **Slutkontroll live:** alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar. Lokalt: `npm run check` 0 fel/0 varningar/0 tips, build 7 sidor, `fakta-kontroll` 0 fel.
+- Inga ändringar i sidornas HTML, CSS eller bilder i runda 13. Inget är skickat till bolagen.
 
 ## Runda 12 – publicerad (kantfall, bild, HTML och morgonrapport)
 
@@ -422,6 +438,6 @@ Live efter publicering:
 
 ## Kvar
 
-1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Inga uppgifter ligger på mätningen.
+1. Anti Web Slop: ingen ny mätning från oss. Alvins mätning 17 december 01:50 visade Bai Cha 3 %, RS Barber 1 % och översikten 18 % (Has taste). Tecknen är åtgärdade i runda 8. Runda 9 är en hantverksrunda utan ny mätning. Runda 10 är en visuell och språklig finslipning utan ny mätning. Runda 11 är en sista granskning och test av kantfall utan ny mätning. Runda 12 är små säkra förbättringar av kantfall, bild och HTML utan ny mätning. Runda 13 är en sista puts- och slutkontroll utan ny mätning. Inga uppgifter ligger på mätningen.
 2. Bekräfta fakta med ägarna: tider, telefonnummer, priser och avvikande adressuppgifter. Se `UNDERLAG.md`. Öppettider och omdömen kan läggas i JSON-LD först när tiderna är bekräftade.
 3. Kontrollera logotyp- och bildrättigheter med bolagen.

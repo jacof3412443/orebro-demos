@@ -24,7 +24,7 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 
 - 16 december 2026: Kafé Karsbjer 0 %, Bai Cha 11 %, HairbyKiiba 0 %, RS Barber 4 %, Salong Drottninggatan 0 %.
 - 17 december 2026 (01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (bandet "Has taste").
-- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–12 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
+- Tecknen från 17 december är åtgärdade i runda 8. Runda 9–13 är egna granskningar utan ny mätning. Ingen ny mätning är gjord av oss.
 
 ## Kontrollerat
 
@@ -34,6 +34,7 @@ Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bola
 - Bilder: alt-texter och bildtexter kontrollerade mot `UNDERLAG.md`. RS Barbers galleri bild 1 visas nu i en storlek där den inte förstoras.
 - W3C HTML-validator: alla sju sidorna utan fel och varningar. RS Barbers pristavla fick `role="group"` eftersom `aria-label` på en `div` utan roll gav ett HTML-fel.
 - Externa länkar: Instagram, Google Maps och Bokadirekt svarar. Foodora svarar 403 för automatiska anrop men mål och innehåll är verifierade mot `UNDERLAG.md`.
+- Slutkontroll runda 13: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar, `npm run check` 0 fel och `fakta-kontroll` 0 fel. Alla sju OG-bilder är 1200×630 med firmanamn och JSON-LD är kontrollerad.
 - Dokumentation: `STATUS.md` har sammanfattning av alla rundor och kvarvarande frågor.
 
 ## Vad Alvin behöver bestämma innan något skickas

@@ -75,6 +75,14 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - **MORGONRAPPORT.md:** skriven för Alvin.
 - Inga nya fakta är tillagda.
 
+## Runda 13 – slutputs och slutkontroll
+
+- Inga ändringar i sidorna. Första skärmen på mobil, hero-rubriker, bildskärpa, beskärning, avstånd och sidfot granskades utan att någon verklig svaghet hittades.
+- Alla sju OG-bilder kontrollerade: 1200×630 med firmanamn eller sidtitel.
+- JSON-LD och fakta kontrollerade; inga påhittade fakta.
+- Slutkontroll live: alla sju sidor 200, axe 0 fel vid 360/390/768/1440 px, 390 px + 200 % utan överflytning, inga brutna bilder eller länkar.
+- `MORGONRAPPORT.md` kontrollerad och uppdaterad.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.
