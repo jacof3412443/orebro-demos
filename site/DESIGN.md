@@ -48,6 +48,8 @@ Inga recensionstexter visas. Bara aggregerat betyg med källa och länk. Inga p�
 
 Varje sida har egna CSS-variabler för typstorlekar och avstånd. Inga Tailwind-standardvärden. Rubriker använder `clamp()` och egna skalor. Brödtext ligger på 17–20 px med radavstånd 1.45–1.65.
 
+Sidorna har olika rytm: Kafé Karsbjer har varugrupper i disken och en enkel öppettidstabell på den gula ytan, Bai Cha har en lös kategorilista och ett tvåkolumnigt fotogalleri, HairbyKiiba har en grupperad prislista och en lookbook i tre kolumner, RS Barber har en pristavla och ett galleri i tre kolumner och Salong Drottninggatan har en tvåkolumnig prislista och ett eget galleri. Rubrikerna är skrivna för varje firma, till exempel "Hitta till bagarstugan", "Hitta till Krämaren", "Hitta till FRISÖR&CO", "Hitta till Jakobsgatan" och "Hitta till Drottninggatan".
+
 ## Sök och delning
 
 - Varje sida har unik `title` och meta description, `canonical` mot sin egen adress, `og:locale` sv_SE, `og:site_name`, Open Graph och Twitter-kort (`summary_large_image`).

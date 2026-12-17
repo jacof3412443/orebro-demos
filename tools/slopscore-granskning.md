@@ -31,6 +31,16 @@ Datum: 16 december 2026. Sidorna är publicerade på GitHub Pages och mätta/gra
 - **Översikten `/`:** Rubriken använder Bree Serif (samma lokala woff2-fil som Kafé Karsbjer) med preload och lokalt reservmått (`size-adjust`, `ascent-override`, `descent-override`). Rubriken är 400 i stället för syntetisk fetstil. axe 0 fel vid 360, 390, 768 och 1440 px, synlig fokusram på alla länkar, träffytor 44 px och CLS 0.
 - **Kafé Karsbjer:** Mobil navigering har 1,5 rem kolumnavstånd så att länkarna byter rad redan före typsnittsbytet. CLS gick från 0,0402 till 0–0,0011.
 
+## Runda 9 – hantverksgranskning
+
+- **Kafé Karsbjer:** Varorna är grupperade i Bakat, Matigt och Dryck i stället för en lång lista. Storybilderna har bildtexter. Storyn nämner kanelbullar och pain au chocolat från Visit Örebro. Öppettiderna är en enkel tabell på den gula ytan i stället för en ruta. Rubriken är "Hitta till bagarstugan".
+- **Bai Cha:** Kategorierna är en lös textrad i stället för tabellrader och Snacks är tillagt. Fotogriden är två kolumner med en hög bild och en bred bild, olika HairbyKiibas lookbook. Bildtexterna är mer specifika. Rubrikerna är "Bubble tea sedan 2020" och "Hitta till Krämaren".
+- **HairbyKiiba:** Prislistan är grupperad i Klippning, Färg, Extensions och Övrigt. Rubrikerna är "Kiiba om färg och balayage" och "Hitta till FRISÖR&CO". Lookbook-bildtexterna är mer specifika.
+- **RS Barber:** Pristavlan visar 30 min för klippning och klippning + skägg. Rubrikerna är "Bakom stolen" och "Hitta till Jakobsgatan". Galleriet har en kort inledning.
+- **Salong Drottninggatan:** Google-betyget 4,5 av 5 och 48 omdömen är tillagt i hero. Rawa-raden ligger i hero. Rubrikerna är "Prislista" och "Hitta till Drottninggatan". Prislistan och galleriet har korta inledningar. Beskrivningen säger barbershop och frisör.
+- **Översikten:** Salong Drottninggatan visas som barbershop och frisör.
+- Inga nya fakta är tillagda. Allt kommer från `UNDERLAG.md`.
+
 ## Åtgärder efter mätningen 16 december
 
 - **Bai Cha:** Taro-lila `#b69be6` är utbytt mot korall `#e8835c` i hero-ramen, om-partiet och hover på mörk knapp. De färgade vänsterkantstrecken på dryckeslistan är borttagna. Dryckesnamnen har större grad i stället.

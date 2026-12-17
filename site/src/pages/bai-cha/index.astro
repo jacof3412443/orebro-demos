@@ -44,7 +44,7 @@ const jsonLd = {
   sameAs: [instagram, foodora]
 };
 
-const categories = ['Milk & Tea', 'Boba Flavored', 'Hot Drinks', 'Ice Tea', 'Laktosfritt', 'Lemonade'];
+const categories = ['Milk & Tea', 'Boba Flavored', 'Hot Drinks', 'Ice Tea', 'Laktosfritt', 'Lemonade', 'Snacks'];
 const drinks = ['Matcha Cheese', 'Boba Milk Tea', 'Crème Brûlée', 'Mango'];
 const photos = [
   {
@@ -58,7 +58,7 @@ const photos = [
   {
     src: '/images/baicha/gallery-2.webp',
     alt: 'Mango sticky rice i en mugg från Bai Cha',
-    caption: 'Mango sticky rice',
+    caption: 'Mango sticky rice i mugg',
     width: 520,
     height: 580,
     sizes: '(max-width: 520px) 313px, (max-width: 860px) 349px, 322px'
@@ -134,7 +134,7 @@ const photos = [
           <div class="hero-copy">
             <h1 id="hero-titel">Bubble tea på Drottninggatan 27</h1>
             <p class="hero-lead">
-              Örebros första bubble tea-café. Sedan 2020. Caféet ligger på plan 3 i Krämaren.
+              Örebros första bubble tea-café. Sedan 2020, på plan 3 i Krämaren.
             </p>
             <div class="hero-actions">
               <a class="button" href={foodora} target="_blank" rel="noopener noreferrer">
@@ -166,7 +166,7 @@ const photos = [
           <div class="drinks-head">
             <h2 id="drycker-titel">Drycker på Foodora</h2>
             <p>
-              Här finns kategorierna och några kända drycker från Foodora. Där gäller leveranspriser.
+              Kategorierna och några kända drycker från Foodora. På Foodora gäller leveranspriser.
               I butiken gäller butikens priser.
             </p>
           </div>
@@ -201,6 +201,7 @@ const photos = [
       <section class="photos" id="foton" aria-labelledby="foton-titel">
         <div class="wrap">
           <h2 id="foton-titel">Sött i flödet</h2>
+          <p class="photos-lead">Några bilder från Instagram.</p>
           <div class="photo-grid">
             {
               photos.map((photo, index) => (
@@ -241,9 +242,9 @@ const photos = [
             />
           </figure>
           <div class="about-copy">
-            <h2 id="om-titel">Om Bai Cha</h2>
+            <h2 id="om-titel">Bubble tea sedan 2020</h2>
             <p>
-              Här serveras söta drycker med tapiokapärlor.
+              Ett bubble tea-café på plan 3 i Krämaren. Här serveras söta drycker med tapiokapärlor.
             </p>
             <p class="rating">
               <strong>4,2 av 5</strong> på Google, 169 omdömen.
@@ -258,7 +259,7 @@ const photos = [
       <section class="visit" id="hitta" aria-labelledby="hitta-titel">
         <div class="wrap visit-grid">
           <div class="visit-copy">
-            <h2 id="hitta-titel">Hitta hit</h2>
+            <h2 id="hitta-titel">Hitta till Krämaren</h2>
             <p class="visit-address">
               Drottninggatan 27<br />
               702 23 Örebro
@@ -630,15 +631,18 @@ const photos = [
   }
 
   .drinks-categories ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .drinks-categories li {
-    padding-block: 0.75rem;
-    border-bottom: 1px solid #c9c2b2;
+    font-size: 1.05rem;
     font-weight: 600;
+    line-height: 1.4;
   }
 
   .drinks-list ul {
@@ -668,13 +672,22 @@ const photos = [
   }
 
   .photos h2 {
-    margin-bottom: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .photos-lead {
+    margin: 0 0 2rem;
+    color: var(--muted);
+    font-size: 1.05rem;
   }
 
   .photo-grid {
     display: grid;
-    grid-template-columns: 1.2fr 0.8fr 0.8fr;
-    grid-template-rows: auto auto;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    grid-template-areas:
+      'p1 p2'
+      'p1 p3'
+      'p4 p4';
     gap: 1rem;
   }
 
@@ -697,7 +710,19 @@ const photos = [
   }
 
   .photo-1 {
-    grid-row: span 2;
+    grid-area: p1;
+  }
+
+  .photo-2 {
+    grid-area: p2;
+  }
+
+  .photo-3 {
+    grid-area: p3;
+  }
+
+  .photo-4 {
+    grid-area: p4;
   }
 
   .photo-1 .photo-media {
@@ -708,10 +733,6 @@ const photos = [
   .photo-2 .photo-media,
   .photo-3 .photo-media {
     aspect-ratio: 1 / 1;
-  }
-
-  .photo-4 {
-    grid-column: span 2;
   }
 
   .photo-4 .photo-media {
@@ -792,6 +813,10 @@ const photos = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
+  }
+
+  .visit-copy h2 {
+    margin-bottom: 1rem;
   }
 
   .visit-address {
@@ -881,20 +906,15 @@ const photos = [
 
     .photo-grid {
       grid-template-columns: 1fr 1fr;
-    }
-
-    .photo-1 {
-      grid-row: auto;
-      grid-column: span 2;
+      grid-template-areas:
+        'p1 p1'
+        'p2 p3'
+        'p4 p4';
     }
 
     .photo-1 .photo-media {
       flex: none;
       aspect-ratio: 16 / 10;
-    }
-
-    .photo-4 {
-      grid-column: span 2;
     }
   }
 
@@ -905,11 +925,11 @@ const photos = [
 
     .photo-grid {
       grid-template-columns: 1fr;
-    }
-
-    .photo-1,
-    .photo-4 {
-      grid-column: auto;
+      grid-template-areas:
+        'p1'
+        'p2'
+        'p3'
+        'p4';
     }
 
   }

@@ -146,15 +146,15 @@ const gallery = [
           <div class="hero-copy">
             <h1 id="hero-titel">Klippning <span class="red">&</span> skägg</h1>
             <p class="hero-lead">
-              Barbershop på Jakobsgatan 23B. Klippning, skäggtrim och rakning.
+              Klippning, skäggtrim och rakning på Jakobsgatan 23B.
             </p>
             <div class="board" aria-label="Priser och öppettider">
               <div class="board-row">
-                <span class="board-name">Klippning</span>
+                <span class="board-name">Klippning <small>30 min</small></span>
                 <span class="board-price">250 kr</span>
               </div>
               <div class="board-row">
-                <span class="board-name">Klippning + skägg</span>
+                <span class="board-name">Klippning + skägg <small>30 min</small></span>
                 <span class="board-price">300 kr</span>
               </div>
               <div class="board-row board-hours">
@@ -185,6 +185,7 @@ const gallery = [
       <section class="gallery" id="stolen" aria-labelledby="stolen-titel">
         <div class="wrap">
           <h2 id="stolen-titel">Från stolen</h2>
+          <p class="gallery-lead">Klippningar och interiör från salongen.</p>
           <div class="gallery-grid">
             {
               gallery.map((image, index) => (
@@ -222,7 +223,7 @@ const gallery = [
             />
           </figure>
           <div class="about-copy">
-            <h2 id="om-titel">Om RS Barber</h2>
+            <h2 id="om-titel">Bakom stolen</h2>
             <p>Över sex års erfarenhet i branschen.</p>
             <p>Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
             <div class="rating">
@@ -246,7 +247,7 @@ const gallery = [
       <section class="visit" id="hitta" aria-labelledby="hitta-titel">
         <div class="wrap visit-grid">
           <div class="visit-copy">
-            <h2 id="hitta-titel">Hitta hit och boka</h2>
+            <h2 id="hitta-titel">Hitta till Jakobsgatan</h2>
             <p class="visit-address">
               Jakobsgatan 23B<br />
               703 54 Örebro
@@ -511,6 +512,18 @@ const gallery = [
     letter-spacing: 0.02em;
   }
 
+  .board-name small {
+    display: block;
+    margin-top: 0.25rem;
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--white);
+  }
+
   .board-price {
     font-family: 'Big Shoulders Display', 'Big Shoulders Display fallback', sans-serif;
     font-size: 2rem;
@@ -587,7 +600,13 @@ const gallery = [
   }
 
   .gallery h2 {
-    margin-bottom: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .gallery-lead {
+    margin: 0 0 2rem;
+    color: var(--muted);
+    font-size: 1.05rem;
   }
 
   .gallery-grid {
@@ -681,6 +700,10 @@ const gallery = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
+  }
+
+  .visit-copy h2 {
+    margin-bottom: 1rem;
   }
 
   .visit-address {

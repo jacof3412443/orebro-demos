@@ -45,13 +45,9 @@ const jsonLd = {
 };
 
 const goods = [
-  'Bullar',
-  'Wienerbröd',
-  'Kondisbitar',
-  'Bakelser',
-  'Smörgåsar',
-  'Smörgåstårta',
-  'Kaffe från Pennybridge Roasters'
+  { group: 'Bakat', items: ['Bullar', 'Wienerbröd', 'Kondisbitar', 'Bakelser'] },
+  { group: 'Matigt', items: ['Smörgåsar', 'Smörgåstårta'] },
+  { group: 'Dryck', items: ['Kaffe från Pennybridge Roasters'] }
 ];
 ---
 
@@ -92,7 +88,7 @@ const goods = [
           <span class="sr">, till toppen av sidan</span>
         </a>
         <nav class="nav" aria-label="Sidor">
-          <a href="#disken">Det finns i disken</a>
+          <a href="#disken">I disken</a>
           <a href="#bagarstugan">Från bagarstugan</a>
           <a href="#hitta">Hitta hit</a>
           <a href="#om">Om Karsbjer</a>
@@ -107,7 +103,7 @@ const goods = [
           <div class="hero-copy">
             <h1 id="hero-titel">Fika och nybakat i Wadköping</h1>
             <p class="hero-lead">
-              En bagarstuga i Wadköping. Bullar, wienerbröd, kondisbitar, bakelser och kaffe från
+              En bagarstuga med bullar, wienerbröd, kondisbitar, bakelser och kaffe från
               Pennybridge Roasters.
             </p>
             <div class="hero-actions">
@@ -145,18 +141,25 @@ const goods = [
       <section class="menu" id="disken" aria-labelledby="disken-titel">
         <div class="wrap">
           <div class="menu-head">
-            <h2 id="disken-titel">Det finns i disken</h2>
+            <h2 id="disken-titel">I disken</h2>
             <p>Priser står i disken.</p>
           </div>
-          <ul class="goods">
+          <div class="goods-grid">
             {
-              goods.map((name) => (
-                <li>
-                  <span class="goods-name">{name}</span>
-                </li>
+              goods.map(({ group, items }) => (
+                <div class="goods-group">
+                  <h3>{group}</h3>
+                  <ul>
+                    {items.map((name) => (
+                      <li>
+                        <span class="goods-name">{name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))
             }
-          </ul>
+          </div>
         </div>
       </section>
 
@@ -177,6 +180,7 @@ const goods = [
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Bakelser och bullar</figcaption>
             </figure>
             <figure class="story-photo story-photo-small">
               <img
@@ -192,11 +196,12 @@ const goods = [
                 loading="lazy"
                 decoding="async"
               />
+              <figcaption>Pain au chocolat</figcaption>
             </figure>
           </div>
           <div class="story-copy">
             <h2 id="story-titel">Från bagarstugan</h2>
-            <p>Kaffet kommer från Pennybridge Roasters.</p>
+            <p>Kaffet kommer från Pennybridge Roasters. Bland bakverken finns kanelbullar och pain au chocolat.</p>
           </div>
         </div>
       </section>
@@ -204,7 +209,7 @@ const goods = [
       <section class="visit" id="hitta" aria-labelledby="hitta-titel">
         <div class="wrap visit-grid">
           <div class="visit-copy">
-            <h2 id="hitta-titel">Hitta hit</h2>
+            <h2 id="hitta-titel">Hitta till bagarstugan</h2>
             <p class="visit-address">
               Bertil Waldéns gata 1A<br />
               702 15 Örebro
@@ -242,7 +247,7 @@ const goods = [
           <div class="about-copy">
             <h2 id="om-titel">Om Karsbjer</h2>
             <p>
-              Här finns fika och bakverk.
+              Kafé och bagarstuga i Wadköping. Här finns fika och bakverk.
             </p>
             <p>
               <a href={mapUrl} target="_blank" rel="noopener noreferrer">
@@ -561,24 +566,34 @@ const goods = [
     font-size: var(--step-1);
   }
 
-  .goods {
+  .goods-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .goods-group h3 {
+    margin-bottom: 0.5rem;
+    color: var(--butter);
+    font-size: 1.2rem;
+  }
+
+  .goods-group ul {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: clamp(2rem, 6vw, 5rem);
   }
 
-  .goods li {
-    padding-block: 1rem;
+  .goods-group li {
+    padding-block: 0.8rem;
     border-top: 1px solid rgba(217, 164, 65, 0.45);
   }
 
   .goods-name {
     font-family: 'Bree Serif', 'Bree Serif fallback', serif;
     font-size: var(--step-1);
-    color: var(--butter);
+    color: var(--linen);
   }
 
   .story {
@@ -616,6 +631,12 @@ const goods = [
     aspect-ratio: 1 / 1;
   }
 
+  .story-photo figcaption {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
   .story-copy p {
     color: var(--muted);
     font-size: var(--step-1);
@@ -632,6 +653,10 @@ const goods = [
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     gap: clamp(2rem, 6vw, 5rem);
     align-items: start;
+  }
+
+  .visit-copy h2 {
+    margin-bottom: 1rem;
   }
 
   .visit-address {
@@ -655,9 +680,8 @@ const goods = [
   }
 
   .visit-hours {
-    background: var(--linen);
-    padding: 1.5rem;
-    border: 2px solid var(--roast);
+    padding-top: 1rem;
+    border-top: 2px solid var(--roast);
   }
 
   .visit-hours h3 {
@@ -672,7 +696,7 @@ const goods = [
   .visit-hours th,
   .visit-hours td {
     padding-block: 0.65rem;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(45, 28, 18, 0.25);
     text-align: left;
     font-weight: 400;
   }
@@ -759,8 +783,9 @@ const goods = [
       max-width: 32rem;
     }
 
-    .goods {
+    .goods-grid {
       grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
 
     .story-photos {
@@ -771,11 +796,6 @@ const goods = [
   @media (max-width: 520px) {
     .wrap {
       width: min(1120px, calc(100% - 2rem));
-    }
-
-    .goods li {
-      grid-template-columns: 1fr;
-      gap: 0.2rem;
     }
 
     .hero-facts {
