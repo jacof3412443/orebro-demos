@@ -1,0 +1,33 @@
+name: Importera dokumentation runda 19
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  importera:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ladda ner och packa upp
+        run: |
+          curl -fsSL --max-time 120 "https://pomf2.lain.la/f/04mise3h.tgz" -o /tmp/runda19docs.tgz
+          echo "3ce9ed8dff1218a922596ac1e836f09461c650daf63856c6e224632c18c1bef4  /tmp/runda19docs.tgz" | sha256sum -c -
+          tar -xzf /tmp/runda19docs.tgz -C .
+      - name: Committa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Inga ändringar"
+          else
+            git commit -m "importera Astro-källkod och dokumentation runda 19"
+            git push origin main
+          fi
