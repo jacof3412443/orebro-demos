@@ -1,0 +1,28 @@
+name: Import update
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://pomf2.lain.la/f/x5gl331p.tgz" -o /tmp/site-upload.tgz
+          echo "a48d41e271da05aa68e29084ef37abafa1289dc77d72f222e63b711727f4a849  /tmp/site-upload.tgz" | sha256sum -c -
+          rm -rf site tools README.md UNDERLAG.md STATUS.md
+          tar -xzf /tmp/site-upload.tgz
+      - name: Commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Runda 9: hantverksgranskning och copy"
+          git push
