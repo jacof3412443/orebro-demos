@@ -1,0 +1,30 @@
+name: Importera dokument variant 2 (tillfällig)
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-docs-v2.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ladda ner och packa upp filer
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/v2docs.tgz "https://pomf2.lain.la/f/7iu16e2n.tgz"
+          echo "13fd0246edc103932a44a2a735fdc74b94651e204a04299b4d7d990d0c8fb903  /tmp/v2docs.tgz" | sha256sum -c -
+          tar -xzf /tmp/v2docs.tgz
+      - name: Committa dokument
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Uppdatera dokument för variant 2" || true
+          git push
