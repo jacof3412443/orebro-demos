@@ -1,0 +1,441 @@
+---
+import V3 from '../../../layouts/V3.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v3/kafe-karsbjer/');
+const title = 'Kafé Karsbjer – fika och nybakat i Wadköping (variant 3)';
+const description =
+  'Kafé Karsbjer i Wadköping, Örebro: bagarstuga med bullar, wienerbröd, kondisbitar, bakelser, smörgåsar och kaffe från Pennybridge Roasters. Öppet tis–sön 10–16. Ring 072-157 48 73.';
+const ogImage = absoluteUrl('/og/kafe-karsbjer.jpg');
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Bertil+Wald%C3%A9ns+gata+1A%2C+702+15+%C3%96rebro';
+const instagram = 'https://www.instagram.com/kafe_karsbjer/';
+const phoneHref = 'tel:+46721574873';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const hero = responsiveImage('/images/karsbjer/karsbjer-3.webp', 640, [320, 480], '100vw');
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif';src:url('${url('/fonts/bree-serif-400-latin.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Karla';src:url('${url('/fonts/karla-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:109.35%;ascent-override:98.76%;descent-override:25.61%;line-gap-override:0%}
+@font-face{font-family:'Karla fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:100.5%;ascent-override:91.54%;descent-override:24.88%;line-gap-override:0%}
+`;
+
+const themeCss = `
+:root{
+  --paper:#f3ede2;
+  --paper-2:#e4d6c2;
+  --card:#fff8ef;
+  --line:#cdbfa9;
+  --line-strong:#a9957a;
+  --ink:#2d1c12;
+  --ink-2:#4a3325;
+  --muted:#5b4638;
+  --night:#2d1c12;
+  --night-2:#3b281b;
+  --night-line:rgba(255,248,239,.18);
+  --snow:#fff8ef;
+  --snow-muted:#dccdba;
+  --accent:#9a3324;
+  --accent-2:#d9a441;
+  --accent-soft:#e9dcc9;
+  --accent-2-ink:#2d1c12;
+  --focus:#9a3324;
+  --focus-dark:#d9a441;
+  --display:'Bree Serif','Bree Serif fallback',serif;
+  --body:'Karla','Karla fallback',sans-serif;
+  --display-weight:400;
+  --display-track:-0.015em;
+  --wordmark-weight:400;
+  --wordmark-track:-0.035em;
+  --wordmark-line:0.86;
+  --wordmark-pad:0.1em;
+  --wordmark-size:20.5vw;
+  --wordmark-size-mobile:20.5vw;
+  --ghost-size:20vw;
+  --hero-pos:center 44%;
+  --logo-h:40px;
+  --logo-h-mobile:36px;
+  --bar-bg:#9a3324;
+  --bar-ink:#fff8ef;
+  --title-size:clamp(2rem,4.6vw,4.1rem);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': `${canonical}#business`,
+  name: 'Kafé Karsbjer',
+  url: canonical,
+  telephone: '+46721574873',
+  image: absoluteUrl('/images/karsbjer/karsbjer-3.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Bertil Waldéns gata 1A',
+    postalCode: '702 15',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram]
+};
+
+const goods = [
+  { num: '01', name: 'Bakat', items: ['Bullar', 'Wienerbröd', 'Kondisbitar', 'Bakelser'] },
+  { num: '02', name: 'Matigt', items: ['Smörgåsar', 'Smörgåstårta'] },
+  { num: '03', name: 'Dryck', items: ['Kaffe från Pennybridge Roasters'] }
+];
+
+const photos = [
+  {
+    src: '/images/karsbjer/karsbjer-1.webp',
+    alt: 'Bakelser och bullar i disken på Kafé Karsbjer',
+    caption: 'Bakelser och bullar',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 768px) calc(100vw - 40px), 42vw, 560px'
+  },
+  {
+    src: '/images/karsbjer/karsbjer-2.webp',
+    alt: 'Pain au chocolat och en bulle från Kafé Karsbjer',
+    caption: 'Pain au chocolat',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 768px) 46vw, 30vw, 390px'
+  },
+  {
+    src: '/images/karsbjer/karsbjer-4.webp',
+    alt: 'Flera bakelser med chokladtäcke i disken på Kafé Karsbjer',
+    caption: 'Bakelser i disken',
+    width: 528,
+    height: 528,
+    sizes: '(max-width: 768px) 46vw, 30vw, 390px'
+  }
+];
+
+const menuSections = [
+  { label: 'I disken', href: '#disken' },
+  { label: 'Från bagarstugan', href: '#bagarstugan' },
+  { label: 'Om Karsbjer', href: '#om' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+
+const menuContact = [
+  { label: 'Ring 072-157 48 73', href: phoneHref },
+  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
+  { label: 'Instagram', href: instagram, external: true }
+];
+
+const menuCompare = [
+  { label: 'Variant 2', href: '/v2/kafe-karsbjer/' },
+  { label: 'Nuvarande version', href: '/kafe-karsbjer/' },
+  { label: 'Alla varianter i v3', href: '/v3/' }
+];
+
+const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
+---
+
+<V3
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-karsbjer.svg"
+  appleTouch="/logos/apple-touch-karsbjer.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={['/fonts/inter-tight-400-700-latin.woff2', '/fonts/bree-serif-400-latin.woff2', '/fonts/karla-400-700-latin.woff2']}
+  preloadImage={hero}
+  brandName="Kafé Karsbjer"
+  brandWordmark="Kafé Karsbjer"
+  headerCta={cta}
+  {menuSections}
+  {menuContact}
+  {menuCompare}
+  menuCta={cta}
+  footerTagline="Bagarstuga med bullar, bakverk och kaffe."
+  footerGhost="Karsbjer"
+  mobileBar={{ primary: cta, secondary: { label: 'Ring', href: phoneHref } }}
+>
+  <section class="hero" aria-labelledby="hero-titel">
+    <img
+      class="hero-img"
+      {...hero}
+      alt="Kanelbulle med pärlsocker och en kopp kaffe på Kafé Karsbjer"
+      width="640"
+      height="640"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-meta">
+        <p class="hero-meta-left">Wadköping, Örebro</p>
+        <p class="hero-meta-center">Bagarstuga med bullar, bakverk och kaffe.</p>
+        <p class="hero-meta-right">Tis–sön 10–16</p>
+      </div>
+      <h1 id="hero-titel" class="hero-title">
+        <span class="sr">Kafé Karsbjer, bagarstuga i Wadköping</span>
+        <span class="hero-wordmark" aria-hidden="true">Karsbjer</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="section" id="disken" aria-labelledby="disken-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">01</span><span>I disken</span></p>
+        <div class="heading">
+          <h2 id="disken-titel" class="section-title">Det finns i disken</h2>
+          <p class="section-lead">Priser står i disken.</p>
+        </div>
+      </div>
+      <div class="goods-grid">
+        {
+          goods.map((group, index) => (
+            <article class:list={['card', 'goods-card', { 'card--night': index === 1 }]}>
+              <p class="card-label">{group.num}</p>
+              <h3 class="card-title">{group.name}</h3>
+              <ul class="plain-list goods-list">
+                {group.items.map((item) => (
+                  <li>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bagarstugan" aria-labelledby="story-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">02</span><span>Från bagarstugan</span></p>
+        <div class="heading">
+          <h2 id="story-titel" class="section-title">Från bagarstugan</h2>
+          <p class="section-lead">
+            Kaffet kommer från Pennybridge Roasters. Bland bakverken finns kanelbullar och pain au chocolat.
+          </p>
+        </div>
+      </div>
+      <div class="story-grid">
+        {
+          photos.map((photo, index) => (
+            <figure class={`figure story-fig story-fig-${index + 1}`}>
+              <div class="photo story-photo">
+                <img
+                  {...responsiveImage(photo.src, photo.width, imageWidths, photo.sizes)}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night" id="om" aria-labelledby="om-titel">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-main">
+          <p class="eyebrow"><span class="num">03</span><span>Om Karsbjer</span></p>
+          <h2 id="om-titel" class="section-title">Om Karsbjer</h2>
+          <p class="section-lead">Kafé och bagarstuga i Wadköping. Här finns fika och bakverk.</p>
+        </div>
+        <div class="about-side">
+          <div class="rating">
+            <span class="rating-num">4,7</span>
+            <span class="rating-text"><strong>av 5</strong> på Google, 18 omdömen.</span>
+            <br />
+            <a class="arrow-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+              <span class="txt">Se omdömen på Google</span><span class="arr" aria-hidden="true">↗</span>
+              <span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hitta" aria-labelledby="hitta-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">04</span><span>Hitta hit</span></p>
+        <div class="heading">
+          <h2 id="hitta-titel" class="section-title">Hitta till bagarstugan</h2>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-main">
+          <address class="visit-address">
+            Bertil Waldéns gata 1A<br />
+            702 15 Örebro
+          </address>
+          <ul class="contact-list">
+            <li>
+              <a href={phoneHref}><span>Ring 072-157 48 73</span><span class="arr" aria-hidden="true">→</span></a>
+            </li>
+            <li>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
+                <span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </li>
+            <li>
+              <a href={instagram} target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span><span class="arr" aria-hidden="true">↗</span>
+                <span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </li>
+          </ul>
+          <p class="source">Uppgifterna är hämtade från Google Maps, Instagram och Visit Örebro.</p>
+          <a class="btn btn--solid visit-cta" href={mapUrl} target="_blank" rel="noopener noreferrer">
+            Vägbeskrivning <span class="arr" aria-hidden="true">↗</span>
+            <span class="sr"> (öppnas i ny flik)</span>
+          </a>
+        </div>
+        <div class="visit-side">
+          <div class="hours-card">
+            <p class="hours-label">Öppettider</p>
+            <p class="hours-sum">Tis–sön 10–16</p>
+            <table class="hours-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Måndag</th>
+                  <td>Stängt</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tisdag–söndag</th>
+                  <td>10–16</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</V3>
+
+<style is:global>
+  .goods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .goods-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .goods-list li {
+    justify-content: flex-start;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+    gap: clamp(0.75rem, 1.8vw, 1.25rem);
+    align-items: start;
+  }
+
+  .story-fig:nth-child(2) {
+    margin-top: 3rem;
+  }
+
+  .story-fig:nth-child(3) {
+    margin-top: 6rem;
+  }
+
+  .story-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-fig-1 .story-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .story-fig-2 .story-photo {
+    aspect-ratio: 1 / 1;
+  }
+
+  .story-fig-3 .story-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-split {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 4vw, 4rem);
+    row-gap: 2rem;
+    align-items: start;
+  }
+
+  .about-main {
+    grid-column: span 7;
+  }
+
+  .about-main .eyebrow {
+    margin-bottom: 0.85rem;
+  }
+
+  .about-side {
+    grid-column: 9 / span 4;
+  }
+
+  @media (max-width: 900px) {
+    .goods-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .about-split {
+      display: block;
+    }
+
+    .about-side {
+      margin-top: 2rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .story-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .story-fig:nth-child(2),
+    .story-fig:nth-child(3) {
+      margin-top: 0;
+    }
+
+    .story-fig:nth-child(1) {
+      grid-column: 1 / -1;
+    }
+
+    .story-fig-1 .story-photo {
+      aspect-ratio: 16 / 10;
+    }
+
+    .story-fig-2 .story-photo,
+    .story-fig-3 .story-photo {
+      aspect-ratio: 1 / 1;
+    }
+  }
+</style>

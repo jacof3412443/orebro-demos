@@ -1,0 +1,480 @@
+---
+import V3 from '../../layouts/V3.astro';
+import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
+
+const canonical = absoluteUrl('/v3/');
+const title = 'Örebro-demos – variant 3 med Freebuffs mall Interior studio';
+const description =
+  'Jämför variant 3 av fem demosidor för lokala bolag i Örebro: Kafé Karsbjer, Bai Cha, HairbyKiiba, RS Barber och Salong Drottninggatan. Byggd med Freebuffs mall Interior studio.';
+const ogImage = absoluteUrl('/og/oversikt.jpg');
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif';src:url('${url('/fonts/bree-serif-400-latin.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Karla';src:url('${url('/fonts/karla-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:109.35%;ascent-override:98.76%;descent-override:25.61%;line-gap-override:0%}
+@font-face{font-family:'Karla fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:100.5%;ascent-override:91.54%;descent-override:24.88%;line-gap-override:0%}
+`;
+
+const themeCss = `
+:root{
+  --paper:#f2f1ee;
+  --paper-2:#e9e7e2;
+  --card:#fbfaf8;
+  --line:#d9d7d1;
+  --line-strong:#b7b4ac;
+  --ink:#111110;
+  --ink-2:#2b2a27;
+  --muted:#5c5a55;
+  --night:#121211;
+  --night-2:#1d1c1a;
+  --night-line:rgba(242,241,238,.16);
+  --snow:#ffffff;
+  --snow-muted:#b9b7b1;
+  --accent:#9c4519;
+  --accent-2:#c0612f;
+  --accent-soft:#dfe2d4;
+  --accent-2-ink:#111110;
+  --focus:#111110;
+  --focus-dark:#ffffff;
+  --display:'Inter Tight',ui-sans-serif,system-ui,sans-serif;
+  --body:'Karla','Karla fallback',sans-serif;
+  --display-weight:600;
+  --display-track:-0.04em;
+  --wordmark-weight:600;
+  --wordmark-track:-0.045em;
+  --ghost-size:13vw;
+  --title-size:clamp(2.2rem,5vw,4.6rem);
+}
+`;
+
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const cardSizes = '(max-width: 640px) calc(100vw - 40px), (max-width: 1023px) 45vw, 30vw';
+
+const pages = [
+  {
+    name: 'Kafé Karsbjer',
+    kind: 'Kafé och bagarstuga',
+    address: 'Bertil Waldéns gata 1A, Wadköping',
+    hours: 'Öppet tis–sön 10–16',
+    href: '/v3/kafe-karsbjer/',
+    old: '/v2/kafe-karsbjer/',
+    image: responsiveImage('/images/karsbjer/karsbjer-3.webp', 640, [320, 480], cardSizes)
+  },
+  {
+    name: 'Bai Cha',
+    kind: 'Bubble tea-café',
+    address: 'Drottninggatan 27, plan 3 i Krämaren',
+    hours: 'Öppet mån–fre 10–19, lör 10–17, sön 11–17',
+    href: '/v3/bai-cha/',
+    old: '/v2/bai-cha/',
+    image: responsiveImage('/images/baicha/hero.webp', 1400, imageWidths, cardSizes)
+  },
+  {
+    name: 'HairbyKiiba',
+    kind: 'Frisör',
+    address: 'Trädgårdsgatan 22B',
+    hours: 'Öppet mån–tors 10–17, fre 10–18, lör 12–18',
+    href: '/v3/hairbykiiba/',
+    old: '/v2/hairbykiiba/',
+    image: responsiveImage('/images/hairbykiiba/hero.webp', 1200, imageWidths, cardSizes)
+  },
+  {
+    name: 'RS Barber',
+    kind: 'Barbershop',
+    address: 'Jakobsgatan 23B',
+    hours: 'Öppet alla dagar 10–20',
+    href: '/v3/rs-barber/',
+    old: '/v2/rs-barber/',
+    image: responsiveImage('/images/rsbarber/hero.webp', 1200, imageWidths, cardSizes)
+  },
+  {
+    name: 'Salong Drottninggatan',
+    kind: 'Barbershop och frisör',
+    address: 'Drottninggatan 21',
+    hours: 'Öppet mån–fre 10–18, lör 10–16',
+    href: '/v3/salong-drottninggatan/',
+    old: '/v2/salong-drottninggatan/',
+    image: responsiveImage('/images/salongdrottninggatan/hero.webp', 886, imageWidths, cardSizes)
+  }
+];
+
+const menuSections = pages.map((page) => ({ label: page.name, href: page.href }));
+const menuContact = [
+  { label: 'Variant 2 – översikt', href: '/v2/' },
+  { label: 'Nuvarande version – översikt', href: '/' }
+];
+const menuCompare = [
+  { label: 'Kafé Karsbjer (v1)', href: '/kafe-karsbjer/' },
+  { label: 'Bai Cha (v1)', href: '/bai-cha/' },
+  { label: 'HairbyKiiba (v1)', href: '/hairbykiiba/' },
+  { label: 'RS Barber (v1)', href: '/rs-barber/' },
+  { label: 'Salong Drottninggatan (v1)', href: '/salong-drottninggatan/' }
+];
+---
+
+<V3
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-oversikt.svg"
+  appleTouch="/logos/apple-touch-oversikt.png"
+  {themeCss}
+  {fontCss}
+  preloadFonts={['/fonts/inter-tight-400-700-latin.woff2', '/fonts/karla-400-700-latin.woff2']}
+  brandName="Örebro-demos"
+  brandWordmark="Örebro-demos"
+  overlay={false}
+  {menuSections}
+  {menuContact}
+  {menuCompare}
+  contactLabel="Varianter"
+  compareLabel="Variant 1"
+  footerTagline="Fem demosidor för lokala bolag i Örebro. Byggda med Freebuffs mall Interior studio."
+  footerGhost="Örebro-demos"
+>
+  <section class="overview-hero" aria-labelledby="overview-titel">
+    <div class="container">
+      <p class="eyebrow overview-eyebrow">
+        <span class="num">Variant 3</span><span>Freebuffs mall Interior studio</span><span>December 2026</span>
+      </p>
+      <h1 id="overview-titel" class="overview-title">
+        Fem lokala bolag i Örebro.<br />{' '}En lugn och tydlig grund.
+      </h1>
+      <div class="overview-intro">
+        <p class="overview-lead">
+          Fem demosidor för lokala bolag i Örebro, byggda med Freebuffs mall Interior studio som stil och grund.
+          Jämför varje sida med variant 2 och den nuvarande versionen. Inget är skickat till eller visat för bolagen.
+        </p>
+        <div class="overview-actions">
+          <a class="btn btn--solid" href="#sidorna">Se sidorna <span class="arr" aria-hidden="true">↓</span></a>
+          <a class="btn btn--outline" href={url('/v2/')}>Jämför med variant 2</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section overview-pages" id="sidorna" aria-labelledby="sidorna-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">01</span><span>Sidorna</span></p>
+        <div class="heading">
+          <h2 id="sidorna-titel" class="section-title">Sidorna i variant 3</h2>
+          <p class="section-lead">Öppna en sida och jämför med variant 2 och den nuvarande versionen.</p>
+        </div>
+      </div>
+      <div class="overview-grid">
+        {
+          pages.map((page, index) => (
+            <article class="overview-card">
+              <a class="overview-card-media" href={url(page.href)} tabindex="-1" aria-hidden="true">
+                <img
+                  {...page.image}
+                  alt=""
+                  width="640"
+                  height="480"
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+              </a>
+              <div class="overview-card-body">
+                <p class="eyebrow"><span class="num">{String(index + 1).padStart(2, '0')}</span><span>{page.kind}</span></p>
+                <h3 class="overview-card-title">
+                  <a href={url(page.href)}>{page.name}</a>
+                </h3>
+                <p class="overview-card-meta">{page.address}</p>
+                <p class="overview-card-hours">{page.hours}</p>
+                <div class="overview-card-actions">
+                  <a class="arrow-link" href={url(page.href)}>
+                    <span class="txt">Öppna sidan</span><span class="arr" aria-hidden="true">→</span>
+                  </a>
+                  <a class="overview-compare" href={url(page.old)}>Jämför med variant 2</a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night overview-template" aria-labelledby="template-titel">
+    <div class="container overview-template-inner">
+      <div class="overview-template-copy">
+        <p class="eyebrow"><span class="num">02</span><span>Om mallen</span></p>
+        <h2 id="template-titel" class="section-title">Samma grund. Fem egna sidor.</h2>
+        <p class="section-lead">
+          Interior studio är en Freebuff-mall för lokala tjänsteföretag. Här ger den layouten: fullbreddsfoto,
+          stor text, tunna linjer och lugna färger. Varje bolag behåller sin logga, sina bilder, sina färger,
+          sina priser och sina öppettider.
+        </p>
+        <a class="btn btn--light overview-template-btn" href={url('/v2/')}>
+          Öppna variant 2 <span class="arr" aria-hidden="true">→</span>
+        </a>
+      </div>
+      <dl class="overview-facts">
+        <div>
+          <dt>Bolag</dt>
+          <dd>5</dd>
+        </div>
+        <div>
+          <dt>Mall</dt>
+          <dd>Interior studio</dd>
+        </div>
+        <div>
+          <dt>Datum</dt>
+          <dd>December 2026</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</V3>
+
+<style is:global>
+  .overview-hero {
+    padding-block: clamp(3.25rem, 8vw, 6.5rem) clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .overview-eyebrow {
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .overview-title {
+    max-width: 17ch;
+    color: var(--ink);
+    font-size: clamp(2.5rem, 6.9vw, 6.4rem);
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+  }
+
+  .overview-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.5rem 3rem;
+    align-items: end;
+    margin-top: clamp(1.75rem, 4vw, 3rem);
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--ink);
+  }
+
+  .overview-lead {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .overview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+    align-items: stretch;
+  }
+
+  .overview-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--card);
+  }
+
+  .overview-card-media {
+    display: block;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+
+  .overview-card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .overview-card:hover .overview-card-media img {
+    transform: scale(1.03);
+  }
+
+  .overview-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: clamp(1.1rem, 2vw, 1.5rem);
+  }
+
+  .overview-card-body .eyebrow {
+    margin-bottom: 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .overview-card-title {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: var(--display-weight);
+    font-size: clamp(1.5rem, 2.2vw, 2rem);
+    line-height: 1.05;
+    letter-spacing: var(--display-track);
+  }
+
+  .overview-card-title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .overview-card-title a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.16em;
+  }
+
+  .overview-card-meta {
+    margin: 0.6rem 0 0;
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .overview-card-hours {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+
+  .overview-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    margin-top: auto;
+    padding-top: 1rem;
+  }
+
+  .overview-compare {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--muted);
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+
+  .overview-compare:hover {
+    color: var(--accent);
+  }
+
+  .overview-template-inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 4rem);
+    align-items: end;
+  }
+
+  .overview-template-copy {
+    grid-column: span 7;
+  }
+
+  .overview-template-copy .eyebrow {
+    margin-bottom: 0.85rem;
+  }
+
+  .overview-template-btn {
+    margin-top: 1.5rem;
+  }
+
+  .overview-facts {
+    display: grid;
+    grid-column: 9 / span 4;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 0;
+  }
+
+  .overview-facts div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--night-line);
+  }
+
+  .overview-facts dt {
+    color: var(--snow-muted);
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .overview-facts dd {
+    margin: 0;
+    color: var(--snow);
+    font-family: var(--display);
+    font-weight: var(--display-weight);
+    font-size: 1.25rem;
+    line-height: 1.15;
+    letter-spacing: var(--display-track);
+  }
+
+  @media (max-width: 1023px) {
+    .overview-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .overview-intro {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .overview-template-inner {
+      display: block;
+    }
+
+    .overview-facts {
+      margin-top: 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .overview-hero {
+      padding-top: 2.5rem;
+    }
+
+    .overview-title {
+      font-size: clamp(2.2rem, 10.5vw, 3rem);
+      line-height: 1;
+    }
+
+    .overview-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .overview-actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

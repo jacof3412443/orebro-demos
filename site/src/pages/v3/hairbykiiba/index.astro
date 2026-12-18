@@ -1,0 +1,636 @@
+---
+import V3 from '../../../layouts/V3.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v3/hairbykiiba/');
+const title = 'HairbyKiiba – färg och balayage i Örebro (variant 3)';
+const description =
+  'HairbyKiiba hos FRISÖR&CO på Trädgårdsgatan 22B i Örebro. Klippning, färg, balayage och extensions. Priser och tider enligt Bokadirekt. Boka tid på Bokadirekt eller skicka SMS till 073-643 11 90.';
+const ogImage = absoluteUrl('/og/hairbykiiba.jpg');
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Tr%C3%A4dg%C3%A5rdsgatan+22B%2C+702+12+%C3%96rebro';
+const bookingUrl = 'https://www.bokadirekt.se/places/hairbykiiba-132437';
+const instagram = 'https://www.instagram.com/Hairbykiiba/';
+const smsHref = 'sms:+46736431190';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/hairbykiiba-light.webp'),
+  alt: 'HairbyKiiba logotyp',
+  width: 578,
+  height: 360
+};
+const hero = responsiveImage('/images/hairbykiiba/hero.webp', 1200, imageWidths, '100vw');
+const aboutPhoto = responsiveImage(
+  '/images/hairbykiiba/about.webp',
+  1200,
+  imageWidths,
+  '(max-width: 900px) calc(100vw - 40px), 38vw, 500px'
+);
+const storefront = responsiveImage(
+  '/images/hairbykiiba/storefront.webp',
+  800,
+  imageWidths,
+  '(max-width: 900px) calc(100vw - 40px), 36vw, 460px'
+);
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url('${url('/fonts/bodoni-moda-400-900-latin.woff2')}') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url('${url('/fonts/jost-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:111.14%;ascent-override:101.67%;descent-override:35.99%;line-gap-override:0%}
+@font-face{font-family:'Jost fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:96.32%;ascent-override:111.08%;descent-override:39.45%;line-gap-override:0%}
+`;
+
+const themeCss = `
+:root{
+  --paper:#efedea;
+  --paper-2:#e3deda;
+  --card:#faf8f6;
+  --line:#cfc6bd;
+  --line-strong:#a7978b;
+  --ink:#231b17;
+  --ink-2:#3c2f28;
+  --muted:#5f5148;
+  --night:#231b17;
+  --night-2:#33261f;
+  --night-line:rgba(239,237,234,.18);
+  --snow:#f7f3ef;
+  --snow-muted:#cdbfb5;
+  --accent:#5a3f30;
+  --accent-2:#d9c1b6;
+  --accent-soft:#d9c1b6;
+  --accent-2-ink:#231b17;
+  --focus:#5a3f30;
+  --focus-dark:#d9c1b6;
+  --display:'Bodoni Moda','Bodoni Moda fallback',serif;
+  --body:'Jost','Jost fallback',sans-serif;
+  --display-weight:500;
+  --display-track:-0.02em;
+  --wordmark-weight:500;
+  --wordmark-track:-0.04em;
+  --wordmark-line:0.9;
+  --wordmark-pad:0.18em;
+  --wordmark-size:15.4vw;
+  --wordmark-size-mobile:15.4vw;
+  --ghost-size:18vw;
+  --hero-pos:center 36%;
+  --logo-h:58px;
+  --logo-h-mobile:42px;
+  --bar-bg:#231b17;
+  --bar-ink:#f7f3ef;
+  --title-size:clamp(2rem,4.4vw,4rem);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HairSalon',
+  '@id': `${canonical}#business`,
+  name: 'HairbyKiiba',
+  url: canonical,
+  telephone: '+46736431190',
+  image: absoluteUrl('/images/hairbykiiba/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Trädgårdsgatan 22B',
+    postalCode: '702 12',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, bookingUrl]
+};
+
+const priceGroups = [
+  {
+    group: 'Klippning',
+    items: [
+      ['Klippning herr', '600 kr'],
+      ['Klippning dam', 'Från 600 kr'],
+      ['Klippning barn', '450 kr'],
+      ['Lugg', 'Från 250 kr']
+    ]
+  },
+  {
+    group: 'Färg',
+    items: [
+      ['Bottenfärg', '1 410 kr'],
+      ['Slingor, långt hår', '2 380 kr'],
+      ['Balayage, långt hår', '3 200 kr']
+    ]
+  },
+  {
+    group: 'Extensions',
+    items: [['Keratinextensions', '1 500–3 200 kr']]
+  },
+  {
+    group: 'Övrigt',
+    items: [
+      ['Skäggtrim', '150 kr'],
+      ['Brud', 'Från 1 800 kr']
+    ]
+  }
+];
+
+const lookbook = [
+  {
+    src: '/images/hairbykiiba/gallery-1.webp',
+    alt: 'Långt blont hår med mjuka nyanser',
+    caption: 'Långt, vågigt blont hår',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 768px) 46vw, 28vw, 360px'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-2.webp',
+    alt: 'Ljust, rakt hår bakifrån',
+    caption: 'Ljust, rakt hår bakifrån',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 768px) 46vw, 28vw, 360px'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-3.webp',
+    alt: 'Långt ljust hår bakifrån',
+    caption: 'Långt ljust hår bakifrån',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 768px) 46vw, 28vw, 360px'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-4.webp',
+    alt: 'Kort blont bobfrisyr',
+    caption: 'Kort blont bob',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 768px) 46vw, 28vw, 360px'
+  },
+  {
+    src: '/images/hairbykiiba/gallery-5.webp',
+    alt: 'Uppsatt brunt hår med knut',
+    caption: 'Uppsatt brunt hår med knut',
+    width: 960,
+    height: 599,
+    sizes: '(max-width: 768px) 46vw, 28vw, 360px'
+  }
+];
+
+const menuSections = [
+  { label: 'Lookbook', href: '#lookbook' },
+  { label: 'Priser', href: '#priser' },
+  { label: 'Om Kiiba', href: '#om' },
+  { label: 'Hitta hit och boka', href: '#hitta' }
+];
+
+const menuContact = [
+  { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true },
+  { label: 'Skicka SMS 073-643 11 90', href: smsHref },
+  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
+  { label: 'Instagram', href: instagram, external: true }
+];
+
+const menuCompare = [
+  { label: 'Variant 2', href: '/v2/hairbykiiba/' },
+  { label: 'Nuvarande version', href: '/hairbykiiba/' },
+  { label: 'Alla varianter i v3', href: '/v3/' }
+];
+
+const headerCta = { label: 'Boka tid', href: bookingUrl, external: true };
+const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true };
+---
+
+<V3
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-hairbykiiba.svg"
+  appleTouch="/logos/apple-touch-hairbykiiba.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={['/fonts/inter-tight-400-700-latin.woff2', '/fonts/bodoni-moda-400-900-latin.woff2', '/fonts/jost-400-700-latin.woff2']}
+  preloadImage={hero}
+  brandName="HairbyKiiba"
+  brandWordmark="HairbyKiiba"
+  logo={logo}
+  headerCta={headerCta}
+  {menuSections}
+  {menuContact}
+  {menuCompare}
+  menuCta={menuCta}
+  footerTagline="Färg och balayage i Örebro. Inne hos FRISÖR&CO på Trädgårdsgatan 22B."
+  footerGhost="HairbyKiiba"
+  mobileBar={{ primary: { label: 'Boka tid', href: bookingUrl, external: true }, secondary: { label: 'Skicka SMS', href: smsHref } }}
+>
+  <section class="hero" aria-labelledby="hero-titel">
+    <img
+      class="hero-img"
+      {...hero}
+      alt="Kvinna med långt, vågigt blont hår i salongen hos HairbyKiiba"
+      width="1200"
+      height="750"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="container hero-inner">
+      <div class="hero-meta">
+        <p class="hero-meta-left">Trädgårdsgatan 22B</p>
+        <p class="hero-meta-center">Frisör på Trädgårdsgatan 22B, inne hos FRISÖR&CO.</p>
+        <p class="hero-meta-right">Boka på Bokadirekt</p>
+      </div>
+      <h1 id="hero-titel" class="hero-title">
+        <span class="sr">HairbyKiiba, frisör på Trädgårdsgatan 22B i Örebro</span>
+        <span class="hero-wordmark" aria-hidden="true">HairbyKiiba</span>
+      </h1>
+    </div>
+  </section>
+
+  <section class="section" id="lookbook" aria-labelledby="lookbook-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">01</span><span>Lookbook</span></p>
+        <div class="heading">
+          <h2 id="lookbook-titel" class="section-title">Lookbook</h2>
+          <p class="section-lead">Fem bilder från salongen.</p>
+        </div>
+      </div>
+      <div class="look-grid">
+        {
+          lookbook.map((image, index) => (
+            <figure class={`figure look-fig look-${index + 1}`}>
+              <div class="photo look-photo">
+                <img
+                  {...responsiveImage(image.src, image.width, imageWidths, image.sizes)}
+                  alt={image.alt}
+                  width={image.width}
+                  height={image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{image.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="priser" aria-labelledby="priser-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">02</span><span>Priser</span></p>
+        <div class="heading">
+          <h2 id="priser-titel" class="section-title">Priser</h2>
+          <p class="section-lead">
+            Klippning, färg, extensions och övrigt. Priserna är enligt Bokadirekt. Kampanjpriser finns på
+            Bokadirekt till 31 december 2026.
+          </p>
+        </div>
+      </div>
+      <div class="price-grid">
+        {
+          priceGroups.map(({ group, items }, index) => (
+            <article class:list={['card', 'price-card', { 'card--night': index === 1 }]}>
+              <p class="card-label">{String(index + 1).padStart(2, '0')}</p>
+              <h3 class="card-title">{group}</h3>
+              <ul class="plain-list">
+                {items.map(([name, price]) => (
+                  <li>
+                    <span>{name}</span>
+                    <span class="price">{price}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <div class="prices-foot">
+        <p class="source">
+          Enligt Bokadirekt. Kampanjpriser finns på Bokadirekt till 31 december 2026.
+        </p>
+        <a class="arrow-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          <span class="txt">Se alla priser och tider på Bokadirekt</span><span class="arr" aria-hidden="true">↗</span>
+          <span class="sr"> (öppnas i ny flik)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--night" id="om" aria-labelledby="om-titel">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-main">
+          <p class="eyebrow"><span class="num">03</span><span>Om Kiiba</span></p>
+          <h2 id="om-titel" class="section-title">Om Kiiba</h2>
+          <blockquote class="about-quote">
+            <p>”Min styrka ligger i färgbehandlingar, särskilt balayage-tekniker.”</p>
+            <cite>Kiiba</cite>
+          </blockquote>
+          <p class="section-lead">
+            Hos Kiiba finns klippning, färg, balayage och extensions. Boka tid via Bokadirekt eller skicka SMS.
+          </p>
+          <div class="rating about-rating">
+            <span class="rating-num">4,9</span>
+            <span class="rating-text"><strong>av 5</strong> på Bokadirekt, 114 betyg.</span>
+            <br />
+            <a class="arrow-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              <span class="txt">Se betyget</span><span class="arr" aria-hidden="true">↗</span>
+              <span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </div>
+        </div>
+        <figure class="photo about-photo">
+          <img
+            {...aboutPhoto}
+            alt="Långt, rakt blont hår färgat hos HairbyKiiba"
+            width="1200"
+            height="750"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="hitta" aria-labelledby="hitta-titel">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow"><span class="num">04</span><span>Hitta hit och boka</span></p>
+        <div class="heading">
+          <h2 id="hitta-titel" class="section-title">Hitta till FRISÖR&CO</h2>
+        </div>
+      </div>
+      <div class="visit-grid">
+        <div class="visit-main">
+          <address class="visit-address">
+            Trädgårdsgatan 22B<br />
+            702 12 Örebro
+          </address>
+          <p class="visit-copy">Inne hos FRISÖR&CO.</p>
+          <ul class="contact-list">
+            <li>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                <span>Boka tid på Bokadirekt</span><span class="arr" aria-hidden="true">↗</span>
+                <span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </li>
+            <li>
+              <a href={smsHref}><span>Skicka SMS 073-643 11 90</span><span class="arr" aria-hidden="true">→</span></a>
+            </li>
+            <li>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
+                <span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </li>
+            <li>
+              <a href={instagram} target="_blank" rel="noopener noreferrer">
+                <span>@hairbykiiba på Instagram</span><span class="arr" aria-hidden="true">↗</span>
+                <span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </li>
+          </ul>
+          <p class="source">Uppgifterna är hämtade från Bokadirekt och Instagram.</p>
+          <a class="btn btn--solid visit-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+            Boka tid på Bokadirekt <span class="arr" aria-hidden="true">↗</span>
+            <span class="sr"> (öppnas i ny flik)</span>
+          </a>
+        </div>
+        <div class="visit-side">
+          <div class="hours-card">
+            <p class="hours-label">Öppettider</p>
+            <p class="hours-sum">Mån–tors 10–17, fre 10–18, lör 12–18</p>
+            <table class="hours-table">
+              <tbody>
+                <tr>
+                  <th scope="row">Måndag–torsdag</th>
+                  <td>10–17</td>
+                </tr>
+                <tr>
+                  <th scope="row">Fredag</th>
+                  <td>10–18</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lördag</th>
+                  <td>12–18</td>
+                </tr>
+                <tr>
+                  <th scope="row">Söndag</th>
+                  <td>Stängt</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="hours-note">Lördag gäller endast efter överenskommelse.</p>
+          </div>
+          <figure class="photo storefront-photo">
+            <img
+              {...storefront}
+              alt="Entrén till FRISÖR&CO på Trädgårdsgatan 22B där HairbyKiiba håller till"
+              width="800"
+              height="1006"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+</V3>
+
+<style is:global>
+  .look-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.8vw, 1.25rem);
+    align-items: start;
+  }
+
+  .look-1 {
+    grid-column: 1 / span 7;
+  }
+
+  .look-2 {
+    grid-column: 8 / span 5;
+    margin-top: 4rem;
+  }
+
+  .look-3 {
+    grid-column: 1 / span 4;
+  }
+
+  .look-4 {
+    grid-column: 5 / span 4;
+    margin-top: 3rem;
+  }
+
+  .look-5 {
+    grid-column: 9 / span 4;
+    margin-top: 6rem;
+  }
+
+  .look-photo {
+    aspect-ratio: 4 / 5;
+  }
+
+  .look-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+    align-items: start;
+  }
+
+  .price-card {
+    height: 100%;
+  }
+
+  .prices-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    margin-top: 1.5rem;
+  }
+
+  .prices-foot .source {
+    margin: 0;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .about-main {
+    grid-column: span 7;
+  }
+
+  .about-main .eyebrow {
+    margin-bottom: 0.85rem;
+  }
+
+  .about-quote {
+    max-width: 34rem;
+    margin: 1.25rem 0 1rem;
+    color: var(--snow);
+  }
+
+  .about-quote p {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: var(--display-weight);
+    font-size: clamp(1.8rem, 3.4vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: var(--display-track);
+    text-wrap: balance;
+  }
+
+  .about-quote cite {
+    display: inline-block;
+    margin-top: 0.7rem;
+    color: var(--snow-muted);
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-style: normal;
+    letter-spacing: 0.02em;
+  }
+
+  .about-rating {
+    max-width: 24rem;
+    margin-top: 1.75rem;
+  }
+
+  .about-photo {
+    grid-column: 8 / span 5;
+    aspect-ratio: 4 / 5;
+  }
+
+  .about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .storefront-photo {
+    margin-top: 1rem;
+    aspect-ratio: 4 / 5;
+  }
+
+  .storefront-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: stretch;
+    }
+
+    .about-main,
+    .about-photo {
+      width: 100%;
+    }
+
+    .about-photo {
+      aspect-ratio: 4 / 3;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .look-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .look-1 {
+      grid-column: 1 / -1;
+    }
+
+    .look-2,
+    .look-3,
+    .look-4,
+    .look-5 {
+      grid-column: auto;
+      margin-top: 0;
+    }
+
+    .look-1 .look-photo {
+      aspect-ratio: 4 / 3;
+    }
+
+    .look-2 .look-photo,
+    .look-3 .look-photo,
+    .look-4 .look-photo,
+    .look-5 .look-photo {
+      aspect-ratio: 1 / 1;
+    }
+
+    .price-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .storefront-photo {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
