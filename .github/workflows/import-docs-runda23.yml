@@ -1,0 +1,29 @@
+name: Importera dokumentation runda 23
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-docs-runda23.yml
+  workflow_dispatch:
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ladda ner och packa upp
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/runda23-docs.tgz "https://pomf2.lain.la/f/ply3u2c0.tgz"
+          echo "edeb89d37d9200af565a44fc9e8e3c568f830e907534435b99f6b4c02c0d8b8a  /tmp/runda23-docs.tgz" | sha256sum -c -
+          tar -xzf /tmp/runda23-docs.tgz
+      - name: Committa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "uppdatera dokumentation runda 23 (enklare hero på mobil)"
+          git push
