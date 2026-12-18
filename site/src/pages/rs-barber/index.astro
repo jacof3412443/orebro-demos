@@ -169,7 +169,7 @@ const gallery = [
           <div class="hero-copy">
             <h1 id="hero-titel">Klippning <span class="red">&</span> skägg</h1>
             <p class="hero-lead">
-              Klippning, skäggtrim och rakning på Jakobsgatan 23B.
+              Skäggtrim och rakning på Jakobsgatan 23B.
             </p>
             <div class="board">
               <h2 class="board-title" id="priser">Priser</h2>
@@ -1242,13 +1242,13 @@ const gallery = [
     }
 
     .hero {
-      padding-block: 1.75rem 2.75rem;
+      padding-block: 1.5rem 2.75rem;
     }
 
     .hero .wrap {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .hero-grid,
@@ -1290,50 +1290,12 @@ const gallery = [
     }
 
     .key-facts {
-      order: 4;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.55rem;
-      margin: 0;
-    }
-
-    .key-facts > div {
-      display: grid;
-      grid-template-columns: 4.25rem minmax(0, 1fr);
-      align-items: baseline;
-      gap: 0.75rem;
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .key-facts > div:nth-child(4) {
       display: none;
     }
 
-    .key-facts dt {
-      font-size: 0.875rem;
-      font-weight: 600;
-      letter-spacing: 0;
-    }
-
-    .key-facts dd {
-      text-wrap: pretty;
-      margin: 0;
-      font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: 0;
-      text-transform: none;
-    }
-
-    .key-facts dd a {
-      font-size: 1rem;
-    }
-
     .board {
-      order: 5;
-      margin: 0;
+      order: 6;
+      margin: 0.5rem 0 0;
       background: transparent;
     }
 
@@ -1376,9 +1338,9 @@ const gallery = [
     }
 
     .hero-photo {
-      order: 6;
+      order: 5;
       max-width: none;
-      margin: 0.25rem 0 0;
+      margin: 0.5rem 0 0;
       border: 0;
     }
 
@@ -1387,9 +1349,7 @@ const gallery = [
     }
 
     .hero-photo figcaption {
-      padding: 0.4rem 0 0;
-      border-top: 0;
-      font-size: 0.875rem;
+      display: none;
     }
 
     .about {

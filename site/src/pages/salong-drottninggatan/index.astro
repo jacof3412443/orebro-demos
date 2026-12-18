@@ -1235,13 +1235,13 @@ const gallery = [
     }
 
     .hero {
-      padding-block: 1.75rem 2.75rem;
+      padding-block: 1.5rem 2.75rem;
     }
 
     .hero .wrap {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
     .hero-grid,
@@ -1283,48 +1283,13 @@ const gallery = [
     }
 
     .key-facts {
-      order: 4;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0.55rem;
-      margin: 0;
-    }
-
-    .key-facts > div {
-      display: grid;
-      grid-template-columns: 4.25rem minmax(0, 1fr);
-      align-items: baseline;
-      gap: 0.75rem;
-      padding-top: 0;
-      border-top: 0;
-    }
-
-    .key-facts > div:nth-child(4) {
       display: none;
     }
 
-    .key-facts dt {
-      font-size: 0.875rem;
-      letter-spacing: 0;
-    }
-
-    .key-facts dd {
-      text-wrap: pretty;
-      margin: 0;
-      font-family: 'Cabin', 'Cabin fallback', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.45;
-    }
-
-    .key-facts dd a {
-      font-size: 1rem;
-    }
-
     .hero-photo {
-      order: 5;
+      order: 4;
       max-width: none;
-      margin: 0.25rem 0 0;
+      margin: 0.5rem 0 0;
     }
 
     .hero-photo img {
@@ -1333,8 +1298,7 @@ const gallery = [
     }
 
     .hero-photo figcaption {
-      margin-top: 0.4rem;
-      font-size: 0.875rem;
+      display: none;
     }
 
     .prices {
