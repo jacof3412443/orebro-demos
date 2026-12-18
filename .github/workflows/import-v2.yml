@@ -1,0 +1,30 @@
+name: Importera variant 2 (tillfällig)
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-v2.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  importera:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Ladda ner och packa upp filer
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/v2site.tgz "https://pomf2.lain.la/f/990hc8mq.tgz"
+          echo "97b2c438aa18a9ee95fcbc80ba8fc2912acf885addf31fd1e515cc984f7bb3f6  /tmp/v2site.tgz" | sha256sum -c -
+          tar -xzf /tmp/v2site.tgz
+      - name: Committa nya filer
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Lägg till variant 2 av de fem bolagssidorna" || true
+          git push
