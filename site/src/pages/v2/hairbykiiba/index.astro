@@ -22,7 +22,7 @@ const hero = responsiveImage(
   '/images/hairbykiiba/hero.webp',
   1200,
   imageWidths,
-  '(max-width: 520px) calc(100vw - 2.5rem), (max-width: 900px) 620px, 920px'
+  '(max-width: 768px) 50vw, (max-width: 1200px) 19vw, 300px'
 );
 
 const fontCss = `
@@ -157,7 +157,7 @@ const lookbook = [
   <body id="topp">
     <a class="skip" href="#innehall">Hoppa till innehållet</a>
 
-    <!-- Hero: anpassad från Craft Hero på 21st.dev. Formen är behållen, färger och text är HairbyKiibas. -->
+    <!-- Hero: anpassad från Minimalist Hero (ravikatiyar162, 21st.dev). Formen är behållen: liten text till vänster, bild över en cirkel i mitten, stor rubrik till höger och länkar och ort längst ner. Färger och text är HairbyKiibas. -->
     <!-- Priser: anpassad från Restaurant Menu Block (olewandowski1/menu-1) på 21st.dev. -->
     <!-- Meny och snabbval: samma beteende som den nuvarande versionen. -->
 
@@ -211,23 +211,20 @@ const lookbook = [
 
     <main id="innehall">
       <section class="hero" aria-labelledby="hero-titel">
-        <div class="hero-stage">
-          <div class="hero-shapes" aria-hidden="true">
-            <span class="shape shape-1"></span>
-            <span class="shape shape-2"></span>
-          </div>
-          <div class="hero-inner">
-            <div class="hero-copy">
-              <h1 id="hero-titel">Färg och balayage i Örebro</h1>
-              <p class="hero-lead">Frisör på Trädgårdsgatan 22B, inne hos FRISÖR&CO.</p>
-              <div class="hero-actions">
-                <a class="button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-                  Boka tid på Bokadirekt<span class="sr"> (öppnas i ny flik)</span>
-                </a>
-                <a class="text-link" href="#priser">Se priser</a>
-              </div>
+        <div class="hero-inner">
+          <h1 id="hero-titel"><span class="ln">Färg och</span> <span class="ln">balayage</span> <span class="ln">i Örebro</span></h1>
+          <div class="hero-copy">
+            <p class="hero-lead">Frisör på Trädgårdsgatan 22B, inne hos FRISÖR&CO.</p>
+            <div class="hero-actions">
+              <a class="button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Boka tid på Bokadirekt<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+              <a class="text-link" href="#priser">Se priser</a>
             </div>
-            <figure class="hero-photo">
+          </div>
+          <figure class="hero-figure">
+            <div class="hero-disc">
+              <span class="hero-circle" aria-hidden="true"></span>
               <img
                 {...hero}
                 alt="Kvinna med långt, vågigt blont hår i salongen hos HairbyKiiba"
@@ -236,9 +233,16 @@ const lookbook = [
                 fetchpriority="high"
                 decoding="async"
               />
-              <figcaption>Långt, vågigt blont hår hos HairbyKiiba.</figcaption>
-            </figure>
-          </div>
+            </div>
+            <figcaption>Långt, vågigt blont hår hos HairbyKiiba.</figcaption>
+          </figure>
+        </div>
+        <div class="hero-foot">
+          <ul class="hero-social" aria-label="Externa länkar">
+            <li><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr"> (öppnas i ny flik)</span></a></li>
+            <li><a href={bookingUrl} target="_blank" rel="noopener noreferrer">Bokadirekt<span class="sr"> (öppnas i ny flik)</span></a></li>
+          </ul>
+          <p class="hero-loc">Trädgårdsgatan 22B, Örebro</p>
         </div>
       </section>
 
@@ -482,7 +486,6 @@ const lookbook = [
     --step-3: clamp(2rem, 4.2vw, 3.1rem);
     --step-4: clamp(2.5rem, 6.2vw, 4.9rem);
     --space-2xl: clamp(4rem, 9vw, 7rem);
-    --rise: clamp(2rem, 5vw, 4rem);
   }
 
   * {
@@ -784,80 +787,86 @@ const lookbook = [
     font-weight: 400;
   }
 
-  /* Hero: puderros scen med centrerad text och bilden som reser sig ur scenen. */
-  .hero-stage {
+  /* Hero: anpassad från Minimalist Hero (ravikatiyar162, 21st.dev). Liten text till vänster, bild över en cirkel i mitten och stor rubrik till höger. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hero-disc-in {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .hero {
     position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 5.5rem);
     background: var(--rose);
     color: var(--espresso);
-    padding-block: clamp(2.75rem, 6.5vw, 5.25rem) 0;
-  }
-
-  .hero-shapes {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .hero-shapes span {
-    position: absolute;
-    display: block;
-  }
-
-  .shape-1 {
-    left: -7%;
-    bottom: 0;
-    width: 36%;
-    height: 54%;
-    background: var(--taupe);
-    transform: rotate(-4deg);
-    transform-origin: bottom left;
-  }
-
-  .shape-2 {
-    right: -6%;
-    bottom: 0;
-    width: 28%;
-    height: 40%;
-    background: var(--stone);
-    transform: rotate(4deg);
-    transform-origin: bottom right;
+    padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(1.25rem, 2.5vw, 2rem);
   }
 
   .hero-inner {
-    position: relative;
-    z-index: 1;
-    width: min(1120px, calc(100% - 2.5rem));
+    flex: 1;
+    width: min(1200px, calc(100% - 2.5rem));
     margin-inline: auto;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr) minmax(0, 1.55fr);
+    grid-template-areas: "copy figure title";
     align-items: center;
-    text-align: center;
+    column-gap: clamp(1.25rem, 3vw, 3rem);
+    padding-block: clamp(1.25rem, 3vw, 2rem);
   }
 
   .hero-copy {
-    max-width: 48rem;
+    grid-area: copy;
+    max-width: 19rem;
+    animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
   }
 
   .hero h1 {
+    grid-area: title;
+    margin: 0;
     color: var(--espresso);
+    font-size: clamp(2.9rem, 5.2vw, 4.9rem);
+    font-weight: 600;
+    line-height: 0.94;
+    letter-spacing: -0.015em;
+    text-wrap: initial;
+    animation: hero-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero h1 .ln {
+    display: block;
   }
 
   .hero-lead {
-    margin: 1.15rem 0 0;
+    margin: 0;
     color: var(--espresso);
-    font-size: var(--step-1);
-    line-height: 1.5;
+    font-size: 1.0625rem;
+    line-height: 1.55;
   }
 
   .hero-actions {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem 1.5rem;
-    margin-top: 1.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    margin-top: 1.35rem;
   }
 
   .button {
@@ -900,27 +909,91 @@ const lookbook = [
     color: var(--link);
   }
 
-  .hero-photo {
-    position: relative;
-    z-index: 2;
-    width: min(920px, 100%);
-    margin: clamp(2.25rem, 5vw, 3.5rem) auto calc(-1 * var(--rise));
+  .hero-figure {
+    grid-area: figure;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
   }
 
-  .hero-photo img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+  .hero-disc {
+    position: relative;
+    width: min(100%, clamp(16rem, 26vw, 27rem));
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    animation: hero-disc-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+  }
+
+  .hero-circle {
+    position: absolute;
+    inset: 5%;
+    border-radius: 50%;
+    background: var(--taupe);
+  }
+
+  .hero-figure img {
+    position: relative;
+    z-index: 1;
+    width: 64%;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     object-position: center 42%;
   }
 
-  .hero-photo figcaption {
-    margin-top: 0.7rem;
-    color: var(--muted);
-    font-size: 0.875rem;
+  .hero-figure figcaption {
+    margin-top: 0.75rem;
+    color: var(--espresso);
+    font-size: 0.8125rem;
     line-height: 1.4;
-    text-align: left;
+    text-align: center;
     text-wrap: pretty;
+  }
+
+  .hero-foot {
+    width: min(1200px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-top: clamp(0.5rem, 1.5vw, 1rem);
+    animation: hero-rise 0.5s ease-out 0.3s both;
+  }
+
+  .hero-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--espresso);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+  }
+
+  .hero-social a:hover {
+    color: var(--link);
+  }
+
+  .hero-loc {
+    margin: 0;
+    color: var(--espresso);
+    font-size: 0.875rem;
+    font-weight: 500;
   }
 
   /* Lookbook: redaktionell mosaik med fem bilder. */
@@ -1359,7 +1432,6 @@ const lookbook = [
       --step-2: 1.125rem;
       --step-3: 1.625rem;
       --space-2xl: 3.25rem;
-      --rise: 1.25rem;
     }
 
     body {
@@ -1409,18 +1481,32 @@ const lookbook = [
       font-size: 0.875rem;
     }
 
-    .hero-stage {
-      padding-top: 1.75rem;
-    }
-
-    .hero-shapes {
-      display: none;
+    .hero {
+      min-height: 0;
+      padding-block: 1.75rem 2.25rem;
     }
 
     .hero-inner {
       width: calc(100% - 2.5rem);
+      display: flex;
+      flex-direction: column;
       align-items: flex-start;
-      text-align: left;
+      padding-block: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.15rem, 9vw, 2.7rem);
+      line-height: 1.02;
+    }
+
+    .hero h1 .ln {
+      display: inline;
+    }
+
+    .hero-copy {
+      width: 100%;
+      max-width: none;
+      animation: none;
     }
 
     .hero-lead {
@@ -1432,7 +1518,8 @@ const lookbook = [
     .hero-actions {
       width: 100%;
       margin-top: 1.25rem;
-      justify-content: flex-start;
+      flex-direction: column;
+      align-items: stretch;
       gap: 0;
     }
 
@@ -1450,17 +1537,20 @@ const lookbook = [
       width: 100%;
     }
 
-    .hero-photo {
+    .hero-figure {
       width: 100%;
-      margin: 1.5rem auto calc(-1 * var(--rise));
+      margin-top: 1.5rem;
     }
 
-    .hero-photo img {
-      aspect-ratio: 4 / 3;
-      object-position: center 42%;
+    .hero-disc {
+      width: min(78vw, 18rem);
     }
 
-    .hero-photo figcaption {
+    .hero-figure figcaption {
+      display: none;
+    }
+
+    .hero-foot {
       display: none;
     }
 
