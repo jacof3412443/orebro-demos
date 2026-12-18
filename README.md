@@ -30,7 +30,7 @@ Variant 2 är en ny layoutidé för varje bolag, med samma fakta, priser, öppet
 
 Exakt två komponenter från 21st.dev är använda:
 
-- **Craft Hero** (site section från 21st.dev community sites, `www.craft.do/01-section`) till hero-sektionen: en färgad scen med centrerad rubrik och knapp, en bild som reser sig ur scenen med negativ marginal och dekorativa block i hörnen (dolda på mobil).
+- **Minimalist Hero** av ravikatiyar162 (https://21st.dev/@ravikatiyar162/components/minimalist-hero, id 4582) till hero-sektionen: liten ingress och knapp till vänster, bilden centrerad över en stor cirkel i mitten, en stor rubrik i staplade rader till höger och en nederrad med sociala länkar till vänster och ort till höger. Desktop har tre kolumner och full skärmhöjd; på mobil är hero ren med rubrik, en mening, en knapp och bild. Entrén är en mjuk CSS-animation som stängs av vid `prefers-reduced-motion`.
 - **Restaurant Menu Block** (`olewandowski1/menu-1`, id 27052) till priser: tvåspaltiga grupper med prickade linjer hos HairbyKiiba, prisbricka med "30 min" och prickade linjer hos RS Barber och tvåspaltig lista hos Salong Drottninggatan. Kafé Karsbjer och Bai Cha har inga priser och använder bara hero-komponenten.
 
 Formen är återanvänd med varje bolags egna färger, typsnitt och text. Inga andra komponenter är hämtade eller använda. Varje sida är fortfarande fristående med egen HTML och egen CSS i samma fil. På mobil har varje sida en ren hero med rubrik, kort mening, en knapp och bild.

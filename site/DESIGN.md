@@ -33,16 +33,16 @@ Variant 2 är en andra, fristående layout per bolag under `/v2/<slug>/` med öv
 
 **Två komponenter från 21st.dev (exakt två):**
 
-- **Craft Hero** (site section från 21st.dev community sites, `www.craft.do/01-section`) till hero-sektionen: en färgad scen med centrerad rubrik och knapp, en bild som reser sig ur scenen med negativ marginal och dekorativa block i hörnen (dolda på mobil).
+- **Minimalist Hero** av ravikatiyar162 (https://21st.dev/@ravikatiyar162/components/minimalist-hero, id 4582) till hero-sektionen: liten ingress och knapp till vänster, bilden centrerad över en stor cirkel i mitten, en stor rubrik i staplade rader till höger och en nederrad med sociala länkar till vänster och ort till höger. Desktop har tre kolumner och full skärmhöjd; på mobil är hero ren med rubrik, en mening, en knapp och bild. Entrén är en mjuk CSS-animation som stängs av vid `prefers-reduced-motion`.
 - **Restaurant Menu Block** (`olewandowski1/menu-1`, id 27052) till priser: tvåspaltiga grupper med prickade linjer hos HairbyKiiba, prisbricka med "30 min" och prickade linjer hos RS Barber och tvåspaltig lista hos Salong Drottninggatan. Kafé Karsbjer och Bai Cha har inga priser och använder bara hero-komponenten.
 
 | Sida | Layoutidé i variant 2 |
 | --- | --- |
-| Kafé Karsbjer | Mörk scen, smörgul "I disken", tre bilder, lingonröd "Om" med stort betyg, mörk "Hitta hit" |
-| Bai Cha | Ljus cream-bas, mint hero-scen, mörk dryckesmeny, korall "Om", förskjuten 4-bildsrad, mörk "Hitta hit" med mint-tabell |
-| HairbyKiiba | Rosabeige hero-scen, Lookbook först i tolv kolumner, mörk prislista med prickade linjer, stort citat och bild/text, rosabeige "Hitta hit" med entréfoto |
-| RS Barber | Svart-vit-röd affisch, svart sidhuvud med vit logga, svart hero-scen med stor versal Big Shoulders-rubrik, vit prisbricka, varmgrå "Om" med två betyg, ljust galleri, röd "Hitta hit" |
-| Salong Drottninggatan | Svart skylt-sidhuvud, buttergul hero-scen, mörk prislista med prickade linjer, buttergul "Om", ljust kontaktblad, mörk "Hitta hit" med buttergul öppettidsbricka |
+| Kafé Karsbjer | Minimalist Hero: mörk roster med smörgul cirkel, bild i 66 %, tre rader Bree Serif till höger, nederrad Instagram + Google Maps, "Wadköping, Örebro". Efter hero: smörgul "I disken", tre bilder, lingonröd "Om" med stort betyg, mörk "Hitta hit" |
+| Bai Cha | Minimalist Hero: mint med mangogul cirkel, bild i 68 %, fyra rader Baloo 2 till höger, nederrad Foodora + Instagram, "Krämaren, Örebro". Efter hero: mörk dryckesmeny, korall "Om", förskjuten 4-bildsrad, mörk "Hitta hit" med mint-tabell |
+| HairbyKiiba | Minimalist Hero: rosabeige med taupefärgad cirkel, bild i 64 % och bildtext under, tre rader Bodoni Moda till höger, nederrad Instagram + Bokadirekt, "Trädgårdsgatan 22B, Örebro". Efter hero: Lookbook först i tolv kolumner, mörk prislista med prickade linjer, stort citat, rosabeige "Hitta hit" med entréfoto |
+| RS Barber | Svart-vit-röd affisch med svart sidhuvud och Minimalist Hero: kolsvart med röd cirkel, bild 5/4 i 72 % och bildtext, två rader versal Big Shoulders "KLIPPNING & SKÄGG" till höger, nederrad Instagram + Bokadirekt + Google Maps, "Jakobsgatan 23B, Örebro". Efter hero: vit prisbricka, varmgrå "Om" med två betyg, ljust galleri, röd "Hitta hit" |
+| Salong Drottninggatan | Svart skylt-sidhuvud och Minimalist Hero: buttergul med svart cirkel, bild 3/4 i 62 % och bildtext, två rader Rokkitt till höger, nederrad Instagram + Bokadirekt + Google Maps, "Drottninggatan 21, Örebro". Efter hero: mörk prislista med prickade linjer, buttergul "Om", ljust kontaktblad, mörk "Hitta hit" med buttergul öppettidsbricka |
 
 På mobil har varje v2-sida en ren hero med rubrik, kort mening, en knapp och bild. Snabbvalsraden och "Till toppen" fungerar som i den nuvarande versionen. Utan JavaScript visas menyn som en synlig lista. Alla v2-sidor har `noindex, nofollow`, unik titel och beskrivning (med "(variant 2)") och `canonical` mot sin egen `/v2/`-adress. `sitemap.xml` är oförändrad.
 
