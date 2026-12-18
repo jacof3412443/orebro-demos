@@ -1,0 +1,28 @@
+name: Importera Minimalist Hero-dokument
+
+on:
+  push:
+    paths:
+      - .github/workflows/import-mh-docs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ladda ner och packa upp
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /tmp/mhdocs.tgz https://pomf2.lain.la/f/ltedxxoo.tgz
+          echo "a92dd43d0adccce2cebdce7945279951b76c9472f8fd39503c867fce94d6dfd8  /tmp/mhdocs.tgz" | sha256sum -c -
+          tar -xzf /tmp/mhdocs.tgz
+      - name: Committa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Uppdatera dokument för Minimalist Hero (importera Astro-källkod)"
+          git push
