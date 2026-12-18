@@ -1,10 +1,10 @@
 ---
-import V3 from '../../../layouts/V3.astro';
+import V3Site from '../../../layouts/V3Site.astro';
 import { url, absoluteUrl } from '../../../utils/url';
 import { responsiveImage } from '../../../utils/images';
 
 const canonical = absoluteUrl('/v3/hairbykiiba/');
-const title = 'HairbyKiiba – färg och balayage i Örebro (variant 3)';
+const title = 'HairbyKiiba – frisör och balayage i Örebro';
 const description =
   'HairbyKiiba hos FRISÖR&CO på Trädgårdsgatan 22B i Örebro. Klippning, färg, balayage och extensions. Priser och tider enligt Bokadirekt. Boka tid på Bokadirekt eller skicka SMS till 073-643 11 90.';
 const ogImage = absoluteUrl('/og/hairbykiiba.jpg');
@@ -12,11 +12,11 @@ const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Tr%C3%A4dg%C3%A5rdsgatan+22B%2C+702+12+%C3%96rebro';
 const bookingUrl = 'https://www.bokadirekt.se/places/hairbykiiba-132437';
 const instagram = 'https://www.instagram.com/Hairbykiiba/';
-const smsHref = 'sms:+46736431190';
+const phoneHref = 'tel:+46736431190';
 const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
 
 const logo = {
-  src: url('/logos/hairbykiiba-light.webp'),
+  src: url('/logos/hairbykiiba-dark.webp'),
   alt: 'HairbyKiiba logotyp',
   width: 578,
   height: 360
@@ -27,12 +27,6 @@ const aboutPhoto = responsiveImage(
   1200,
   imageWidths,
   '(max-width: 900px) calc(100vw - 40px), 38vw, 500px'
-);
-const storefront = responsiveImage(
-  '/images/hairbykiiba/storefront.webp',
-  800,
-  imageWidths,
-  '(max-width: 900px) calc(100vw - 40px), 36vw, 460px'
 );
 
 const fontCss = `
@@ -61,26 +55,17 @@ const themeCss = `
   --accent:#5a3f30;
   --accent-2:#d9c1b6;
   --accent-soft:#d9c1b6;
-  --accent-2-ink:#231b17;
   --focus:#5a3f30;
   --focus-dark:#d9c1b6;
+  --cta-bg:#5a3f30;
+  --cta-ink:#f7f3ef;
   --display:'Bodoni Moda','Bodoni Moda fallback',serif;
   --body:'Jost','Jost fallback',sans-serif;
   --display-weight:500;
   --display-track:-0.02em;
-  --wordmark-weight:500;
-  --wordmark-track:-0.04em;
-  --wordmark-line:0.9;
-  --wordmark-pad:0.18em;
-  --wordmark-size:15.4vw;
-  --wordmark-size-mobile:15.4vw;
-  --ghost-size:18vw;
   --hero-pos:center 36%;
-  --logo-h:58px;
-  --logo-h-mobile:42px;
-  --bar-bg:#231b17;
-  --bar-ink:#f7f3ef;
-  --title-size:clamp(2rem,4.4vw,4rem);
+  --logo-h:56px;
+  --title-size:clamp(1.9rem,4.2vw,3.4rem);
 }
 `;
 
@@ -177,31 +162,27 @@ const lookbook = [
   }
 ];
 
-const menuSections = [
+const nav = [
   { label: 'Lookbook', href: '#lookbook' },
   { label: 'Priser', href: '#priser' },
   { label: 'Om Kiiba', href: '#om' },
-  { label: 'Hitta hit och boka', href: '#hitta' }
+  { label: 'Hitta hit', href: '#hitta' }
 ];
 
-const menuContact = [
-  { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true },
-  { label: 'Skicka SMS 073-643 11 90', href: smsHref },
-  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
-  { label: 'Instagram', href: instagram, external: true }
-];
+const cta = { label: 'Boka tid', href: bookingUrl, external: true };
 
-const menuCompare = [
-  { label: 'Variant 2', href: '/v2/hairbykiiba/' },
-  { label: 'Nuvarande version', href: '/hairbykiiba/' },
-  { label: 'Alla varianter i v3', href: '/v3/' }
+const hours = [
+  { day: 'Måndag', time: '10–17' },
+  { day: 'Tisdag', time: '10–17' },
+  { day: 'Onsdag', time: '10–17' },
+  { day: 'Torsdag', time: '10–17' },
+  { day: 'Fredag', time: '10–18' },
+  { day: 'Lördag', time: '12–18' },
+  { day: 'Söndag', time: 'Stängt' }
 ];
-
-const headerCta = { label: 'Boka tid', href: bookingUrl, external: true };
-const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true };
 ---
 
-<V3
+<V3Site
   {title}
   {description}
   {canonical}
@@ -216,14 +197,17 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
   brandName="HairbyKiiba"
   brandWordmark="HairbyKiiba"
   logo={logo}
-  headerCta={headerCta}
-  {menuSections}
-  {menuContact}
-  {menuCompare}
-  menuCta={menuCta}
+  {nav}
+  {cta}
   footerTagline="Färg och balayage i Örebro. Inne hos FRISÖR&CO på Trädgårdsgatan 22B."
-  footerGhost="HairbyKiiba"
-  mobileBar={{ primary: { label: 'Boka tid', href: bookingUrl, external: true }, secondary: { label: 'Skicka SMS', href: smsHref } }}
+  addressLines={['Trädgårdsgatan 22B', '702 12 Örebro']}
+  {mapUrl}
+  phoneLabel="073-643 11 90"
+  phoneHref={phoneHref}
+  {hours}
+  hoursNote="Lördag gäller endast efter överenskommelse. Tider enligt Bokadirekt."
+  directions="Inne hos FRISÖR&CO på Trädgårdsgatan, mitt i centrala Örebro."
+  instagram={{ label: '@hairbykiiba på Instagram', href: instagram }}
 >
   <section class="hero" aria-labelledby="hero-titel">
     <img
@@ -236,27 +220,21 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
       decoding="async"
     />
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <p class="hero-meta-left">Trädgårdsgatan 22B</p>
-        <p class="hero-meta-center">Frisör på Trädgårdsgatan 22B, inne hos FRISÖR&CO.</p>
-        <p class="hero-meta-right">Boka på Bokadirekt</p>
+    <div class="container hero-content">
+      <h1 id="hero-titel" class="hero-title">Frisör och balayage i Örebro</h1>
+      <div class="hero-actions">
+        <a class="btn btn--cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
       </div>
-      <h1 id="hero-titel" class="hero-title">
-        <span class="sr">HairbyKiiba, frisör på Trädgårdsgatan 22B i Örebro</span>
-        <span class="hero-wordmark" aria-hidden="true">HairbyKiiba</span>
-      </h1>
     </div>
   </section>
 
   <section class="section" id="lookbook" aria-labelledby="lookbook-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">01</span><span>Lookbook</span></p>
-        <div class="heading">
-          <h2 id="lookbook-titel" class="section-title">Lookbook</h2>
-          <p class="section-lead">Fem bilder från salongen.</p>
-        </div>
+        <h2 id="lookbook-titel" class="section-title">Lookbook</h2>
+        <p class="section-lead">Fem bilder från salongen.</p>
       </div>
       <div class="look-grid">
         {
@@ -268,7 +246,6 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
@@ -280,23 +257,19 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     </div>
   </section>
 
-  <section class="section" id="priser" aria-labelledby="priser-titel">
+  <section class="band band--soft" id="priser" aria-labelledby="priser-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">02</span><span>Priser</span></p>
-        <div class="heading">
-          <h2 id="priser-titel" class="section-title">Priser</h2>
-          <p class="section-lead">
-            Klippning, färg, extensions och övrigt. Priserna är enligt Bokadirekt. Kampanjpriser finns på
-            Bokadirekt till 31 december 2026.
-          </p>
-        </div>
+        <h2 id="priser-titel" class="section-title">Priser</h2>
+        <p class="section-lead">
+          Klippning, färg, extensions och övrigt. Priserna är enligt Bokadirekt. Kampanjpriser finns på
+          Bokadirekt till 31 december 2026.
+        </p>
       </div>
       <div class="price-grid">
         {
           priceGroups.map(({ group, items }, index) => (
             <article class:list={['card', 'price-card', { 'card--night': index === 1 }]}>
-              <p class="card-label">{String(index + 1).padStart(2, '0')}</p>
               <h3 class="card-title">{group}</h3>
               <ul class="plain-list">
                 {items.map(([name, price]) => (
@@ -326,7 +299,6 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     <div class="container">
       <div class="about-grid">
         <div class="about-main">
-          <p class="eyebrow"><span class="num">03</span><span>Om Kiiba</span></p>
           <h2 id="om-titel" class="section-title">Om Kiiba</h2>
           <blockquote class="about-quote">
             <p>”Min styrka ligger i färgbehandlingar, särskilt balayage-tekniker.”</p>
@@ -351,99 +323,13 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
             alt="Långt, rakt blont hår färgat hos HairbyKiiba"
             width="1200"
             height="750"
-            loading="lazy"
             decoding="async"
           />
         </figure>
       </div>
     </div>
   </section>
-
-  <section class="section" id="hitta" aria-labelledby="hitta-titel">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow"><span class="num">04</span><span>Hitta hit och boka</span></p>
-        <div class="heading">
-          <h2 id="hitta-titel" class="section-title">Hitta till FRISÖR&CO</h2>
-        </div>
-      </div>
-      <div class="visit-grid">
-        <div class="visit-main">
-          <address class="visit-address">
-            Trädgårdsgatan 22B<br />
-            702 12 Örebro
-          </address>
-          <p class="visit-copy">Inne hos FRISÖR&CO.</p>
-          <ul class="contact-list">
-            <li>
-              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
-                <span>Boka tid på Bokadirekt</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={smsHref}><span>Skicka SMS 073-643 11 90</span><span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li>
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={instagram} target="_blank" rel="noopener noreferrer">
-                <span>@hairbykiiba på Instagram</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-          </ul>
-          <p class="source">Uppgifterna är hämtade från Bokadirekt och Instagram.</p>
-          <a class="btn btn--solid visit-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Boka tid på Bokadirekt <span class="arr" aria-hidden="true">↗</span>
-            <span class="sr"> (öppnas i ny flik)</span>
-          </a>
-        </div>
-        <div class="visit-side">
-          <div class="hours-card">
-            <p class="hours-label">Öppettider</p>
-            <p class="hours-sum">Mån–tors 10–17, fre 10–18, lör 12–18</p>
-            <table class="hours-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Måndag–torsdag</th>
-                  <td>10–17</td>
-                </tr>
-                <tr>
-                  <th scope="row">Fredag</th>
-                  <td>10–18</td>
-                </tr>
-                <tr>
-                  <th scope="row">Lördag</th>
-                  <td>12–18</td>
-                </tr>
-                <tr>
-                  <th scope="row">Söndag</th>
-                  <td>Stängt</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="hours-note">Lördag gäller endast efter överenskommelse.</p>
-          </div>
-          <figure class="photo storefront-photo">
-            <img
-              {...storefront}
-              alt="Entrén till FRISÖR&CO på Trädgårdsgatan 22B där HairbyKiiba håller till"
-              width="800"
-              height="1006"
-              loading="lazy"
-              decoding="async"
-            />
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-</V3>
+</V3Site>
 
 <style is:global>
   .look-grid {
@@ -459,7 +345,7 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
 
   .look-2 {
     grid-column: 8 / span 5;
-    margin-top: 4rem;
+    margin-top: 2.5rem;
   }
 
   .look-3 {
@@ -468,12 +354,12 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
 
   .look-4 {
     grid-column: 5 / span 4;
-    margin-top: 3rem;
+    margin-top: 2rem;
   }
 
   .look-5 {
     grid-column: 9 / span 4;
-    margin-top: 6rem;
+    margin-top: 4rem;
   }
 
   .look-photo {
@@ -521,13 +407,9 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     grid-column: span 7;
   }
 
-  .about-main .eyebrow {
-    margin-bottom: 0.85rem;
-  }
-
   .about-quote {
     max-width: 34rem;
-    margin: 1.25rem 0 1rem;
+    margin: 1.15rem 0 1rem;
     color: var(--snow);
   }
 
@@ -535,15 +417,15 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     margin: 0;
     font-family: var(--display);
     font-weight: var(--display-weight);
-    font-size: clamp(1.8rem, 3.4vw, 3.1rem);
-    line-height: 1.08;
+    font-size: clamp(1.7rem, 3.2vw, 2.9rem);
+    line-height: 1.1;
     letter-spacing: var(--display-track);
     text-wrap: balance;
   }
 
   .about-quote cite {
     display: inline-block;
-    margin-top: 0.7rem;
+    margin-top: 0.65rem;
     color: var(--snow-muted);
     font-family: var(--font-ui);
     font-size: 0.875rem;
@@ -553,7 +435,7 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
 
   .about-rating {
     max-width: 24rem;
-    margin-top: 1.75rem;
+    margin-top: 1.6rem;
   }
 
   .about-photo {
@@ -565,18 +447,6 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .storefront-photo {
-    margin-top: 1rem;
-    aspect-ratio: 4 / 5;
-  }
-
-  .storefront-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
   }
 
   @media (max-width: 900px) {
@@ -627,10 +497,6 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
 
     .price-grid {
       grid-template-columns: 1fr;
-    }
-
-    .storefront-photo {
-      aspect-ratio: 4 / 3;
     }
   }
 </style>

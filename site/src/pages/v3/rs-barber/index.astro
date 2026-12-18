@@ -1,10 +1,10 @@
 ---
-import V3 from '../../../layouts/V3.astro';
+import V3Site from '../../../layouts/V3Site.astro';
 import { url, absoluteUrl } from '../../../utils/url';
 import { responsiveImage } from '../../../utils/images';
 
 const canonical = absoluteUrl('/v3/rs-barber/');
-const title = 'RS Barber – klippning och skägg på Jakobsgatan 23B (variant 3)';
+const title = 'RS Barber – barbershop på Jakobsgatan 23B, Örebro';
 const description =
   'RS Barber på Jakobsgatan 23B i Örebro. Klippning 250 kr, klippning med skägg 300 kr. Öppet alla dagar 10–20. Boka tid på Bokadirekt eller ring 070-047 62 36.';
 const ogImage = absoluteUrl('/og/rs-barber.jpg');
@@ -15,12 +15,6 @@ const instagram = 'https://www.instagram.com/rsbarber.1/';
 const phoneHref = 'tel:+46700476236';
 const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
 
-const logo = {
-  ...responsiveImage('/logos/rs-barber-light.webp', 236, [80, 120, 180], '(max-width: 520px) 28px, 33px'),
-  alt: 'RS Barber logotyp',
-  width: 236,
-  height: 420
-};
 const hero = responsiveImage('/images/rsbarber/hero.webp', 1200, imageWidths, '100vw');
 const aboutPhoto = responsiveImage(
   '/images/rsbarber/about.webp',
@@ -55,27 +49,19 @@ const themeCss = `
   --accent:#b83a24;
   --accent-2:#ffa690;
   --accent-soft:#2f2a25;
-  --accent-2-ink:#1c1815;
   --focus:#b83a24;
   --focus-dark:#ffa690;
+  --cta-bg:#b83a24;
+  --cta-ink:#f7f3eb;
   --display:'Big Shoulders Display','Big Shoulders Display fallback',sans-serif;
   --body:'IBM Plex Sans','IBM Plex Sans fallback',sans-serif;
   --display-weight:800;
   --display-track:-0.015em;
-  --wordmark-weight:900;
-  --wordmark-track:-0.02em;
-  --wordmark-line:0.8;
-  --wordmark-pad:0.02em;
-  --wordmark-case:uppercase;
-  --wordmark-size:21.8vw;
-  --wordmark-size-mobile:21.5vw;
-  --ghost-size:21vw;
+  --brand-case:uppercase;
+  --brand-track:0.01em;
+  --brand-size:clamp(1.6rem,2.6vw,2.1rem);
   --hero-pos:center 48%;
-  --logo-h:52px;
-  --logo-h-mobile:44px;
-  --bar-bg:#b83a24;
-  --bar-ink:#f7f3eb;
-  --title-size:clamp(2.2rem,5vw,4.6rem);
+  --title-size:clamp(2.1rem,4.6vw,3.8rem);
 }
 `;
 
@@ -99,8 +85,8 @@ const jsonLd = {
 };
 
 const prices = [
-  { num: '01', name: 'Klippning', detail: '30 min', price: '250 kr', featured: false },
-  { num: '02', name: 'Klippning + skägg', detail: '30 min', price: '300 kr', featured: true }
+  { name: 'Klippning', detail: '30 min', price: '250 kr', featured: false },
+  { name: 'Klippning + skägg', detail: '30 min', price: '300 kr', featured: true }
 ];
 
 const gallery = [
@@ -141,31 +127,27 @@ const gallery = [
   }
 ];
 
-const menuSections = [
+const nav = [
   { label: 'Priser', href: '#priser' },
   { label: 'Om RS Barber', href: '#om' },
-  { label: 'Från stolen', href: '#stolen' },
-  { label: 'Hitta hit och boka', href: '#hitta' }
+  { label: 'Galleri', href: '#galleri' },
+  { label: 'Hitta hit', href: '#hitta' }
 ];
 
-const menuContact = [
-  { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true },
-  { label: 'Ring 070-047 62 36', href: phoneHref },
-  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
-  { label: 'Instagram', href: instagram, external: true }
-];
+const cta = { label: 'Boka tid', href: bookingUrl, external: true };
 
-const menuCompare = [
-  { label: 'Variant 2', href: '/v2/rs-barber/' },
-  { label: 'Nuvarande version', href: '/rs-barber/' },
-  { label: 'Alla varianter i v3', href: '/v3/' }
+const hours = [
+  { day: 'Måndag', time: '10–20' },
+  { day: 'Tisdag', time: '10–20' },
+  { day: 'Onsdag', time: '10–20' },
+  { day: 'Torsdag', time: '10–20' },
+  { day: 'Fredag', time: '10–20' },
+  { day: 'Lördag', time: '10–20' },
+  { day: 'Söndag', time: '10–20' }
 ];
-
-const headerCta = { label: 'Boka tid', href: bookingUrl, external: true };
-const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true };
 ---
 
-<V3
+<V3Site
   {title}
   {description}
   {canonical}
@@ -179,15 +161,17 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
   preloadImage={hero}
   brandName="RS Barber"
   brandWordmark="RS Barber"
-  logo={logo}
-  headerCta={headerCta}
-  {menuSections}
-  {menuContact}
-  {menuCompare}
-  menuCta={menuCta}
+  {nav}
+  {cta}
   footerTagline="Klippning och skägg på Jakobsgatan 23B i Örebro. Öppet alla dagar 10–20."
-  footerGhost="RS Barber"
-  mobileBar={{ primary: { label: 'Boka tid', href: bookingUrl, external: true }, secondary: { label: 'Ring', href: phoneHref } }}
+  addressLines={['Jakobsgatan 23B', '703 54 Örebro']}
+  {mapUrl}
+  phoneLabel="Ring 070-047 62 36"
+  {phoneHref}
+  {hours}
+  hoursNote="Enligt Bokadirekt."
+  directions="Parkeringsplatser finns på Jakobsgatan 23 A–B."
+  instagram={{ label: '@rsbarber.1 på Instagram', href: instagram }}
 >
   <section class="hero" aria-labelledby="hero-titel">
     <img
@@ -200,46 +184,38 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
       decoding="async"
     />
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <p class="hero-meta-left">Jakobsgatan 23B</p>
-        <p class="hero-meta-center">Skäggtrim och rakning på Jakobsgatan 23B.</p>
-        <p class="hero-meta-right">Alla dagar 10–20</p>
+    <div class="container hero-content">
+      <h1 id="hero-titel" class="hero-title">Barbershop på Jakobsgatan i Örebro</h1>
+      <div class="hero-actions">
+        <a class="btn btn--cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
       </div>
-      <h1 id="hero-titel" class="hero-title">
-        <span class="sr">RS Barber, barbershop på Jakobsgatan 23B i Örebro</span>
-        <span class="hero-wordmark" aria-hidden="true">RS Barber</span>
-      </h1>
     </div>
   </section>
 
   <section class="section" id="priser" aria-labelledby="priser-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">01</span><span>Priser</span></p>
-        <div class="heading">
-          <h2 id="priser-titel" class="section-title">Priser</h2>
-          <p class="section-lead">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
-        </div>
+        <h2 id="priser-titel" class="section-title">Priser</h2>
+        <p class="section-lead">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
       </div>
       <div class="rs-price-grid">
         {
           prices.map((item) => (
             <article class:list={['card', 'rs-price-card', { 'card--night': item.featured }]}>
               <div class="rs-price-top">
-                <p class="card-label">{item.num}</p>
+                <h3 class="card-title">{item.name}</h3>
                 <span class:list={['rs-price-detail', { 'is-night': item.featured }]}>{item.detail}</span>
               </div>
-              <h3 class="card-title">{item.name}</h3>
               <p class="rs-price-big">{item.price}</p>
             </article>
           ))
         }
       </div>
       <div class="rs-price-foot">
-        <a class="btn btn--solid" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-          Boka tid på Bokadirekt <span class="arr" aria-hidden="true">↗</span>
-          <span class="sr"> (öppnas i ny flik)</span>
+        <a class="btn btn--cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
         </a>
       </div>
     </div>
@@ -249,10 +225,9 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     <div class="container">
       <div class="about-grid">
         <div class="about-main">
-          <p class="eyebrow"><span class="num">02</span><span>Om RS Barber</span></p>
           <h2 id="om-titel" class="section-title">Om RS Barber</h2>
           <p class="section-lead">Över sex års erfarenhet i branschen.</p>
-          <p class="visit-copy rs-about-copy">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
+          <p class="rs-about-copy">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
           <div class="rating-grid ratings">
             <div class="rating">
               <span class="rating-num">5,0</span>
@@ -280,7 +255,6 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
             alt="RS Barbers logotyp på mörk botten med tunna mässingsränder"
             width="900"
             height="1125"
-            loading="lazy"
             decoding="async"
           />
         </figure>
@@ -288,14 +262,11 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     </div>
   </section>
 
-  <section class="band band--night" id="stolen" aria-labelledby="stolen-titel">
+  <section class="band band--night" id="galleri" aria-labelledby="galleri-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">03</span><span>Från stolen</span></p>
-        <div class="heading">
-          <h2 id="stolen-titel" class="section-title">Från stolen</h2>
-          <p class="section-lead">Klippningar och interiör från salongen.</p>
-        </div>
+        <h2 id="galleri-titel" class="section-title">Från stolen</h2>
+        <p class="section-lead">Klippningar och interiör från salongen.</p>
       </div>
       <div class="rs-gallery-grid">
         {
@@ -306,7 +277,6 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                loading="lazy"
                 decoding="async"
               />
             </figure>
@@ -315,63 +285,7 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
       </div>
     </div>
   </section>
-
-  <section class="section" id="hitta" aria-labelledby="hitta-titel">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow"><span class="num">04</span><span>Hitta hit och boka</span></p>
-        <div class="heading">
-          <h2 id="hitta-titel" class="section-title">Hitta till Jakobsgatan</h2>
-        </div>
-      </div>
-      <div class="visit-grid">
-        <div class="visit-main">
-          <address class="visit-address">
-            Jakobsgatan 23B<br />
-            703 54 Örebro
-          </address>
-          <ul class="contact-list">
-            <li>
-              <a href={phoneHref}><span>Telefon 070-047 62 36</span><span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li>
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={instagram} target="_blank" rel="noopener noreferrer">
-                <span>@rsbarber.1 på Instagram</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-          </ul>
-          <p class="source">Uppgifterna är hämtade från Bokadirekt, Google Maps och Instagram.</p>
-          <a class="btn btn--solid visit-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Boka på Bokadirekt <span class="arr" aria-hidden="true">↗</span>
-            <span class="sr"> (öppnas i ny flik)</span>
-          </a>
-        </div>
-        <div class="visit-side">
-          <div class="hours-card">
-            <p class="hours-label">Öppettider</p>
-            <p class="hours-sum">Alla dagar 10–20</p>
-            <table class="hours-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Alla dagar</th>
-                  <td>10–20</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="hours-note">Enligt Bokadirekt.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</V3>
+</V3Site>
 
 <style is:global>
   .rs-price-grid {
@@ -384,21 +298,23 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
   .rs-price-card {
     display: flex;
     flex-direction: column;
-    min-height: 15rem;
+    min-height: 14rem;
   }
 
   .rs-price-top {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 1rem;
   }
 
-  .rs-price-top .card-label {
-    margin: 0;
+  .rs-price-top .card-title {
+    font-size: clamp(1.7rem, 3vw, 2.6rem);
+    line-height: 1;
   }
 
   .rs-price-detail {
+    flex: none;
     padding: 0.3rem 0.7rem;
     border: 1px solid var(--line-strong);
     border-radius: 999px;
@@ -414,19 +330,13 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     color: var(--snow);
   }
 
-  .rs-price-card .card-title {
-    margin-top: 1.5rem;
-    font-size: clamp(2rem, 3.4vw, 3rem);
-    line-height: 0.98;
-  }
-
   .rs-price-big {
     margin: auto 0 0;
     padding-top: 1.5rem;
     color: var(--ink);
     font-family: var(--display);
     font-weight: 900;
-    font-size: clamp(3.4rem, 7vw, 6.2rem);
+    font-size: clamp(3.2rem, 6.5vw, 5.8rem);
     line-height: 0.85;
     letter-spacing: var(--display-track);
     font-variant-numeric: tabular-nums;
@@ -451,25 +361,24 @@ const menuCta = { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: 
     grid-column: span 7;
   }
 
-  .about-main .eyebrow {
-    margin-bottom: 0.85rem;
-  }
-
   .rs-about-copy {
-    margin-top: 0.75rem;
+    margin: 0.75rem 0 0;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 
   .ratings {
     --rating-cols: 2;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
 
   .about-photo {
     grid-column: 8 / span 5;
-    aspect-ratio: 4 / 5;
-    max-width: 24rem;
-    justify-self: end;
     width: 100%;
+    max-width: 24rem;
+    aspect-ratio: 4 / 5;
+    justify-self: end;
   }
 
   .about-photo img {

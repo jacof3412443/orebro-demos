@@ -1,27 +1,21 @@
 ---
-import V3 from '../../../layouts/V3.astro';
+import V3Site from '../../../layouts/V3Site.astro';
 import { url, absoluteUrl } from '../../../utils/url';
 import { responsiveImage } from '../../../utils/images';
 
 const canonical = absoluteUrl('/v3/salong-drottninggatan/');
-const title = 'Salong Drottninggatan – barbershop på Drottninggatan 21 (variant 3)';
+const title = 'Salong Drottninggatan – barbershop på Drottninggatan 21, Örebro';
 const description =
   'Salong Drottninggatan på Drottninggatan 21 i Örebro. Herrklippning, skinfade och skäggtrim. Tio tjänster med priser enligt Bokadirekt. Öppet mån–fre 10–18, lör 10–16. Ring 019-611 00 66.';
 const ogImage = absoluteUrl('/og/salong-drottninggatan.jpg');
 const mapUrl =
   'https://www.google.com/maps/search/?api=1&query=Drottninggatan+21%2C+702+10+%C3%96rebro';
 const bookingUrl =
-  'https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295';
+  'https://www.bokadirekt.se/places/salongdrottninggatan-barbershop-55295';
 const instagram = 'https://www.instagram.com/salong_drottninggatan/';
 const phoneHref = 'tel:+46196110066';
 const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
 
-const logo = {
-  ...responsiveImage('/logos/salong-skylt.webp', 575, [240, 320, 480], '(max-width: 520px) 140px, 180px'),
-  alt: 'Salong Drottninggatan Barbershop, butiksskylt',
-  width: 575,
-  height: 175
-};
 const hero = responsiveImage('/images/salongdrottninggatan/hero.webp', 886, imageWidths, '100vw');
 
 const fontCss = `
@@ -50,28 +44,16 @@ const themeCss = `
   --accent:#171614;
   --accent-2:#e3d3a3;
   --accent-soft:#e3d3a3;
-  --accent-2-ink:#171614;
   --focus:#171614;
   --focus-dark:#e3d3a3;
+  --cta-bg:#e3d3a3;
+  --cta-ink:#171614;
   --display:'Rokkitt','Rokkitt fallback',serif;
   --body:'Cabin','Cabin fallback',sans-serif;
   --display-weight:700;
   --display-track:-0.015em;
-  --wordmark-weight:700;
-  --wordmark-track:-0.03em;
-  --wordmark-line:0.86;
-  --wordmark-pad:0.14em;
-  --wordmark-size:20vw;
-  --wordmark-size-2:12.4vw;
-  --wordmark-size-mobile:20vw;
-  --wordmark-size-2-mobile:12.4vw;
-  --ghost-size:12.4vw;
   --hero-pos:center 30%;
-  --logo-h:48px;
-  --logo-h-mobile:38px;
-  --bar-bg:#171614;
-  --bar-ink:#f5f1e8;
-  --title-size:clamp(2rem,4.4vw,4rem);
+  --title-size:clamp(1.9rem,4.2vw,3.4rem);
 }
 `;
 
@@ -145,30 +127,27 @@ const gallery = [
   }
 ];
 
-const menuSections = [
+const nav = [
   { label: 'Prislista', href: '#priser' },
   { label: 'Om salongen', href: '#om' },
-  { label: 'Från salongen', href: '#salongen' },
+  { label: 'Galleri', href: '#galleriet' },
   { label: 'Hitta hit', href: '#hitta' }
 ];
 
-const menuContact = [
-  { label: 'Boka tid på Bokadirekt', href: bookingUrl, external: true },
-  { label: 'Ring 019-611 00 66', href: phoneHref },
-  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
-  { label: 'Instagram', href: instagram, external: true }
-];
-
-const menuCompare = [
-  { label: 'Variant 2', href: '/v2/salong-drottninggatan/' },
-  { label: 'Nuvarande version', href: '/salong-drottninggatan/' },
-  { label: 'Alla varianter i v3', href: '/v3/' }
-];
-
 const cta = { label: 'Boka tid', href: bookingUrl, external: true };
+
+const hours = [
+  { day: 'Måndag', time: '10–18' },
+  { day: 'Tisdag', time: '10–18' },
+  { day: 'Onsdag', time: '10–18' },
+  { day: 'Torsdag', time: '10–18' },
+  { day: 'Fredag', time: '10–18' },
+  { day: 'Lördag', time: '10–16' },
+  { day: 'Söndag', time: 'Stängt' }
+];
 ---
 
-<V3
+<V3Site
   {title}
   {description}
   {canonical}
@@ -182,15 +161,17 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
   preloadImage={hero}
   brandName="Salong Drottninggatan"
   brandWordmark="Salong Drottninggatan"
-  logo={logo}
-  headerCta={cta}
-  {menuSections}
-  {menuContact}
-  {menuCompare}
-  menuCta={cta}
-  footerTagline="Barbershop och frisör på Drottninggatan 21 i Örebro. Öppet mån–fre 10–18, lör 10–16."
-  footerGhost="Drottninggatan"
-  mobileBar={{ primary: cta, secondary: { label: 'Ring', href: phoneHref } }}
+  {nav}
+  {cta}
+  footerTagline="Barbershop och frisör på Drottninggatan 21 i Örebro."
+  addressLines={['Drottninggatan 21', '702 10 Örebro']}
+  {mapUrl}
+  phoneLabel="Ring 019-611 00 66"
+  {phoneHref}
+  {hours}
+  hoursNote="Enligt Bokadirekt."
+  directions="Buss 5 stannar vid Drottninggatan, nära salongen."
+  instagram={{ label: '@salong_drottninggatan på Instagram', href: instagram }}
 >
   <section class="hero" aria-labelledby="hero-titel">
     <img
@@ -203,32 +184,23 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
       decoding="async"
     />
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <p class="hero-meta-left">Drottninggatan 21</p>
-        <p class="hero-meta-center">Barbershop och frisör på Drottninggatan 21.</p>
-        <p class="hero-meta-right">Mån–fre 10–18</p>
+    <div class="container hero-content">
+      <h1 id="hero-titel" class="hero-title">Barbershop på Drottninggatan i Örebro</h1>
+      <div class="hero-actions">
+        <a class="btn btn--cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
       </div>
-      <h1 id="hero-titel" class="hero-title">
-        <span class="sr">Salong Drottninggatan, barbershop och frisör på Drottninggatan 21 i Örebro</span>
-        <span class="hero-wordmark hero-wordmark--stack" aria-hidden="true">
-          <span class="w1">Salong</span>
-          <span class="w2">Drottninggatan</span>
-        </span>
-      </h1>
     </div>
   </section>
 
   <section class="section" id="priser" aria-labelledby="priser-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">01</span><span>Prislista</span></p>
-        <div class="heading">
-          <h2 id="priser-titel" class="section-title">Prislista</h2>
-          <p class="section-lead">
-            Tio tjänster, från maskinklippning till klippning med skägg. Priser enligt Bokadirekt.
-          </p>
-        </div>
+        <h2 id="priser-titel" class="section-title">Prislista</h2>
+        <p class="section-lead">
+          Tio tjänster, från maskinklippning till klippning med skägg. Priser enligt Bokadirekt.
+        </p>
       </div>
       <div class="card salong-price-board">
         <ul class="salong-prices">
@@ -255,7 +227,6 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
     <div class="container">
       <div class="about-grid">
         <div class="about-main">
-          <p class="eyebrow"><span class="num">02</span><span>Om salongen</span></p>
           <h2 id="om-titel" class="section-title">Om salongen</h2>
           <p class="section-lead">Herrklippning, skinfade och skäggtrim.</p>
           <p class="about-note">Frisören Rawa står bakom stolen.</p>
@@ -286,14 +257,11 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
     </div>
   </section>
 
-  <section class="section" id="salongen" aria-labelledby="salongen-titel">
+  <section class="section" id="galleriet" aria-labelledby="galleriet-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">03</span><span>Från salongen</span></p>
-        <div class="heading">
-          <h2 id="salongen-titel" class="section-title">Från salongen</h2>
-          <p class="section-lead">Klippningar och miljö från salongen.</p>
-        </div>
+        <h2 id="galleriet-titel" class="section-title">Från salongen</h2>
+        <p class="section-lead">Klippningar och miljö från salongen.</p>
       </div>
       <div class="salong-gallery-grid">
         {
@@ -304,7 +272,6 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                loading="lazy"
                 decoding="async"
               />
             </figure>
@@ -313,73 +280,13 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
       </div>
     </div>
   </section>
-
-  <section class="section" id="hitta" aria-labelledby="hitta-titel">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow"><span class="num">04</span><span>Hitta hit</span></p>
-        <div class="heading">
-          <h2 id="hitta-titel" class="section-title">Hitta till Drottninggatan</h2>
-        </div>
-      </div>
-      <div class="visit-grid">
-        <div class="visit-main">
-          <address class="visit-address">
-            Drottninggatan 21<br />
-            702 10 Örebro
-          </address>
-          <ul class="contact-list">
-            <li>
-              <a href={phoneHref}><span>Telefon 019-611 00 66</span><span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li>
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={instagram} target="_blank" rel="noopener noreferrer">
-                <span>@salong_drottninggatan på Instagram</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-          </ul>
-          <p class="source">Uppgifterna är hämtade från Bokadirekt, Google Maps, Bolagsfakta och Instagram.</p>
-          <a class="btn btn--solid visit-cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
-            Boka tid <span class="arr" aria-hidden="true">↗</span>
-            <span class="sr"> (öppnas i ny flik)</span>
-          </a>
-        </div>
-        <div class="visit-side">
-          <div class="hours-card">
-            <p class="hours-label">Öppettider</p>
-            <p class="hours-sum">Mån–fre 10–18, lör 10–16</p>
-            <table class="hours-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Måndag–fredag</th>
-                  <td>10–18</td>
-                </tr>
-                <tr>
-                  <th scope="row">Lördag</th>
-                  <td>10–16</td>
-                </tr>
-                <tr>
-                  <th scope="row">Söndag</th>
-                  <td>Stängt</td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="hours-note">Enligt Bokadirekt.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</V3>
+</V3Site>
 
 <style is:global>
+  .site-header .brand-word {
+    font-size: clamp(1rem, 4.4vw, 1.45rem);
+  }
+
   .salong-price-board {
     padding: clamp(1rem, 2.2vw, 2rem);
   }
@@ -400,7 +307,7 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
     align-items: baseline;
     justify-content: space-between;
     gap: 0.15rem 1rem;
-    padding-block: 0.8rem;
+    padding-block: 0.75rem;
     border-top: 1px solid var(--line);
     font-size: 1rem;
     line-height: 1.4;
@@ -413,7 +320,7 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
   }
 
   .salong-price-link {
-    margin: 1.25rem 0 0;
+    margin: 1.1rem 0 0;
   }
 
   .about-grid {
@@ -425,10 +332,6 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
 
   .about-main {
     grid-column: span 6;
-  }
-
-  .about-main .eyebrow {
-    margin-bottom: 0.85rem;
   }
 
   .about-note {
@@ -482,13 +385,13 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
 
   .salong-shot-2 {
     grid-column: 6 / span 4;
-    margin-top: 3.5rem;
+    margin-top: 2.5rem;
     aspect-ratio: 1 / 1;
   }
 
   .salong-shot-3 {
-    grid-column: 10 / span 4;
-    margin-top: 7rem;
+    grid-column: 10 / span 3;
+    margin-top: 5rem;
     aspect-ratio: 1 / 1;
   }
 
@@ -498,7 +401,7 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
   }
 
   .salong-shot-5 {
-    grid-column: 5 / span 9;
+    grid-column: 5 / span 8;
     align-self: end;
     aspect-ratio: 2 / 1;
   }
@@ -509,7 +412,7 @@ const cta = { label: 'Boka tid', href: bookingUrl, external: true };
     }
 
     .about-ratings {
-      margin-top: 2rem;
+      margin-top: 1.75rem;
     }
   }
 

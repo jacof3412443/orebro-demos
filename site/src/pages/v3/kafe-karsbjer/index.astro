@@ -1,10 +1,10 @@
 ---
-import V3 from '../../../layouts/V3.astro';
+import V3Site from '../../../layouts/V3Site.astro';
 import { url, absoluteUrl } from '../../../utils/url';
 import { responsiveImage } from '../../../utils/images';
 
 const canonical = absoluteUrl('/v3/kafe-karsbjer/');
-const title = 'Kafé Karsbjer – fika och nybakat i Wadköping (variant 3)';
+const title = 'Kafé Karsbjer – kafé och bagarstuga i Wadköping, Örebro';
 const description =
   'Kafé Karsbjer i Wadköping, Örebro: bagarstuga med bullar, wienerbröd, kondisbitar, bakelser, smörgåsar och kaffe från Pennybridge Roasters. Öppet tis–sön 10–16. Ring 072-157 48 73.';
 const ogImage = absoluteUrl('/og/kafe-karsbjer.jpg');
@@ -42,26 +42,16 @@ const themeCss = `
   --accent:#9a3324;
   --accent-2:#d9a441;
   --accent-soft:#e9dcc9;
-  --accent-2-ink:#2d1c12;
   --focus:#9a3324;
   --focus-dark:#d9a441;
+  --cta-bg:#9a3324;
+  --cta-ink:#fff8ef;
   --display:'Bree Serif','Bree Serif fallback',serif;
   --body:'Karla','Karla fallback',sans-serif;
   --display-weight:400;
   --display-track:-0.015em;
-  --wordmark-weight:400;
-  --wordmark-track:-0.035em;
-  --wordmark-line:0.86;
-  --wordmark-pad:0.1em;
-  --wordmark-size:20.5vw;
-  --wordmark-size-mobile:20.5vw;
-  --ghost-size:20vw;
-  --hero-pos:center 44%;
-  --logo-h:40px;
-  --logo-h-mobile:36px;
-  --bar-bg:#9a3324;
-  --bar-ink:#fff8ef;
-  --title-size:clamp(2rem,4.6vw,4.1rem);
+  --hero-pos:center 52%;
+  --title-size:clamp(1.9rem,4.2vw,3.4rem);
 }
 `;
 
@@ -85,9 +75,9 @@ const jsonLd = {
 };
 
 const goods = [
-  { num: '01', name: 'Bakat', items: ['Bullar', 'Wienerbröd', 'Kondisbitar', 'Bakelser'] },
-  { num: '02', name: 'Matigt', items: ['Smörgåsar', 'Smörgåstårta'] },
-  { num: '03', name: 'Dryck', items: ['Kaffe från Pennybridge Roasters'] }
+  { name: 'Bakat', items: ['Bullar', 'Wienerbröd', 'Kondisbitar', 'Bakelser'] },
+  { name: 'Matigt', items: ['Smörgåsar', 'Smörgåstårta'] },
+  { name: 'Dryck', items: ['Kaffe från Pennybridge Roasters'] }
 ];
 
 const photos = [
@@ -117,29 +107,27 @@ const photos = [
   }
 ];
 
-const menuSections = [
+const nav = [
   { label: 'I disken', href: '#disken' },
   { label: 'Från bagarstugan', href: '#bagarstugan' },
   { label: 'Om Karsbjer', href: '#om' },
   { label: 'Hitta hit', href: '#hitta' }
 ];
 
-const menuContact = [
-  { label: 'Ring 072-157 48 73', href: phoneHref },
-  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
-  { label: 'Instagram', href: instagram, external: true }
-];
+const cta = { label: 'Hitta hit', href: mapUrl, external: true };
 
-const menuCompare = [
-  { label: 'Variant 2', href: '/v2/kafe-karsbjer/' },
-  { label: 'Nuvarande version', href: '/kafe-karsbjer/' },
-  { label: 'Alla varianter i v3', href: '/v3/' }
+const hours = [
+  { day: 'Måndag', time: 'Stängt' },
+  { day: 'Tisdag', time: '10–16' },
+  { day: 'Onsdag', time: '10–16' },
+  { day: 'Torsdag', time: '10–16' },
+  { day: 'Fredag', time: '10–16' },
+  { day: 'Lördag', time: '10–16' },
+  { day: 'Söndag', time: '10–16' }
 ];
-
-const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
 ---
 
-<V3
+<V3Site
   {title}
   {description}
   {canonical}
@@ -153,14 +141,16 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
   preloadImage={hero}
   brandName="Kafé Karsbjer"
   brandWordmark="Kafé Karsbjer"
-  headerCta={cta}
-  {menuSections}
-  {menuContact}
-  {menuCompare}
-  menuCta={cta}
-  footerTagline="Bagarstuga med bullar, bakverk och kaffe."
-  footerGhost="Karsbjer"
-  mobileBar={{ primary: cta, secondary: { label: 'Ring', href: phoneHref } }}
+  {nav}
+  {cta}
+  footerTagline="Bagarstuga med bullar, bakverk och kaffe i Wadköping."
+  addressLines={['Bertil Waldéns gata 1A', '702 15 Örebro']}
+  {mapUrl}
+  phoneLabel="Ring 072-157 48 73"
+  {phoneHref}
+  {hours}
+  directions="Buss 11 stannar vid Wadköping, nära kaféet."
+  instagram={{ label: 'Kafé Karsbjer på Instagram', href: instagram }}
 >
   <section class="hero" aria-labelledby="hero-titel">
     <img
@@ -173,33 +163,26 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
       decoding="async"
     />
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <p class="hero-meta-left">Wadköping, Örebro</p>
-        <p class="hero-meta-center">Bagarstuga med bullar, bakverk och kaffe.</p>
-        <p class="hero-meta-right">Tis–sön 10–16</p>
+    <div class="container hero-content">
+      <h1 id="hero-titel" class="hero-title">Kafé och bagarstuga i Wadköping</h1>
+      <div class="hero-actions">
+        <a class="btn btn--cta" href={mapUrl} target="_blank" rel="noopener noreferrer">
+          Hitta hit <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
       </div>
-      <h1 id="hero-titel" class="hero-title">
-        <span class="sr">Kafé Karsbjer, bagarstuga i Wadköping</span>
-        <span class="hero-wordmark" aria-hidden="true">Karsbjer</span>
-      </h1>
     </div>
   </section>
 
   <section class="section" id="disken" aria-labelledby="disken-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">01</span><span>I disken</span></p>
-        <div class="heading">
-          <h2 id="disken-titel" class="section-title">Det finns i disken</h2>
-          <p class="section-lead">Priser står i disken.</p>
-        </div>
+        <h2 id="disken-titel" class="section-title">I disken</h2>
+        <p class="section-lead">Priser står i disken.</p>
       </div>
       <div class="goods-grid">
         {
           goods.map((group, index) => (
             <article class:list={['card', 'goods-card', { 'card--night': index === 1 }]}>
-              <p class="card-label">{group.num}</p>
               <h3 class="card-title">{group.name}</h3>
               <ul class="plain-list goods-list">
                 {group.items.map((item) => (
@@ -215,16 +198,13 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
     </div>
   </section>
 
-  <section class="section" id="bagarstugan" aria-labelledby="story-titel">
+  <section class="band band--soft" id="bagarstugan" aria-labelledby="story-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">02</span><span>Från bagarstugan</span></p>
-        <div class="heading">
-          <h2 id="story-titel" class="section-title">Från bagarstugan</h2>
-          <p class="section-lead">
-            Kaffet kommer från Pennybridge Roasters. Bland bakverken finns kanelbullar och pain au chocolat.
-          </p>
-        </div>
+        <h2 id="story-titel" class="section-title">Från bagarstugan</h2>
+        <p class="section-lead">
+          Kaffet kommer från Pennybridge Roasters. Bland bakverken finns kanelbullar och pain au chocolat.
+        </p>
       </div>
       <div class="story-grid">
         {
@@ -236,7 +216,6 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
@@ -252,7 +231,6 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
     <div class="container">
       <div class="about-split">
         <div class="about-main">
-          <p class="eyebrow"><span class="num">03</span><span>Om Karsbjer</span></p>
           <h2 id="om-titel" class="section-title">Om Karsbjer</h2>
           <p class="section-lead">Kafé och bagarstuga i Wadköping. Här finns fika och bakverk.</p>
         </div>
@@ -270,66 +248,7 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
       </div>
     </div>
   </section>
-
-  <section class="section" id="hitta" aria-labelledby="hitta-titel">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow"><span class="num">04</span><span>Hitta hit</span></p>
-        <div class="heading">
-          <h2 id="hitta-titel" class="section-title">Hitta till bagarstugan</h2>
-        </div>
-      </div>
-      <div class="visit-grid">
-        <div class="visit-main">
-          <address class="visit-address">
-            Bertil Waldéns gata 1A<br />
-            702 15 Örebro
-          </address>
-          <ul class="contact-list">
-            <li>
-              <a href={phoneHref}><span>Ring 072-157 48 73</span><span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li>
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={instagram} target="_blank" rel="noopener noreferrer">
-                <span>Instagram</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-          </ul>
-          <p class="source">Uppgifterna är hämtade från Google Maps, Instagram och Visit Örebro.</p>
-          <a class="btn btn--solid visit-cta" href={mapUrl} target="_blank" rel="noopener noreferrer">
-            Vägbeskrivning <span class="arr" aria-hidden="true">↗</span>
-            <span class="sr"> (öppnas i ny flik)</span>
-          </a>
-        </div>
-        <div class="visit-side">
-          <div class="hours-card">
-            <p class="hours-label">Öppettider</p>
-            <p class="hours-sum">Tis–sön 10–16</p>
-            <table class="hours-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Måndag</th>
-                  <td>Stängt</td>
-                </tr>
-                <tr>
-                  <th scope="row">Tisdag–söndag</th>
-                  <td>10–16</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</V3>
+</V3Site>
 
 <style is:global>
   .goods-grid {
@@ -349,17 +268,9 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
 
   .story-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 0.9fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(0.75rem, 1.8vw, 1.25rem);
     align-items: start;
-  }
-
-  .story-fig:nth-child(2) {
-    margin-top: 3rem;
-  }
-
-  .story-fig:nth-child(3) {
-    margin-top: 6rem;
   }
 
   .story-photo img {
@@ -369,15 +280,17 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
   }
 
   .story-fig-1 .story-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4 / 3;
   }
 
-  .story-fig-2 .story-photo {
+  .story-fig-2 .story-photo,
+  .story-fig-3 .story-photo {
     aspect-ratio: 1 / 1;
   }
 
-  .story-fig-3 .story-photo {
-    aspect-ratio: 4 / 5;
+  .story-fig-2,
+  .story-fig-3 {
+    margin-top: 2.5rem;
   }
 
   .about-split {
@@ -390,10 +303,6 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
 
   .about-main {
     grid-column: span 7;
-  }
-
-  .about-main .eyebrow {
-    margin-bottom: 0.85rem;
   }
 
   .about-side {
@@ -420,22 +329,17 @@ const cta = { label: 'Vägbeskrivning', href: mapUrl, external: true };
       gap: 0.65rem;
     }
 
-    .story-fig:nth-child(2),
-    .story-fig:nth-child(3) {
-      margin-top: 0;
+    .story-fig:first-child {
+      grid-column: 1 / -1;
     }
 
-    .story-fig:nth-child(1) {
-      grid-column: 1 / -1;
+    .story-fig-2,
+    .story-fig-3 {
+      margin-top: 0;
     }
 
     .story-fig-1 .story-photo {
       aspect-ratio: 16 / 10;
-    }
-
-    .story-fig-2 .story-photo,
-    .story-fig-3 .story-photo {
-      aspect-ratio: 1 / 1;
     }
   }
 </style>

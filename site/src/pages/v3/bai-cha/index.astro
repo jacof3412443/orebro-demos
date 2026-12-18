@@ -1,10 +1,10 @@
 ---
-import V3 from '../../../layouts/V3.astro';
+import V3Site from '../../../layouts/V3Site.astro';
 import { url, absoluteUrl } from '../../../utils/url';
 import { responsiveImage } from '../../../utils/images';
 
 const canonical = absoluteUrl('/v3/bai-cha/');
-const title = 'Bai Cha – bubble tea på Drottninggatan 27, Örebro (variant 3)';
+const title = 'Bai Cha – bubble tea i Krämaren, Örebro';
 const description =
   'Bai Cha på plan 3 i Krämaren, Drottninggatan 27 i Örebro. Matcha Cheese, Boba Milk Tea, Crème Brûlée och Mango på Foodora. Öppet mån–fre 10–19, lör 10–17, sön 11–17. Ring 073-646 25 38.';
 const ogImage = absoluteUrl('/og/bai-cha.jpg');
@@ -48,26 +48,16 @@ const themeCss = `
   --accent:#136043;
   --accent-2:#f6b94a;
   --accent-soft:#a8f0c2;
-  --accent-2-ink:#0d1b15;
   --focus:#136043;
   --focus-dark:#f6b94a;
+  --cta-bg:#f6b94a;
+  --cta-ink:#0d1b15;
   --display:'Baloo 2','Baloo 2 fallback',sans-serif;
   --body:'Asap','Asap fallback',sans-serif;
   --display-weight:700;
   --display-track:-0.025em;
-  --wordmark-weight:800;
-  --wordmark-track:-0.04em;
-  --wordmark-line:0.9;
-  --wordmark-pad:0.06em;
-  --wordmark-size:22.5vw;
-  --wordmark-size-mobile:22.5vw;
-  --ghost-size:21vw;
   --hero-pos:center 58%;
-  --logo-h:40px;
-  --logo-h-mobile:36px;
-  --bar-bg:#f6b94a;
-  --bar-ink:#0d1b15;
-  --title-size:clamp(1.9rem,4.5vw,4rem);
+  --title-size:clamp(1.9rem,4.2vw,3.4rem);
 }
 `;
 
@@ -127,31 +117,27 @@ const photos = [
   }
 ];
 
-const menuSections = [
-  { label: 'Drycker', href: '#drycker' },
+const nav = [
+  { label: 'Meny', href: '#drycker' },
   { label: 'Om Bai Cha', href: '#om' },
-  { label: 'Sött i flödet', href: '#foton' },
+  { label: 'Bilder', href: '#foton' },
   { label: 'Hitta hit', href: '#hitta' }
 ];
 
-const menuContact = [
-  { label: 'Ring 073-646 25 38', href: phoneHref },
-  { label: 'Se menyn på Foodora', href: foodora, external: true },
-  { label: 'Öppna i Google Maps', href: mapUrl, external: true },
-  { label: 'Instagram', href: instagram, external: true }
-];
+const cta = { label: 'Beställ online', href: foodora, external: true };
 
-const menuCompare = [
-  { label: 'Variant 2', href: '/v2/bai-cha/' },
-  { label: 'Nuvarande version', href: '/bai-cha/' },
-  { label: 'Alla varianter i v3', href: '/v3/' }
+const hours = [
+  { day: 'Måndag', time: '10–19' },
+  { day: 'Tisdag', time: '10–19' },
+  { day: 'Onsdag', time: '10–19' },
+  { day: 'Torsdag', time: '10–19' },
+  { day: 'Fredag', time: '10–19' },
+  { day: 'Lördag', time: '10–17' },
+  { day: 'Söndag', time: '11–17' }
 ];
-
-const headerCta = { label: 'Se menyn', href: foodora, external: true };
-const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true };
 ---
 
-<V3
+<V3Site
   {title}
   {description}
   {canonical}
@@ -165,14 +151,16 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
   preloadImage={hero}
   brandName="Bai Cha"
   brandWordmark="Bai Cha"
-  headerCta={headerCta}
-  {menuSections}
-  {menuContact}
-  {menuCompare}
-  menuCta={menuCta}
+  {nav}
+  {cta}
   footerTagline="Bubble tea på Drottninggatan 27, plan 3 i Krämaren."
-  footerGhost="Bai Cha"
-  mobileBar={{ primary: { label: 'Se menyn', href: foodora, external: true }, secondary: { label: 'Ring', href: phoneHref } }}
+  addressLines={['Drottninggatan 27', '702 23 Örebro']}
+  {mapUrl}
+  phoneLabel="Ring 073-646 25 38"
+  {phoneHref}
+  {hours}
+  directions="Plan 3 i Krämaren. Krämaren har ett eget parkeringshus med 135 platser."
+  instagram={{ label: '@baicha.orebro på Instagram', href: instagram }}
 >
   <section class="hero" aria-labelledby="hero-titel">
     <img
@@ -185,56 +173,40 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
       decoding="async"
     />
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="container hero-inner">
-      <div class="hero-meta">
-        <p class="hero-meta-left">Drottninggatan 27</p>
-        <p class="hero-meta-center">Örebros första bubble tea-café. Sedan 2020.</p>
-        <p class="hero-meta-right">Plan 3 i Krämaren</p>
+    <div class="container hero-content">
+      <h1 id="hero-titel" class="hero-title">Bubble tea i Krämaren, Örebro</h1>
+      <div class="hero-actions">
+        <a class="btn btn--cta" href={foodora} target="_blank" rel="noopener noreferrer">
+          Beställ online <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
       </div>
-      <h1 id="hero-titel" class="hero-title">
-        <span class="sr">Bai Cha, bubble tea-café i Krämaren, Örebro</span>
-        <span class="hero-wordmark" aria-hidden="true">Bai Cha</span>
-      </h1>
     </div>
   </section>
 
   <section class="section" id="drycker" aria-labelledby="drycker-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">01</span><span>Drycker</span></p>
-        <div class="heading">
-          <h2 id="drycker-titel" class="section-title">Drycker på Foodora</h2>
-          <p class="section-lead">
-            Kategorierna och några kända drycker från Foodora. På Foodora gäller leveranspriser. I butiken gäller
-            butikens priser.
-          </p>
-        </div>
+        <h2 id="drycker-titel" class="section-title">Meny</h2>
+        <p class="section-lead">
+          Kategorierna och några kända drycker från Foodora. På Foodora gäller leveranspriser. I butiken gäller
+          butikens priser.
+        </p>
       </div>
       <div class="drinks-grid">
         <article class="card card--soft category-card">
-          <p class="card-label">Kategorier</p>
           <h3 class="card-title">Sju kategorier</h3>
           <ul class="category-list">
             {categories.map((category) => <li>{category}</li>)}
           </ul>
         </article>
         <article class="card card--night drinks-feature">
-          <p class="card-label">Några drycker</p>
           <h3 class="card-title">Kända från menyn</h3>
-          <ol class="drinks-list">
-            {
-              drinks.map((name, index) => (
-                <li class="drink">
-                  <span class="drink-num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                  <span class="drink-name">{name}</span>
-                </li>
-              ))
-            }
-          </ol>
+          <ul class="drinks-list">
+            {drinks.map((name) => <li class="drink">{name}</li>)}
+          </ul>
           <div class="drinks-action">
-            <a class="btn btn--accent" href={foodora} target="_blank" rel="noopener noreferrer">
-              Öppna menyn på Foodora <span class="arr" aria-hidden="true">↗</span>
-              <span class="sr"> (öppnas i ny flik)</span>
+            <a class="btn btn--cta" href={foodora} target="_blank" rel="noopener noreferrer">
+              Beställ online <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
             </a>
           </div>
         </article>
@@ -246,11 +218,11 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
     <div class="container">
       <div class="about-grid">
         <div class="about-main">
-          <p class="eyebrow"><span class="num">02</span><span>Om Bai Cha</span></p>
           <h2 id="om-titel" class="section-title">Om Bai Cha</h2>
           <p class="section-lead">
             Ett bubble tea-café på plan 3 i Krämaren. Här serveras söta drycker med tapiokapärlor.
           </p>
+          <p class="about-note">Örebros första bubble tea-café. Sedan 2020.</p>
           <div class="rating about-rating">
             <span class="rating-num">4,2</span>
             <span class="rating-text"><strong>av 5</strong> på Google, 169 omdömen.</span>
@@ -267,7 +239,6 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
             alt="En hand räcker över en Bai Cha-kopp med kolasås och tapiokapärlor"
             width="1400"
             height="880"
-            loading="lazy"
             decoding="async"
           />
         </figure>
@@ -278,23 +249,19 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
   <section class="section" id="foton" aria-labelledby="foton-titel">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow"><span class="num">03</span><span>Sött i flödet</span></p>
-        <div class="heading">
-          <h2 id="foton-titel" class="section-title">Sött i flödet</h2>
-          <p class="section-lead">Några bilder från Instagram.</p>
-        </div>
+        <h2 id="foton-titel" class="section-title">Sött i flödet</h2>
+        <p class="section-lead">Några bilder från Instagram.</p>
       </div>
       <div class="gallery-grid">
         {
-          photos.map((photo, index) => (
-            <figure class={`figure gallery-fig gallery-fig-${index + 1}`}>
+          photos.map((photo) => (
+            <figure class="figure gallery-fig">
               <div class="photo gallery-photo">
                 <img
                   {...responsiveImage(photo.src, photo.width, imageWidths, photo.sizes)}
                   alt={photo.alt}
                   width={photo.width}
                   height={photo.height}
-                  loading="lazy"
                   decoding="async"
                 />
               </div>
@@ -305,77 +272,7 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
       </div>
     </div>
   </section>
-
-  <section class="section" id="hitta" aria-labelledby="hitta-titel">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow"><span class="num">04</span><span>Hitta hit</span></p>
-        <div class="heading">
-          <h2 id="hitta-titel" class="section-title">Hitta till Krämaren</h2>
-        </div>
-      </div>
-      <div class="visit-grid">
-        <div class="visit-main">
-          <address class="visit-address">
-            Drottninggatan 27<br />
-            702 23 Örebro
-          </address>
-          <p class="visit-copy">Plan 3 i Krämaren.</p>
-          <ul class="contact-list">
-            <li>
-              <a href={phoneHref}><span>Ring 073-646 25 38</span><span class="arr" aria-hidden="true">→</span></a>
-            </li>
-            <li>
-              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                <span>Öppna i Google Maps</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={foodora} target="_blank" rel="noopener noreferrer">
-                <span>Se menyn på Foodora</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-            <li>
-              <a href={instagram} target="_blank" rel="noopener noreferrer">
-                <span>Instagram</span><span class="arr" aria-hidden="true">↗</span>
-                <span class="sr"> (öppnas i ny flik)</span>
-              </a>
-            </li>
-          </ul>
-          <p class="source">Uppgifterna är hämtade från Google Maps, Krämaren, Foodora och Instagram.</p>
-          <a class="btn btn--solid visit-cta" href={mapUrl} target="_blank" rel="noopener noreferrer">
-            Öppna i Google Maps <span class="arr" aria-hidden="true">↗</span>
-            <span class="sr"> (öppnas i ny flik)</span>
-          </a>
-        </div>
-        <div class="visit-side">
-          <div class="hours-card">
-            <p class="hours-label">Öppettider</p>
-            <p class="hours-sum">Mån–fre 10–19, lör 10–17, sön 11–17</p>
-            <table class="hours-table">
-              <tbody>
-                <tr>
-                  <th scope="row">Måndag–fredag</th>
-                  <td>10–19</td>
-                </tr>
-                <tr>
-                  <th scope="row">Lördag</th>
-                  <td>10–17</td>
-                </tr>
-                <tr>
-                  <th scope="row">Söndag</th>
-                  <td>11–17</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</V3>
+</V3Site>
 
 <style is:global>
   .drinks-grid {
@@ -405,11 +302,11 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
     border: 1px solid rgb(13 27 21 / 0.24);
     border-radius: 999px;
     background: rgb(255 255 255 / 0.34);
+    color: var(--ink);
     font-family: var(--font-ui);
     font-size: 0.875rem;
     font-weight: 600;
     line-height: 1.2;
-    color: var(--ink);
   }
 
   .drinks-feature {
@@ -428,27 +325,12 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
   }
 
   .drink {
-    display: flex;
-    align-items: baseline;
-    gap: 0.7rem;
-    padding-block: 0.8rem;
+    padding-block: 0.75rem;
     border-top: 1px solid var(--night-line);
-  }
-
-  .drink-num {
-    flex: none;
-    color: var(--snow-muted);
-    font-family: var(--font-ui);
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .drink-name {
     color: var(--snow);
     font-family: var(--display);
     font-weight: var(--display-weight);
-    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
     line-height: 1.1;
     letter-spacing: var(--display-track);
   }
@@ -469,13 +351,16 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
     grid-column: span 7;
   }
 
-  .about-main .eyebrow {
-    margin-bottom: 0.85rem;
+  .about-note {
+    margin: 0.85rem 0 0;
+    color: var(--snow);
+    font-size: 1.0625rem;
+    line-height: 1.5;
   }
 
   .about-rating {
     max-width: 24rem;
-    margin-top: 2rem;
+    margin-top: 1.75rem;
   }
 
   .about-photo {
@@ -494,10 +379,6 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(0.75rem, 1.8vw, 1.25rem);
     align-items: start;
-  }
-
-  .gallery-fig:nth-child(even) {
-    margin-top: 3rem;
   }
 
   .gallery-photo {
@@ -544,10 +425,6 @@ const menuCta = { label: 'Se menyn på Foodora', href: foodora, external: true }
     .gallery-grid {
       grid-template-columns: 1fr 1fr;
       gap: 0.65rem;
-    }
-
-    .gallery-fig:nth-child(even) {
-      margin-top: 0;
     }
 
     .gallery-photo {
