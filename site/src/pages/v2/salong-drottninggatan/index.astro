@@ -1,0 +1,1675 @@
+---
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v2/salong-drottninggatan/');
+const title = 'Salong Drottninggatan – barbershop på Drottninggatan 21 (variant 2)';
+const description =
+  'Salong Drottninggatan på Drottninggatan 21 i Örebro. Herrklippning, skinfade och skäggtrim. Tio tjänster med priser enligt Bokadirekt. Öppet mån–fre 10–18, lör 10–16. Ring 019-611 00 66.';
+const ogImage = absoluteUrl('/og/salong-drottninggatan.jpg');
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Drottninggatan+21%2C+702+10+%C3%96rebro';
+const bookingUrl =
+  'https://www.bokadirekt.se/places/salong-drottninggatan-barbershop-55295';
+const instagram = 'https://www.instagram.com/salong_drottninggatan/';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const logo = responsiveImage(
+  '/logos/salong-skylt.webp',
+  575,
+  [240, 320, 480],
+  '(max-width: 520px) 151px, 204px'
+);
+const hero = responsiveImage(
+  '/images/salongdrottninggatan/hero.webp',
+  886,
+  imageWidths,
+  '(max-width: 520px) calc(100vw - 2.5rem), (max-width: 900px) 620px, 760px'
+);
+
+const fontCss = `
+@font-face{font-family:'Rokkitt';src:url('${url('/fonts/rokkitt-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cabin';src:url('${url('/fonts/cabin-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Rokkitt fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:101.56%;ascent-override:80.74%;descent-override:31.51%;line-gap-override:0%}
+@font-face{font-family:'Cabin fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:93.13%;ascent-override:104.15%;descent-override:26.84%;line-gap-override:0%}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  '@id': `${canonical}#business`,
+  name: 'Salong Drottninggatan',
+  url: canonical,
+  telephone: '+46196110066',
+  image: absoluteUrl('/images/salongdrottninggatan/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Drottninggatan 21',
+    postalCode: '702 10',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, bookingUrl]
+};
+
+const prices = [
+  ['Herrklippning', '360 kr'],
+  ['Pensionär', '300 kr'],
+  ['Student/ungdom', '340 kr'],
+  ['Skäggtrimning', '290 kr'],
+  ['Klippning med skägg', '590 kr'],
+  ['Barn till 12 år', '300 kr'],
+  ['Maskinklippning', '250 kr'],
+  ['Skinfade', 'Från 360 kr'],
+  ['Herrklippning extra långt', '450 kr'],
+  ['Klippning med skägg pensionär', '490 kr']
+];
+
+const gallery = [
+  {
+    src: '/images/salongdrottninggatan/gallery-1.webp',
+    alt: 'Herrklippning med ljust hår stylat uppåt',
+    width: 640,
+    height: 640,
+    sizes: '(max-width: 640px) calc(100vw - 2.5rem), 40vw, 430px'
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-2.webp',
+    alt: 'Svartvit bild av herrklippning bakifrån',
+    width: 820,
+    height: 820,
+    sizes: '(max-width: 640px) 46vw, 32vw, 340px'
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-3.webp',
+    alt: 'Svartvit bild av pojke med sidbena utomhus',
+    width: 820,
+    height: 820,
+    sizes: '(max-width: 640px) 46vw, 24vw, 260px'
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-4.webp',
+    alt: 'Fade och skäggstyling i profil',
+    width: 886,
+    height: 1182,
+    sizes: '(max-width: 640px) calc(100vw - 2.5rem), 32vw, 340px'
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-5-shelf.webp',
+    alt: 'Hårvårdsprodukter i hyllan på salongen',
+    width: 640,
+    height: 300,
+    sizes: '(max-width: 640px) calc(100vw - 2.5rem), 62vw, 660px'
+  }
+];
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-salong.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/logos/apple-touch-salong.png')} />
+    <link rel="preload" href={url('/fonts/rokkitt-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <style is:inline set:html={fontCss}></style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="topp">
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <!-- Hero: anpassad från Craft Hero på 21st.dev. Formen är behållen, färger och text är Salong Drottninggatans. -->
+    <!-- Prislista: anpassad från Restaurant Menu Block (olewandowski1/menu-1) på 21st.dev. -->
+    <!-- Meny och snabbval: samma beteende som den nuvarande versionen. -->
+
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="brand" href="#topp">
+          <img
+            {...logo}
+            alt="Salong Drottninggatan Barbershop, butiksskylt"
+            width="575"
+            height="175"
+            decoding="async"
+          />
+          <span class="sr">, till toppen av sidan</span>
+        </a>
+        <div class="menu-wrap">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="meny">
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="sr menu-text">Öppna meny</span>
+          </button>
+          <nav class="menu-panel" id="meny" aria-label="Meny">
+            <div class="menu-group">
+              <p class="menu-heading">På sidan</p>
+              <ul>
+                <li><a href="#priser">Prislista</a></li>
+                <li><a href="#om">Om salongen</a></li>
+                <li><a href="#salongen">Från salongen</a></li>
+                <li><a href="#hitta">Hitta hit</a></li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <p class="menu-heading">Kontakt</p>
+              <ul>
+                <li><a href={bookingUrl} target="_blank" rel="noopener noreferrer">Boka tid på Bokadirekt<span class="sr"> (öppnas i ny flik)</span></a></li>
+                <li><a href="tel:+46196110066">Ring 019-611 00 66</a></li>
+                <li><a href={mapUrl} target="_blank" rel="noopener noreferrer">Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span></a></li>
+                <li><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr"> (öppnas i ny flik)</span></a></li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <p class="menu-heading">Jämför</p>
+              <ul>
+                <li><a href={url('/salong-drottninggatan/')}>Nuvarande version</a></li>
+                <li><a href={url('/v2/')}>Alla varianter</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="innehall">
+      <section class="hero" aria-labelledby="hero-titel">
+        <div class="hero-stage">
+          <div class="hero-shapes" aria-hidden="true">
+            <span class="shape shape-1"></span>
+            <span class="shape shape-2"></span>
+          </div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <h1 id="hero-titel">Salong Drottninggatan</h1>
+              <p class="hero-lead">Barbershop och frisör på Drottninggatan 21.</p>
+              <div class="hero-actions">
+                <a class="button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                  Boka tid<span class="sr"> (öppnas i ny flik)</span>
+                </a>
+                <a class="text-link" href="#priser">Se priser</a>
+              </div>
+            </div>
+            <figure class="hero-photo">
+              <img
+                {...hero}
+                alt="Entrén till Salong Drottninggatan Barbershop på Drottninggatan 21"
+                width="886"
+                height="1182"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <figcaption>Skylten och entrén på Drottninggatan 21.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="prices" id="priser" aria-labelledby="priser-titel">
+        <div class="wrap">
+          <div class="price-head">
+            <h2 id="priser-titel">Prislista</h2>
+            <p>Tio tjänster, från maskinklippning till klippning med skägg. Priser enligt Bokadirekt.</p>
+          </div>
+          <div class="menu-block">
+            <section class="course">
+              <ul class="dish-list">
+                {
+                  prices.map(([name, price]) => (
+                    <li>
+                      <span class="dish-line">
+                        <span class="dish-name">{name}</span>
+                        <span class="leader" aria-hidden="true"></span>
+                        <span class="dish-price">{price}</span>
+                      </span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </section>
+          </div>
+          <p class="price-link">
+            <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Se alla priser på Bokadirekt<span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section class="about" id="om" aria-labelledby="om-titel">
+        <div class="wrap about-grid">
+          <div class="about-copy">
+            <h2 id="om-titel">Om salongen</h2>
+            <p>Herrklippning, skinfade och skäggtrim.</p>
+            <p class="about-note">Frisören Rawa står bakom stolen.</p>
+          </div>
+          <div class="ratings">
+            <p class="rating">
+              <strong>4,8 av 5</strong>
+              <span>på Bokadirekt, 391 betyg.</span>
+              <a href={bookingUrl} target="_blank" rel="noopener noreferrer">
+                Se betyget<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+            <p class="rating">
+              <strong>4,5 av 5</strong>
+              <span>på Google, 48 omdömen.</span>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                Se omdömen<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="gallery" id="salongen" aria-labelledby="salongen-titel">
+        <div class="wrap">
+          <div class="gallery-head">
+            <h2 id="salongen-titel">Från salongen</h2>
+            <p>Klippningar och miljö från salongen.</p>
+          </div>
+          <div class="gallery-grid">
+            {
+              gallery.map((image, index) => (
+                <figure class={`shot shot-${index + 1}`}>
+                  <div class="shot-media">
+                    <img
+                      {...responsiveImage(image.src, image.width, imageWidths, image.sizes)}
+                      alt={image.alt}
+                      width={image.width}
+                      height={image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="visit" id="hitta" aria-labelledby="hitta-titel">
+        <div class="wrap visit-grid">
+          <div class="visit-copy">
+            <h2 id="hitta-titel">Hitta till Drottninggatan</h2>
+            <p class="visit-address">
+              Drottninggatan 21<br />
+              702 10 Örebro
+            </p>
+            <p>
+              Telefon: <a href="tel:+46196110066">019-611 00 66</a>
+            </p>
+            <p>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+            <p>
+              <a href={instagram} target="_blank" rel="noopener noreferrer">
+                @salong_drottninggatan på Instagram<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+            <p class="source">Uppgifterna är hämtade från Bokadirekt, Google Maps, Bolagsfakta och Instagram.</p>
+            <a class="button" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Boka tid<span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </div>
+          <div class="visit-side">
+            <div class="visit-hours">
+              <h3>Öppettider</h3>
+              <table>
+                <tbody>
+                  <tr>
+                    <th scope="row">Måndag–fredag</th>
+                    <td>10–18</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Lördag</th>
+                    <td>10–16</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Söndag</th>
+                    <td>Stängt</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p class="note">Enligt Bokadirekt.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="wrap">
+      <a class="to-top" href="#topp">Till toppen<span class="to-top-arrow" aria-hidden="true">↑</span></a>
+    </div>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
+      </div>
+    </footer>
+    <div class="mobile-bar" role="group" aria-label="Snabbval">
+      <a class="mobile-bar-main" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+        Boka tid<span class="sr"> (öppnas i ny flik)</span>
+      </a>
+      <a class="mobile-bar-call" href="tel:+46196110066">Ring<span class="sr"> 019-611 00 66</span></a>
+    </div>
+    <script is:inline>
+      (function () {
+        var toggle = document.querySelector('.menu-toggle');
+        var panel = document.getElementById('meny');
+        if (!toggle || !panel) return;
+        var label = toggle.querySelector('.menu-text');
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.classList.toggle('is-open', open);
+          if (label) label.textContent = open ? 'Stäng meny' : 'Öppna meny';
+        }
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', function (event) {
+          if (toggle.getAttribute('aria-expanded') !== 'true') return;
+          if (panel.contains(event.target) || toggle.contains(event.target)) return;
+          setOpen(false);
+        });
+        panel.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setOpen(false);
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --sign: #171614;
+    --paper: #f5f1e8;
+    --butter: #e3d3a3;
+    --gray: #6e6b63;
+    --muted: #57534b;
+    --line: #cfc7b6;
+    --display: 'Rokkitt', 'Rokkitt fallback', serif;
+    --step-0: 1.0625rem;
+    --step-1: 1.25rem;
+    --step-2: 1.5rem;
+    --step-3: clamp(2rem, 4.4vw, 3.2rem);
+    --step-4: clamp(2.6rem, 6.2vw, 5rem);
+    --space-2xl: clamp(4rem, 9vw, 7rem);
+    --rise: clamp(2rem, 5vw, 4rem);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--paper);
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--sign);
+    font-family: 'Cabin', 'Cabin fallback', sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--sign);
+    text-underline-offset: 0.18em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--sign);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  p {
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+  }
+
+  .wrap {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.7rem 1rem;
+    background: var(--butter);
+    color: var(--sign);
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .top {
+    position: relative;
+    z-index: 30;
+    background: var(--sign);
+    color: var(--paper);
+  }
+
+  .top :focus-visible {
+    outline-color: var(--butter);
+  }
+
+  html.js .menu-panel :focus-visible {
+    outline-color: var(--sign);
+  }
+
+  .top-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 0.65rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .brand img {
+    width: 204px;
+    height: auto;
+  }
+
+  .menu-wrap {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--sign);
+    border: 2px solid var(--paper);
+    color: var(--paper);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .menu-toggle:hover {
+    background: var(--butter);
+    border-color: var(--butter);
+    color: var(--sign);
+  }
+
+  .menu-bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+  }
+
+  .menu-bars span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  html:not(.js) .menu-wrap {
+    flex-basis: 100%;
+  }
+
+  .menu-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+  }
+
+  .menu-heading {
+    margin: 0;
+    color: var(--butter);
+    font-family: var(--display);
+    font-size: 1rem;
+  }
+
+  .menu-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .menu-panel a:hover {
+    color: var(--butter);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  html.js .top-inner {
+    flex-wrap: nowrap;
+  }
+
+  html.js .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html.js .menu-wrap {
+    flex: none;
+  }
+
+  html.js .menu-toggle {
+    display: inline-flex;
+  }
+
+  html.js .menu-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 40;
+    width: min(19rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--paper);
+    border: 2px solid var(--sign);
+    color: var(--sign);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  html.js .menu-panel.is-open {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-group {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-heading {
+    margin-bottom: 0.25rem;
+    color: var(--muted);
+  }
+
+  html.js .menu-panel .menu-group + .menu-group {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  html.js .menu-panel ul {
+    display: block;
+  }
+
+  html.js .menu-panel li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  html.js .menu-panel a {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    color: var(--sign);
+    font-weight: 700;
+  }
+
+  html.js .menu-panel a:hover {
+    color: var(--muted);
+  }
+
+  html.js .menu-panel .menu-group:first-child a {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.15rem;
+  }
+
+  /* Hero: buttergul scen med centrerad text och bilden som reser sig ur scenen. */
+  .hero-stage {
+    position: relative;
+    background: var(--butter);
+    color: var(--sign);
+    padding-block: clamp(2.75rem, 6.5vw, 5rem) 0;
+  }
+
+  .hero-shapes {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-shapes span {
+    position: absolute;
+    display: block;
+  }
+
+  .shape-1 {
+    left: -7%;
+    bottom: 0;
+    width: 38%;
+    height: 56%;
+    background: var(--sign);
+    transform: rotate(-4deg);
+    transform-origin: bottom left;
+  }
+
+  .shape-2 {
+    right: -6%;
+    bottom: 0;
+    width: 28%;
+    height: 42%;
+    background: var(--gray);
+    transform: rotate(4deg);
+    transform-origin: bottom right;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-copy {
+    max-width: 48rem;
+  }
+
+  .hero h1 {
+    color: var(--sign);
+  }
+
+  .hero-lead {
+    margin: 1.15rem 0 0;
+    color: var(--sign);
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.8rem 1.35rem;
+    background: var(--sign);
+    border: 2px solid var(--sign);
+    color: var(--butter);
+    font-family: 'Cabin', 'Cabin fallback', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .button:hover {
+    background: var(--paper);
+    border-color: var(--sign);
+    color: var(--sign);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--sign);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.25em;
+  }
+
+  .text-link:hover {
+    color: var(--muted);
+  }
+
+  .hero-photo {
+    position: relative;
+    z-index: 2;
+    width: min(760px, 100%);
+    margin: clamp(2.25rem, 5vw, 3.5rem) auto calc(-1 * var(--rise));
+  }
+
+  .hero-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 24%;
+  }
+
+  .hero-photo figcaption {
+    margin-top: 0.7rem;
+    color: var(--line);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: left;
+    text-wrap: pretty;
+  }
+
+  /* Prislista: mörk skylt med två spalter och prickade linjer fram till priset. */
+  .prices {
+    background: var(--sign);
+    color: var(--paper);
+    padding-block: var(--space-2xl);
+  }
+
+  .prices :focus-visible {
+    outline-color: var(--butter);
+  }
+
+  .price-head {
+    max-width: 44rem;
+    margin: 0 auto clamp(1.75rem, 3.5vw, 2.5rem);
+    text-align: center;
+  }
+
+  .price-head h2 {
+    margin-bottom: 0.6rem;
+    color: var(--paper);
+  }
+
+  .price-head p {
+    margin: 0;
+    color: var(--butter);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+
+  .menu-block {
+    max-width: 62rem;
+    margin-inline: auto;
+  }
+
+  .course {
+    min-width: 0;
+  }
+
+  .dish-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2;
+    column-gap: clamp(2rem, 5vw, 5rem);
+  }
+
+  .dish-list li {
+    break-inside: avoid;
+    margin-bottom: 0.95rem;
+  }
+
+  .dish-line {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  .dish-name {
+    flex: 0 1 auto;
+    color: var(--paper);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .leader {
+    flex: 1 1 auto;
+    min-width: 1rem;
+    border-bottom: 1px dotted rgba(245, 241, 232, 0.45);
+    transform: translateY(-0.28rem);
+  }
+
+  .dish-price {
+    flex: none;
+    color: var(--butter);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .price-link {
+    margin: 1.5rem 0 0;
+    text-align: center;
+  }
+
+  .price-link a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--butter);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .price-link a:hover {
+    color: var(--paper);
+  }
+
+  /* Om salongen: buttergul botten med två betyg. */
+  .about {
+    background: var(--butter);
+    color: var(--sign);
+    padding-block: var(--space-2xl);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .about h2 {
+    margin-bottom: 0.8rem;
+  }
+
+  .about-copy p {
+    max-width: 34rem;
+    font-size: var(--step-1);
+    line-height: 1.5;
+  }
+
+  .about-note {
+    color: var(--muted);
+  }
+
+  .ratings {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .rating {
+    margin: 0;
+    padding-top: 0.75rem;
+    border-top: 2px solid var(--sign);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .rating strong {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(2rem, 3.8vw, 2.9rem);
+    line-height: 0.95;
+  }
+
+  .rating span {
+    display: block;
+  }
+
+  .rating a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--sign);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.22em;
+  }
+
+  .rating a:hover {
+    color: var(--muted);
+  }
+
+  /* Från salongen: kontaktblad med olika stora rutor. */
+  .gallery {
+    padding-block: var(--space-2xl);
+  }
+
+  .gallery-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .gallery-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: var(--step-1);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(0.65rem, 1.5vw, 1rem);
+    align-items: start;
+  }
+
+  .shot {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .shot-1 {
+    grid-column: span 5;
+  }
+
+  .shot-2 {
+    grid-column: span 4;
+  }
+
+  .shot-3 {
+    grid-column: span 3;
+  }
+
+  .shot-4 {
+    grid-column: span 4;
+  }
+
+  .shot-5 {
+    grid-column: span 8;
+    align-self: end;
+  }
+
+  .shot-media img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .shot-1 img,
+  .shot-2 img,
+  .shot-3 img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .shot-4 img {
+    aspect-ratio: 3 / 4;
+    object-position: center top;
+  }
+
+  .shot-5 img {
+    aspect-ratio: 640 / 300;
+  }
+
+  /* Hitta hit: mörk skylt med buttergul öppettidsbricka. */
+  .visit {
+    background: var(--sign);
+    color: var(--paper);
+    padding-block: var(--space-2xl);
+  }
+
+  .visit :focus-visible {
+    outline-color: var(--butter);
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr);
+    gap: clamp(1.75rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .visit h2 {
+    margin-bottom: 1rem;
+    color: var(--paper);
+  }
+
+  .visit-address {
+    font-family: var(--display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    color: var(--paper);
+  }
+
+  .visit-copy p {
+    color: var(--paper);
+  }
+
+  .visit-copy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--paper);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--butter);
+    text-underline-offset: 0.22em;
+  }
+
+  .visit-copy a:hover {
+    color: var(--butter);
+  }
+
+  .source {
+    margin-top: 1.25rem;
+    color: var(--line);
+    font-size: 0.9rem;
+  }
+
+  .visit-copy a.button {
+    display: inline-flex;
+    margin-top: 0.5rem;
+    background: var(--butter);
+    border-color: var(--butter);
+    color: var(--sign);
+    text-decoration: none;
+  }
+
+  .visit-copy a.button:hover {
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--sign);
+  }
+
+  .visit-hours {
+    padding: 1.5rem;
+    background: var(--butter);
+    color: var(--sign);
+  }
+
+  .visit-hours h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .visit-hours table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .visit-hours th,
+  .visit-hours td {
+    padding-block: 0.6rem;
+    border-top: 1px solid rgba(23, 22, 20, 0.25);
+    text-align: left;
+    font-weight: 400;
+    color: var(--sign);
+  }
+
+  .visit-hours td {
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .visit-hours .note {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .foot {
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding-block: 1.5rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .foot p {
+    margin: 0;
+  }
+
+  .to-top {
+    display: none;
+  }
+
+  .mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .about-grid,
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --step-0: 1rem;
+      --step-1: 1.0625rem;
+      --step-2: 1.125rem;
+      --step-3: 1.625rem;
+      --space-2xl: 3.25rem;
+      --rise: 1.25rem;
+    }
+
+    body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      font-size: var(--step-0);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8.8vw, 2.7rem);
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: 1.625rem;
+      line-height: 1.12;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    .top-inner {
+      padding-block: 0.55rem;
+    }
+
+    .brand img {
+      width: 151px;
+    }
+
+    html.js .menu-panel {
+      top: calc(100% + 0.5rem);
+      width: min(21rem, calc(100vw - 2.5rem));
+      padding: 1.1rem 1.25rem 0.9rem;
+    }
+
+    html.js .menu-panel .menu-heading {
+      font-size: 0.875rem;
+    }
+
+    .hero-stage {
+      padding-top: 1.75rem;
+    }
+
+    .hero-shapes {
+      display: none;
+    }
+
+    .hero-inner {
+      width: calc(100% - 2.5rem);
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-lead {
+      margin-top: 0.8rem;
+      font-size: var(--step-1);
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      width: 100%;
+      margin-top: 1.25rem;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .hero-actions .text-link {
+      display: none;
+    }
+
+    .button {
+      min-height: 52px;
+      padding: 0.8rem 1.25rem;
+      font-size: 1.0625rem;
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
+
+    .hero-photo {
+      width: 100%;
+      margin: 1.5rem auto calc(-1 * var(--rise));
+    }
+
+    .hero-photo img {
+      aspect-ratio: 5 / 4;
+      object-position: center top;
+    }
+
+    .hero-photo figcaption {
+      display: none;
+    }
+
+    .price-head {
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .price-head h2 {
+      margin-bottom: 0.45rem;
+    }
+
+    .price-head p {
+      font-size: 1rem;
+    }
+
+    .dish-list {
+      columns: 1;
+    }
+
+    .dish-list li {
+      margin-bottom: 0.85rem;
+    }
+
+    .dish-name,
+    .dish-price {
+      font-size: 1rem;
+    }
+
+    .price-link {
+      margin-top: 1.1rem;
+      text-align: left;
+    }
+
+    .about-grid {
+      gap: 1.5rem;
+    }
+
+    .about h2 {
+      margin-bottom: 0.55rem;
+    }
+
+    .about-copy p {
+      font-size: var(--step-1);
+      line-height: 1.5;
+    }
+
+    .ratings {
+      gap: 1rem;
+    }
+
+    .rating strong {
+      font-size: 2rem;
+    }
+
+    .rating a {
+      min-height: 48px;
+      width: 100%;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(23, 22, 20, 0.25);
+      text-decoration: none;
+    }
+
+    .rating a::after {
+      content: "\2192";
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .gallery-head {
+      margin-bottom: 1.25rem;
+    }
+
+    .gallery-head p {
+      font-size: 1rem;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .shot-1,
+    .shot-4,
+    .shot-5 {
+      grid-column: 1 / -1;
+    }
+
+    .shot-2,
+    .shot-3 {
+      grid-column: span 1;
+    }
+
+    .shot-1 img,
+    .shot-4 img {
+      aspect-ratio: 4 / 3;
+      object-position: center 22%;
+    }
+
+    .shot-2 img,
+    .shot-3 img {
+      aspect-ratio: 1 / 1;
+    }
+
+    .shot-5 img {
+      aspect-ratio: 2 / 1;
+    }
+
+    .visit-grid {
+      gap: 1.75rem;
+    }
+
+    .visit h2 {
+      margin-bottom: 0.7rem;
+    }
+
+    .visit-address {
+      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .visit-copy p:has(> a) {
+      margin: 0 0 0.15rem;
+      font-size: 0.875rem;
+    }
+
+    .visit-copy a:not(.button) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding-block: 0.25rem;
+      border-bottom: 1px solid rgba(245, 241, 232, 0.24);
+      color: var(--paper);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .visit-copy a:not(.button)::after {
+      content: "\2192";
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .visit-copy a:not(.button):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .source {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .visit-copy a.button {
+      width: 100%;
+      margin-top: 1rem;
+      min-height: 52px;
+      font-size: 1.0625rem;
+    }
+
+    .visit-hours {
+      padding: 1.25rem;
+    }
+
+    .visit-hours h3 {
+      font-size: 1.125rem;
+    }
+
+    .visit-hours th,
+    .visit-hours td {
+      padding-block: 0.5rem;
+    }
+
+    .foot {
+      padding-block: 1.35rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .to-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 0.75rem;
+      padding-block: 0.35rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--sign);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .to-top-arrow {
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    .to-top:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .mobile-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      gap: 10px;
+      padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+      background: var(--sign);
+      border-top: 1px solid rgba(245, 241, 232, 0.24);
+      box-shadow: 0 -8px 24px rgba(23, 22, 20, 0.3);
+    }
+
+    .mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      text-decoration: none;
+      line-height: 1.1;
+    }
+
+    .mobile-bar-main {
+      flex: 1 1 auto;
+      padding: 6px 16px;
+      background: var(--butter);
+      border: 2px solid var(--butter);
+      color: var(--sign);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .mobile-bar-call {
+      flex: none;
+      min-width: 84px;
+      padding: 6px 16px;
+      border: 2px solid var(--paper);
+      color: var(--paper);
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .wrap,
+    .hero-inner {
+      width: calc(100% - 2rem);
+    }
+  }
+
+  @media (max-width: 300px) {
+    body {
+      padding-bottom: 0;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Textzoom 200 %: text och rutnät får krympa i stället för att ge horisontell överflytning. */
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a,
+  span,
+  dt,
+  dd,
+  th,
+  td,
+  figcaption {
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    max-width: 100%;
+  }
+</style>

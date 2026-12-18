@@ -1,0 +1,1586 @@
+---
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v2/bai-cha/');
+const title = 'Bai Cha – bubble tea på Drottninggatan 27, Örebro (variant 2)';
+const description =
+  'Bai Cha på plan 3 i Krämaren, Drottninggatan 27 i Örebro. Matcha Cheese, Boba Milk Tea, Crème Brûlée och Mango på Foodora. Öppet mån–fre 10–19, lör 10–17, sön 11–17. Ring 073-646 25 38.';
+const ogImage = absoluteUrl('/og/bai-cha.jpg');
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Drottninggatan+27%2C+702+23+%C3%96rebro';
+const instagram = 'https://www.instagram.com/baicha.orebro/';
+const foodora = 'https://www.foodora.se/restaurant/futx/bai-cha';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const hero = responsiveImage(
+  '/images/baicha/hero.webp',
+  1400,
+  imageWidths,
+  '(max-width: 520px) calc(100vw - 2.5rem), (max-width: 860px) 620px, 920px'
+);
+
+const fontCss = `
+@font-face{font-family:'Baloo 2';src:url('${url('/fonts/baloo-2-400-800-latin.woff2')}') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Asap';src:url('${url('/fonts/asap-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo 2 fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:93.96%;ascent-override:114.95%;descent-override:55.34%;line-gap-override:0%}
+@font-face{font-family:'Asap fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:97.74%;ascent-override:95.15%;descent-override:21.48%;line-gap-override:0%}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  '@id': `${canonical}#business`,
+  name: 'Bai Cha',
+  url: canonical,
+  telephone: '+46736462538',
+  image: absoluteUrl('/images/baicha/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Drottninggatan 27',
+    postalCode: '702 23',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, foodora]
+};
+
+const categories = ['Milk & Tea', 'Boba Flavored', 'Hot Drinks', 'Ice Tea', 'Laktosfritt', 'Lemonade', 'Snacks'];
+const drinks = ['Matcha Cheese', 'Boba Milk Tea', 'Crème Brûlée', 'Mango'];
+const photos = [
+  {
+    src: '/images/baicha/gallery-1.webp',
+    alt: 'Mango sticky rice med färska mangobitar från Bai Cha',
+    caption: 'Mango sticky rice',
+    width: 680,
+    height: 720,
+    ratio: '680 / 720',
+    sizes: '(max-width: 640px) 46vw, (max-width: 960px) 24vw, 262px'
+  },
+  {
+    src: '/images/baicha/gallery-2.webp',
+    alt: 'Mango sticky rice i en mugg från Bai Cha',
+    caption: 'Mango sticky rice i mugg',
+    width: 520,
+    height: 580,
+    ratio: '520 / 580',
+    sizes: '(max-width: 640px) 46vw, (max-width: 960px) 24vw, 262px'
+  },
+  {
+    src: '/images/baicha/gallery-3.webp',
+    alt: 'Grönt te med vattenmelon och is från Bai Cha',
+    caption: 'Grönt te med vattenmelon',
+    width: 520,
+    height: 620,
+    ratio: '520 / 620',
+    sizes: '(max-width: 640px) 46vw, (max-width: 960px) 24vw, 262px'
+  },
+  {
+    src: '/images/baicha/gallery-4.webp',
+    alt: 'Dulce de Leche-milkshake med vispad grädde och kolasås',
+    caption: 'Dulce de Leche-milkshake',
+    width: 640,
+    height: 620,
+    ratio: '640 / 620',
+    sizes: '(max-width: 640px) 46vw, (max-width: 960px) 24vw, 262px'
+  }
+];
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-baicha.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/logos/apple-touch-baicha.png')} />
+    <link rel="preload" href={url('/fonts/baloo-2-400-800-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <style is:inline set:html={fontCss}></style>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body id="topp">
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <!-- Hero: anpassad från Craft Hero på 21st.dev. Formen är behållen, färger och text är Bai Chas. -->
+    <!-- Meny och snabbval: samma beteende som den nuvarande versionen. -->
+
+    <header class="top">
+      <div class="wrap top-inner">
+        <a class="wordmark" href="#topp">
+          <span class="wordmark-name">Bai Cha</span>
+          <span class="wordmark-place">Örebro</span>
+          <span class="sr">, till toppen av sidan</span>
+        </a>
+        <div class="menu-wrap">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="meny">
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="sr menu-text">Öppna meny</span>
+          </button>
+          <nav class="menu-panel" id="meny" aria-label="Meny">
+            <div class="menu-group">
+              <p class="menu-heading">På sidan</p>
+              <ul>
+                <li><a href="#drycker">Drycker</a></li>
+                <li><a href="#om">Om Bai Cha</a></li>
+                <li><a href="#foton">Sött i flödet</a></li>
+                <li><a href="#hitta">Hitta hit</a></li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <p class="menu-heading">Kontakt</p>
+              <ul>
+                <li><a href="tel:+46736462538">Ring 073-646 25 38</a></li>
+                <li><a href={foodora} target="_blank" rel="noopener noreferrer">Se menyn på Foodora<span class="sr"> (öppnas i ny flik)</span></a></li>
+                <li><a href={mapUrl} target="_blank" rel="noopener noreferrer">Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span></a></li>
+                <li><a href={instagram} target="_blank" rel="noopener noreferrer">Instagram<span class="sr"> (öppnas i ny flik)</span></a></li>
+              </ul>
+            </div>
+            <div class="menu-group">
+              <p class="menu-heading">Jämför</p>
+              <ul>
+                <li><a href={url('/bai-cha/')}>Nuvarande version</a></li>
+                <li><a href={url('/v2/')}>Alla varianter</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="innehall">
+      <section class="hero" aria-labelledby="hero-titel">
+        <div class="hero-stage">
+          <div class="hero-shapes" aria-hidden="true">
+            <span class="shape shape-1"></span>
+            <span class="shape shape-2"></span>
+          </div>
+          <div class="hero-inner">
+            <div class="hero-copy">
+              <h1 id="hero-titel">Bubble tea på Drottninggatan 27</h1>
+              <p class="hero-lead">Örebros första bubble tea-café. Sedan 2020.</p>
+              <div class="hero-actions">
+                <a class="button" href={foodora} target="_blank" rel="noopener noreferrer">
+                  Se menyn på Foodora<span class="sr"> (öppnas i ny flik)</span>
+                </a>
+                <a class="text-link" href="#hitta">Hitta hit</a>
+              </div>
+            </div>
+            <figure class="hero-photo">
+              <img
+                {...hero}
+                alt="En Bai Cha-kopp med kolasås och tapiokapärlor framför den gröna neonskylten"
+                width="1400"
+                height="880"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="drinks" id="drycker" aria-labelledby="drycker-titel">
+        <div class="wrap">
+          <div class="drinks-grid">
+            <div class="drinks-intro">
+              <h2 id="drycker-titel">Drycker på Foodora</h2>
+              <p class="drinks-lead">
+                Kategorierna och några kända drycker från Foodora. På Foodora gäller leveranspriser.
+                I butiken gäller butikens priser.
+              </p>
+              <h3>Kategorier</h3>
+              <ul class="categories">
+                {categories.map((category) => <li>{category}</li>)}
+              </ul>
+              <a class="button" href={foodora} target="_blank" rel="noopener noreferrer">
+                Öppna menyn på Foodora<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </div>
+            <div class="drinks-list">
+              <h3>Några drycker</h3>
+              <ul>
+                {
+                  drinks.map((name) => (
+                    <li class="drink">
+                      <span class="drink-name">{name}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="om" aria-labelledby="om-titel">
+        <div class="wrap about-grid">
+          <div class="about-copy">
+            <h2 id="om-titel">Om Bai Cha</h2>
+            <p>Ett bubble tea-café på plan 3 i Krämaren. Här serveras söta drycker med tapiokapärlor.</p>
+            <p class="rating">
+              <span><strong>4,2 av 5</strong> på Google, 169 omdömen.</span>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                Se omdömen<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+          </div>
+          <figure class="about-photo">
+            <img
+              {...responsiveImage(
+                '/images/baicha/about.webp',
+                1400,
+                imageWidths,
+                '(max-width: 860px) calc(100vw - 2.5rem), 45vw, 520px'
+              )}
+              alt="En hand räcker över en Bai Cha-kopp med kolasås och tapiokapärlor"
+              width="1400"
+              height="880"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <section class="photos" id="foton" aria-labelledby="foton-titel">
+        <div class="wrap">
+          <div class="photos-head">
+            <h2 id="foton-titel">Sött i flödet</h2>
+            <p>Några bilder från Instagram.</p>
+          </div>
+          <div class="photo-grid">
+            {
+              photos.map((photo, index) => (
+                <figure class={`photo photo-${index + 1}`}>
+                  <div class="photo-media">
+                    <img
+                      {...responsiveImage(photo.src, photo.width, imageWidths, photo.sizes)}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      style={`aspect-ratio: ${photo.ratio}`}
+                    />
+                  </div>
+                  <figcaption>{photo.caption}</figcaption>
+                </figure>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="visit" id="hitta" aria-labelledby="hitta-titel">
+        <div class="wrap visit-grid">
+          <div class="visit-copy">
+            <h2 id="hitta-titel">Hitta till Krämaren</h2>
+            <p class="visit-address">
+              Drottninggatan 27<br />
+              702 23 Örebro
+            </p>
+            <p>Plan 3 i Krämaren.</p>
+            <p class="visit-open">Mån–fre 10–19, lör 10–17, sön 11–17.</p>
+            <p>
+              <a href="tel:+46736462538">073-646 25 38</a>
+            </p>
+            <p>
+              <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                Öppna i Google Maps<span class="sr"> (öppnas i ny flik)</span>
+              </a>
+            </p>
+            <p class="source">Uppgifterna är hämtade från Google Maps, Krämaren, Foodora och Instagram.</p>
+          </div>
+          <div class="visit-hours">
+            <h3>Öppettider</h3>
+            <table>
+              <tbody>
+                <tr>
+                  <th scope="row">Måndag–fredag</th>
+                  <td>10–19</td>
+                </tr>
+                <tr>
+                  <th scope="row">Lördag</th>
+                  <td>10–17</td>
+                </tr>
+                <tr>
+                  <th scope="row">Söndag</th>
+                  <td>11–17</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="wrap">
+      <a class="to-top" href="#topp">Till toppen<span class="to-top-arrow" aria-hidden="true">↑</span></a>
+    </div>
+
+    <footer class="foot">
+      <div class="wrap">
+        <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
+      </div>
+    </footer>
+    <div class="mobile-bar" role="group" aria-label="Snabbval">
+      <a class="mobile-bar-main" href={foodora} target="_blank" rel="noopener noreferrer">
+        Se menyn<span class="sr"> på Foodora (öppnas i ny flik)</span>
+      </a>
+      <a class="mobile-bar-call" href="tel:+46736462538">Ring<span class="sr"> 073-646 25 38</span></a>
+    </div>
+    <script is:inline>
+      (function () {
+        var toggle = document.querySelector('.menu-toggle');
+        var panel = document.getElementById('meny');
+        if (!toggle || !panel) return;
+        var label = toggle.querySelector('.menu-text');
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.classList.toggle('is-open', open);
+          if (label) label.textContent = open ? 'Stäng meny' : 'Öppna meny';
+        }
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', function (event) {
+          if (toggle.getAttribute('aria-expanded') !== 'true') return;
+          if (panel.contains(event.target) || toggle.contains(event.target)) return;
+          setOpen(false);
+        });
+        panel.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setOpen(false);
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --ink: #0d1b15;
+    --mint: #a8f0c2;
+    --mango: #f6b94a;
+    --coral: #e8835c;
+    --cream: #f7f2e8;
+    --muted: #c7d5ca;
+    --heading: 'Baloo 2', 'Baloo 2 fallback', sans-serif;
+    --step-0: 1.0625rem;
+    --step-1: 1.25rem;
+    --step-2: 1.6rem;
+    --step-3: clamp(2rem, 4.2vw, 3.1rem);
+    --step-4: clamp(2.4rem, 6.2vw, 4.8rem);
+    --space-2xl: clamp(4rem, 9vw, 7rem);
+    --rise: clamp(2rem, 5vw, 4rem);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--cream);
+  }
+
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Asap', 'Asap fallback', sans-serif;
+    font-size: var(--step-0);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: var(--ink);
+    text-underline-offset: 0.18em;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    margin: 0;
+    font-family: var(--heading);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--step-4);
+  }
+
+  h2 {
+    font-size: var(--step-3);
+  }
+
+  h3 {
+    font-size: var(--step-2);
+  }
+
+  p {
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+  }
+
+  .wrap {
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.7rem 1rem;
+    background: var(--ink);
+    color: var(--cream);
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .top {
+    position: relative;
+    z-index: 30;
+    border-bottom: 2px solid var(--ink);
+    background: var(--cream);
+  }
+
+  .top-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 1rem;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1;
+  }
+
+  .wordmark-name {
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: 1.65rem;
+  }
+
+  .wordmark-place {
+    margin-top: 0.2rem;
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .menu-wrap {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .menu-toggle:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .menu-bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+  }
+
+  .menu-bars span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  html:not(.js) .menu-wrap {
+    flex-basis: 100%;
+  }
+
+  .menu-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+  }
+
+  .menu-heading {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--heading);
+    font-size: 1rem;
+  }
+
+  .menu-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .menu-panel a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--mango);
+    text-underline-offset: 0.2em;
+  }
+
+  html.js .top-inner {
+    flex-wrap: nowrap;
+  }
+
+  html.js .wordmark {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html.js .menu-wrap {
+    flex: none;
+  }
+
+  html.js .menu-toggle {
+    display: inline-flex;
+  }
+
+  html.js .menu-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 40;
+    width: min(19rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  html.js .menu-panel.is-open {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-group {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  html.js .menu-panel .menu-group + .menu-group {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(13, 27, 21, 0.2);
+  }
+
+  html.js .menu-panel ul {
+    display: block;
+  }
+
+  html.js .menu-panel li + li {
+    border-top: 1px solid rgba(13, 27, 21, 0.2);
+  }
+
+  html.js .menu-panel a {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+    font-weight: 700;
+  }
+
+  html.js .menu-panel .menu-group:first-child a {
+    font-family: var(--heading);
+    font-size: 1.1rem;
+  }
+
+  /* Hero: mint scen med centrerad text och bilden som reser sig ur scenen. */
+  .hero-stage {
+    position: relative;
+    background: var(--mint);
+    color: var(--ink);
+    padding-block: clamp(2.75rem, 6.5vw, 5.25rem) 0;
+  }
+
+  .hero-shapes {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-shapes span {
+    position: absolute;
+    display: block;
+  }
+
+  .shape-1 {
+    left: -6%;
+    bottom: 0;
+    width: 36%;
+    height: 52%;
+    background: var(--coral);
+    transform: rotate(-4deg);
+    transform-origin: bottom left;
+  }
+
+  .shape-2 {
+    right: -6%;
+    bottom: 0;
+    width: 28%;
+    height: 40%;
+    background: var(--mango);
+    transform: rotate(4deg);
+    transform-origin: bottom right;
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    width: min(1120px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-copy {
+    max-width: 46rem;
+  }
+
+  .hero h1 {
+    color: var(--ink);
+  }
+
+  .hero-lead {
+    margin: 1.15rem 0 0;
+    color: var(--ink);
+    font-size: var(--step-1);
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.8rem 1.35rem;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    color: var(--cream);
+    font-family: 'Asap', 'Asap fallback', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .button:hover {
+    background: var(--coral);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--coral);
+    text-underline-offset: 0.25em;
+  }
+
+  .text-link:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  .hero-photo {
+    position: relative;
+    z-index: 2;
+    width: min(920px, 100%);
+    margin: clamp(2.25rem, 5vw, 3.5rem) auto calc(-1 * var(--rise));
+  }
+
+  .hero-photo img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
+  /* Drycker: mörk grön meny med drycker i korta rader. */
+  .drinks {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: var(--space-2xl);
+  }
+
+  .drinks :focus-visible {
+    outline-color: var(--mint);
+  }
+
+  .drinks-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+
+  .drinks h2 {
+    margin-bottom: 1rem;
+    color: var(--cream);
+  }
+
+  .drinks h3 {
+    margin-bottom: 0.6rem;
+    color: var(--mango);
+    font-size: var(--step-1);
+  }
+
+  .drinks-lead {
+    margin-bottom: 1.5rem;
+    color: var(--muted);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .categories {
+    display: block;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    list-style: none;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  .categories li {
+    display: inline-block;
+    color: var(--cream);
+  }
+
+  .categories li + li::before {
+    content: "\00b7";
+    margin: 0 0.55rem;
+    color: var(--mango);
+    font-weight: 700;
+  }
+
+  .drinks .button {
+    background: var(--mango);
+    border-color: var(--mango);
+    color: var(--ink);
+  }
+
+  .drinks .button:hover {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: var(--ink);
+  }
+
+  .drinks-list ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .drink {
+    padding-block: 0.85rem;
+    border-top: 1px solid rgba(247, 242, 232, 0.22);
+    border-left: 8px solid var(--mango);
+    padding-left: 1rem;
+  }
+
+  .drink:nth-child(2) {
+    border-left-color: var(--coral);
+  }
+
+  .drink:nth-child(3) {
+    border-left-color: var(--mint);
+  }
+
+  .drink:nth-child(4) {
+    border-left-color: var(--mango);
+    border-bottom: 1px solid rgba(247, 242, 232, 0.22);
+  }
+
+  .drink-name {
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    line-height: 1.15;
+    color: var(--cream);
+  }
+
+  /* Om Bai Cha: korallrött band. */
+  .about {
+    background: var(--coral);
+    color: var(--ink);
+    padding-block: var(--space-2xl);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(1.75rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .about h2 {
+    margin-bottom: 0.85rem;
+  }
+
+  .about-copy > p:not(.rating) {
+    max-width: 34rem;
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.25rem;
+    margin: 1.25rem 0 0;
+    font-size: 1.05rem;
+  }
+
+  .rating strong {
+    font-family: var(--heading);
+    font-size: 1.35rem;
+  }
+
+  .about-copy a,
+  .rating a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  .rating a {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.35rem 0.9rem;
+    text-decoration: none;
+  }
+
+  .rating a:hover {
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  .about-photo {
+    margin: 0;
+  }
+
+  .about-photo img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+
+  /* Sött i flödet: fyra bilder i rad med förskjutna rutor. */
+  .photos {
+    padding-block: var(--space-2xl);
+  }
+
+  .photos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.35rem 2rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .photos-head p {
+    margin: 0;
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.6vw, 1.1rem);
+    align-items: start;
+  }
+
+  .photo {
+    margin: 0;
+  }
+
+  .photo:nth-child(even) {
+    margin-top: 2.5rem;
+  }
+
+  .photo-media img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .photo figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  /* Hitta hit: mörk botten med mintfärgad öppettidstabell. */
+  .visit {
+    background: var(--ink);
+    color: var(--cream);
+    padding-block: var(--space-2xl);
+  }
+
+  .visit :focus-visible {
+    outline-color: var(--mint);
+  }
+
+  .visit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr);
+    gap: clamp(1.75rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .visit h2 {
+    margin-bottom: 1rem;
+    color: var(--cream);
+  }
+
+  .visit-address {
+    font-family: var(--heading);
+    font-weight: 700;
+    font-size: var(--step-2);
+    line-height: 1.25;
+    color: var(--cream);
+  }
+
+  .visit-open {
+    color: var(--mango);
+    font-weight: 600;
+  }
+
+  .visit-copy p {
+    color: var(--cream);
+  }
+
+  .visit-copy a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--cream);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--mint);
+    text-underline-offset: 0.22em;
+  }
+
+  .visit-copy a:hover {
+    color: var(--mango);
+  }
+
+  .source {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .visit-hours {
+    padding: 1.5rem;
+    background: var(--mint);
+    color: var(--ink);
+  }
+
+  .visit-hours h3 {
+    margin-bottom: 0.5rem;
+    font-size: var(--step-2);
+  }
+
+  .visit-hours table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .visit-hours th,
+  .visit-hours td {
+    padding-block: 0.6rem;
+    border-top: 1px solid rgba(13, 27, 21, 0.22);
+    text-align: left;
+    font-weight: 400;
+    color: var(--ink);
+  }
+
+  .visit-hours td {
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .foot {
+    border-top: 2px solid var(--ink);
+    padding-block: 1.5rem;
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+
+  .foot p {
+    margin: 0;
+  }
+
+  .to-top {
+    display: none;
+  }
+
+  .mobile-bar {
+    display: none;
+  }
+
+  @media (max-width: 860px) {
+    .drinks-grid,
+    .about-grid,
+    .visit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --step-0: 1rem;
+      --step-1: 1.0625rem;
+      --step-2: 1.125rem;
+      --step-3: 1.625rem;
+      --space-2xl: 3.25rem;
+      --rise: 1.25rem;
+    }
+
+    body {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+      font-size: var(--step-0);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+    }
+
+    p {
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 8.6vw, 2.6rem);
+      line-height: 1.08;
+    }
+
+    h2 {
+      font-size: 1.625rem;
+      line-height: 1.12;
+    }
+
+    h3 {
+      font-size: 1.125rem;
+      line-height: 1.25;
+    }
+
+    .top-inner {
+      padding-block: 0.65rem;
+    }
+
+    .wordmark-name {
+      font-size: 1.55rem;
+    }
+
+    .wordmark-place {
+      margin-top: 0.1rem;
+      font-size: 0.8125rem;
+    }
+
+    html.js .menu-panel {
+      top: calc(100% + 0.5rem);
+      width: min(21rem, calc(100vw - 2.5rem));
+      padding: 1.1rem 1.25rem 0.9rem;
+    }
+
+    html.js .menu-panel .menu-heading {
+      font-size: 0.875rem;
+    }
+
+    .hero-stage {
+      padding-top: 1.75rem;
+    }
+
+    .hero-shapes {
+      display: none;
+    }
+
+    .hero-inner {
+      width: calc(100% - 2.5rem);
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .hero-lead {
+      margin-top: 0.8rem;
+      font-size: var(--step-1);
+      line-height: 1.5;
+    }
+
+    .hero-actions {
+      width: 100%;
+      margin-top: 1.25rem;
+      justify-content: flex-start;
+      gap: 0;
+    }
+
+    .hero-actions .text-link {
+      display: none;
+    }
+
+    .button {
+      min-height: 52px;
+      padding: 0.8rem 1.25rem;
+      font-size: 1.0625rem;
+    }
+
+    .hero-actions .button {
+      width: 100%;
+    }
+
+    .hero-photo {
+      width: 100%;
+      margin: 1.5rem auto calc(-1 * var(--rise));
+    }
+
+    .hero-photo img {
+      aspect-ratio: 4 / 3;
+      object-position: center 62%;
+    }
+
+    .drinks-grid {
+      gap: 2rem;
+    }
+
+    .drinks h2 {
+      margin-bottom: 0.7rem;
+    }
+
+    .drinks-lead {
+      margin-bottom: 1.25rem;
+      font-size: var(--step-1);
+      line-height: 1.5;
+    }
+
+    .drinks h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.0625rem;
+    }
+
+    .categories {
+      margin-bottom: 1.4rem;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .drinks .button {
+      width: 100%;
+    }
+
+    .drink {
+      padding-block: 0.65rem;
+      padding-left: 0.85rem;
+      border-left-width: 6px;
+    }
+
+    .drink-name {
+      font-size: 1.55rem;
+    }
+
+    .about-grid {
+      gap: 1.5rem;
+    }
+
+    .about h2 {
+      margin-bottom: 0.6rem;
+    }
+
+    .about-copy > p:not(.rating) {
+      font-size: var(--step-1);
+      line-height: 1.5;
+    }
+
+    .rating {
+      margin-top: 0.9rem;
+      gap: 0.5rem 1rem;
+      font-size: 1rem;
+    }
+
+    .rating strong {
+      font-size: 1.25rem;
+    }
+
+    .about-photo img {
+      aspect-ratio: 16 / 10;
+    }
+
+    .photos-head {
+      margin-bottom: 1.25rem;
+    }
+
+    .photos-head p {
+      font-size: 1rem;
+    }
+
+    .photo-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .photo:nth-child(even) {
+      margin-top: 0;
+    }
+
+    .photo-media img {
+      aspect-ratio: 1 / 1 !important;
+    }
+
+    .photo figcaption {
+      font-size: 0.875rem;
+    }
+
+    .visit-grid {
+      gap: 1.75rem;
+    }
+
+    .visit h2 {
+      margin-bottom: 0.7rem;
+    }
+
+    .visit-address {
+      margin-bottom: 0.6rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+    }
+
+    .visit-open {
+      margin-bottom: 0.75rem;
+    }
+
+    .visit-copy p:has(> a) {
+      margin: 0 0 0.15rem;
+      font-size: 0.875rem;
+    }
+
+    .visit-copy a:not(.button) {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      min-height: 48px;
+      padding-block: 0.25rem;
+      border-bottom: 1px solid rgba(247, 242, 232, 0.22);
+      color: var(--cream);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+
+    .visit-copy a:not(.button)::after {
+      content: "\2192";
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+      opacity: 0.7;
+    }
+
+    .visit-copy a:not(.button):hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .source {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+    }
+
+    .visit-hours {
+      padding: 1.25rem;
+    }
+
+    .visit-hours h3 {
+      font-size: 1.125rem;
+    }
+
+    .visit-hours th,
+    .visit-hours td {
+      padding-block: 0.5rem;
+    }
+
+    .foot {
+      padding-block: 1.35rem 1.5rem;
+      font-size: 0.875rem;
+    }
+
+    .to-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+      margin-bottom: 0.75rem;
+      padding-block: 0.35rem;
+      border-bottom: 1px solid rgba(13, 27, 21, 0.25);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      text-decoration: none;
+    }
+
+    .to-top-arrow {
+      flex: none;
+      font-family: system-ui, sans-serif;
+      font-weight: 400;
+    }
+
+    .to-top:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .mobile-bar {
+      display: flex;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      gap: 10px;
+      padding: 10px 20px calc(10px + env(safe-area-inset-bottom));
+      background: var(--cream);
+      border-top: 2px solid var(--ink);
+      box-shadow: 0 -8px 24px rgba(13, 27, 21, 0.12);
+    }
+
+    .mobile-bar a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      text-decoration: none;
+      line-height: 1.1;
+    }
+
+    .mobile-bar-main {
+      flex: 1 1 auto;
+      padding: 6px 16px;
+      background: var(--ink);
+      border: 2px solid var(--ink);
+      color: var(--cream);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .mobile-bar-call {
+      flex: none;
+      min-width: 84px;
+      padding: 6px 16px;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .wrap,
+    .hero-inner {
+      width: calc(100% - 2rem);
+    }
+  }
+
+  @media (max-width: 300px) {
+    body {
+      padding-bottom: 0;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
+  /* Textzoom 200 %: text och rutnät får krympa i stället för att ge horisontell överflytning. */
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  a,
+  span,
+  dt,
+  dd,
+  th,
+  td,
+  figcaption {
+    overflow-wrap: anywhere;
+  }
+
+  .button {
+    max-width: 100%;
+  }
+</style>

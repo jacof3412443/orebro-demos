@@ -467,7 +467,7 @@ function common(html, label, { requireNoindex = true } = {}) {
   // Alla interna länkar ska peka på en fil som finns i dist.
   for (const m of html.matchAll(/href="(\/orebro-demos\/[^"#?]*)"/g)) {
     const rel = m[1].replace(/^\/orebro-demos\//, '');
-    const target = rel.endsWith('/') ? `${rel}index.html` : rel;
+    const target = rel === '' ? 'index.html' : rel.endsWith('/') ? `${rel}index.html` : rel;
     if (!exists(target)) fail(`${label}: intern länk saknar fil: ${m[1]}`);
   }
 
@@ -521,7 +521,7 @@ function checkForbidden(html, label) {
 }
 
 const seen = { title: new Map(), description: new Map(), image: new Map() };
-function checkUnique(html, label) {
+function checkUnique(html, label, { allowSameImage = false } = {}) {
   const title = (html.match(/<title>([^<]+)<\/title>/) || [])[1] || '';
   const description = meta(html, 'description');
   const image = meta(html, 'og:image');
@@ -531,6 +531,7 @@ function checkUnique(html, label) {
     ['image', image]
   ]) {
     if (!value) continue;
+    if (key === 'image' && allowSameImage) continue;
     if (seen[key].has(value)) fail(`${label}: ${key} är inte unik (samma som ${seen[key].get(value)})`);
     else seen[key].set(value, label);
   }
@@ -579,6 +580,45 @@ for (const [slug, c] of Object.entries(checks)) {
   console.log(`  ok: ${c.must.length} faktatexter, ${imgs.length} bilder, ${urls.length} externa länkar, ${scripts.length} skript`);
 }
 
+// Variant 2: egna adresser under /v2/. Samma fakta, samma kontroller, samma OG-bild per bolag.
+for (const [slug, c] of Object.entries(checks)) {
+  const label = `v2/${slug}`;
+  console.log(label);
+  const html = read(`${label}/index.html`);
+  const t = text(html);
+  for (const m of c.must) if (!t.includes(m)) fail(`${label}: saknar "${m}"`);
+  for (const m of c.mustNot) if (t.includes(m)) fail(`${label}: ska inte innehålla "${m}"`);
+  if (c.noPrice && /\d+\s*kr\b/.test(t)) fail(`${label}: innehåller pris trots att priser inte är publicerade`);
+  for (const l of c.links) if (!html.includes(l)) fail(`${label}: länken saknas: ${l}`);
+  if (c.logo && !html.includes(c.logo)) fail(`${label}: logotypen saknas: ${c.logo}`);
+  if (c.og && !html.includes(c.og)) fail(`${label}: og-bilden saknas i sidan: ${c.og}`);
+  if (c.og && !exists(c.og)) fail(`${label}: og-bilden saknas i dist: ${c.og}`);
+  checkForbidden(html, label);
+  checkUnique(html, label, { allowSameImage: true });
+
+  const { urls, imgs, scripts } = common(html, label);
+
+  const preloadFonts = html.match(/<link rel="preload"[^>]*as="font"[^>]*>/g) || [];
+  const preloadImages = html.match(/<link rel="preload"[^>]*as="image"[^>]*>/g) || [];
+  if (preloadFonts.length !== 1) {
+    fail(`${label}: ska preloada exakt en typsnittsfil, har ${preloadFonts.length}`);
+  }
+  if (preloadImages.length !== 1) {
+    fail(`${label}: ska preloada exakt en hero-bild, har ${preloadImages.length}`);
+  }
+  const heroPreload = preloadImages[0] || '';
+  if (!/imagesrcset="/.test(heroPreload) || !/imagesizes="/.test(heroPreload)) {
+    fail(`${label}: hero-preload saknar imagesrcset eller imagesizes`);
+  }
+  if (!/fetchpriority="high"/.test(heroPreload)) {
+    fail(`${label}: hero-preload saknar fetchpriority high`);
+  }
+  validateBusinessLd(html, label, c.ld, canonicalFor(label));
+  if (!html.includes(`/orebro-demos/${slug}/`)) fail(`${label}: länkar inte till nuvarande version`);
+  if (!html.includes('/orebro-demos/v2/')) fail(`${label}: länkar inte till /v2/`);
+  console.log(`  ok: ${c.must.length} faktatexter, ${imgs.length} bilder, ${urls.length} externa länkar, ${scripts.length} skript`);
+}
+
 // OG-bildernas storlek.
 if (sharp) {
   for (const c of Object.values(checks)) {
@@ -596,7 +636,12 @@ if (sharp) {
     }
   }
 
-  for (const rel of ['index.html', '404.html', ...Object.keys(checks).map((slug) => `${slug}/index.html`)]) {
+  for (const rel of [
+    'index.html',
+    '404.html',
+    'v2/index.html',
+    ...Object.keys(checks).flatMap((slug) => [`${slug}/index.html`, `v2/${slug}/index.html`])
+  ]) {
     const html = read(rel);
     for (const im of html.matchAll(/<img\b[^>]*>/g)) {
       const srcset = (im[0].match(/\bsrcset="([^"]+)"/) || [])[1] || '';
@@ -633,6 +678,19 @@ for (const slug of Object.keys(checks)) {
 }
 if (!exists('og/oversikt.jpg')) fail('index: og/oversikt.jpg saknas');
 console.log('  ok: förteckning med länkar till alla fem');
+
+// Variant 2-översikten
+console.log('v2');
+const idx2 = read('v2/index.html');
+common(idx2, 'v2');
+checkForbidden(idx2, 'v2');
+checkUnique(idx2, 'v2', { allowSameImage: true });
+for (const slug of Object.keys(checks)) {
+  if (!idx2.includes(`/orebro-demos/v2/${slug}/`)) fail(`v2: listan länkar inte till v2/${slug}`);
+  if (!idx2.includes(`/orebro-demos/${slug}/`)) fail(`v2: listan länkar inte till nuvarande ${slug}`);
+}
+if (!exists('og/oversikt.jpg')) fail('v2: og/oversikt.jpg saknas');
+console.log('  ok: variant 2-översikt med länkar till alla fem och till nuvarande version');
 
 // 404
 console.log('404');

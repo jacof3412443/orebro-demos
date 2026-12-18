@@ -1,0 +1,666 @@
+---
+import { url, absoluteUrl } from '../../utils/url';
+
+const canonical = absoluteUrl('/v2/');
+const title = 'Örebro-demos – variant 2 med ny layout för fem lokala bolag';
+const description =
+  'Jämför variant 2 av fem demosidor för lokala bolag i Örebro: Kafé Karsbjer, Bai Cha, HairbyKiiba, RS Barber och Salong Drottninggatan. Ny layout, samma fakta.';
+const ogImage = absoluteUrl('/og/oversikt.jpg');
+
+const fontCss = `
+@font-face{font-family:'Bree Serif';src:url('${url('/fonts/bree-serif-400-latin.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:109.35%;ascent-override:98.76%;descent-override:25.61%;line-gap-override:0%}
+`;
+
+const pages = [
+  {
+    name: 'Kafé Karsbjer',
+    kind: 'Kafé och bagarstuga',
+    address: 'Bertil Waldéns gata 1A, Wadköping',
+    hours: 'Öppet tis–sön 10–16',
+    href: '/v2/kafe-karsbjer/',
+    old: '/kafe-karsbjer/'
+  },
+  {
+    name: 'Bai Cha',
+    kind: 'Bubble tea-café',
+    address: 'Drottninggatan 27, plan 3 i Krämaren',
+    hours: 'Öppet mån–fre 10–19, lör 10–17, sön 11–17',
+    href: '/v2/bai-cha/',
+    old: '/bai-cha/'
+  },
+  {
+    name: 'HairbyKiiba',
+    kind: 'Frisör',
+    address: 'Trädgårdsgatan 22B',
+    hours: 'Öppet mån–tors 10–17, fre 10–18, lör 12–18',
+    href: '/v2/hairbykiiba/',
+    old: '/hairbykiiba/'
+  },
+  {
+    name: 'RS Barber',
+    kind: 'Barbershop',
+    address: 'Jakobsgatan 23B',
+    hours: 'Öppet alla dagar 10–20',
+    href: '/v2/rs-barber/',
+    old: '/rs-barber/'
+  },
+  {
+    name: 'Salong Drottninggatan',
+    kind: 'Barbershop och frisör',
+    address: 'Drottninggatan 21',
+    hours: 'Öppet mån–fre 10–18, lör 10–16',
+    href: '/v2/salong-drottninggatan/',
+    old: '/salong-drottninggatan/'
+  }
+];
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-oversikt.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/logos/apple-touch-oversikt.png')} />
+    <link rel="preload" href={url('/fonts/bree-serif-400-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={fontCss}></style>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+    <header class="top">
+      <div class="top-inner">
+        <a class="wordmark" href="#innehall">
+          <span class="wordmark-name">Örebro-demos</span>
+          <span class="wordmark-tag">Variant 2</span>
+        </a>
+        <div class="menu-wrap">
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="meny">
+            <span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span class="sr menu-text">Öppna meny</span>
+          </button>
+          <nav class="menu-panel" id="meny" aria-label="Meny">
+            <div class="menu-group">
+              <p class="menu-heading">Variant 2</p>
+              <ul>
+                {
+                  pages.map((page) => (
+                    <li>
+                      <a href={url(page.href)}>{page.name}</a>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+            <div class="menu-group">
+              <p class="menu-heading">Jämför</p>
+              <ul>
+                <li><a href={url('/')}>Nuvarande översikt</a></li>
+              </ul>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <main id="innehall">
+      <p class="kicker">Ny layout, samma fakta</p>
+      <h1>Örebro-demos – variant 2</h1>
+      <p class="intro">
+        Fem demosidor för lokala bolag i Örebro, byggda med en ny layoutidé. Jämför varje sida med den
+        nuvarande versionen. Inget är skickat till eller visat för bolagen.
+      </p>
+      <h2>Sidorna i variant 2</h2>
+      <ul class="pages">
+        {
+          pages.map((page) => (
+            <li>
+              <div class="row-main">
+                <a class="page-link" href={url(page.href)}>{page.name}</a>
+                <span class="meta">{page.kind}. {page.address}.</span>
+                <span class="hours">{page.hours}</span>
+              </div>
+              <a class="compare" href={url(page.old)}>
+                Jämför med nuvarande version<span class="sr"> av {page.name}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+    <footer>
+      <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
+    </footer>
+    <script is:inline>
+      (function () {
+        var toggle = document.querySelector('.menu-toggle');
+        var panel = document.getElementById('meny');
+        if (!toggle || !panel) return;
+        var label = toggle.querySelector('.menu-text');
+        function setOpen(open) {
+          toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+          panel.classList.toggle('is-open', open);
+          if (label) label.textContent = open ? 'Stäng meny' : 'Öppna meny';
+        }
+        toggle.addEventListener('click', function () {
+          setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+        });
+        document.addEventListener('keydown', function (event) {
+          if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+          }
+        });
+        document.addEventListener('click', function (event) {
+          if (toggle.getAttribute('aria-expanded') !== 'true') return;
+          if (panel.contains(event.target) || toggle.contains(event.target)) return;
+          setOpen(false);
+        });
+        panel.addEventListener('click', function (event) {
+          if (event.target.closest('a')) setOpen(false);
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --paper: #f4f1ea;
+    --ink: #111111;
+    --soft: #444444;
+    --line: #c9c4b8;
+    --mark: #b83a24;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 40;
+    padding: 0.7rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  .top {
+    position: relative;
+    z-index: 30;
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+  }
+
+  .top-inner {
+    width: min(820px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 1rem;
+  }
+
+  .wordmark {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.6rem;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.1;
+  }
+
+  .wordmark-name {
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
+    font-size: 1.4rem;
+  }
+
+  .wordmark-tag {
+    color: var(--mark);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .menu-wrap {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  .menu-toggle:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .menu-bars {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 22px;
+    height: 16px;
+  }
+
+  .menu-bars span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.18s ease, opacity 0.18s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-bars span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .menu-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    font-size: 0.95rem;
+  }
+
+  html:not(.js) .menu-wrap {
+    flex-basis: 100%;
+  }
+
+  .menu-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 1rem;
+  }
+
+  .menu-heading {
+    margin: 0;
+    color: var(--soft);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .menu-group ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .menu-panel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu-panel a:hover {
+    color: var(--soft);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  html.js .top-inner {
+    flex-wrap: nowrap;
+  }
+
+  html.js .wordmark {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html.js .menu-wrap {
+    flex: none;
+  }
+
+  html.js .menu-toggle {
+    display: inline-flex;
+  }
+
+  html.js .menu-panel {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.6rem);
+    right: 0;
+    z-index: 40;
+    width: min(19rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 7rem);
+    max-height: calc(100dvh - 7rem);
+    overflow-y: auto;
+    padding: 1.25rem 1.25rem 1rem;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  html.js .menu-panel.is-open {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-group {
+    display: block;
+  }
+
+  html.js .menu-panel .menu-group + .menu-group {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  html.js .menu-panel .menu-heading {
+    margin-bottom: 0.25rem;
+  }
+
+  html.js .menu-panel ul {
+    display: block;
+  }
+
+  html.js .menu-panel li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  html.js .menu-panel a {
+    display: flex;
+    width: 100%;
+    min-height: 46px;
+  }
+
+  main {
+    width: min(820px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 6vw, 4rem) 3rem;
+  }
+
+  .kicker {
+    margin: 0 0 0.6rem;
+    color: var(--mark);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  h1 {
+    margin: 0 0 0.85rem;
+    font-family: 'Bree Serif', 'Bree Serif fallback', serif;
+    font-weight: 400;
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  .intro {
+    margin: 0;
+    max-width: 44rem;
+    color: var(--soft);
+    text-wrap: pretty;
+  }
+
+  h2 {
+    margin: 2.5rem 0 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .pages {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 2px solid var(--ink);
+  }
+
+  .pages li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .pages li:last-child {
+    border-bottom: 0;
+  }
+
+  .row-main {
+    flex: 1 1 22rem;
+    min-width: 0;
+  }
+
+  .page-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+    transition: color 0.18s ease;
+  }
+
+  .page-link:hover {
+    color: var(--mark);
+  }
+
+  .meta {
+    display: block;
+    margin-top: 0.1rem;
+    color: var(--soft);
+    font-size: 0.95rem;
+    text-wrap: pretty;
+  }
+
+  .hours {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    overflow-wrap: break-word;
+  }
+
+  .compare {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    flex: none;
+    color: var(--mark);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+  }
+
+  .compare:hover {
+    color: var(--ink);
+  }
+
+  footer {
+    width: min(820px, calc(100% - 2.5rem));
+    margin-inline: auto;
+    padding-block: 1.5rem 2.5rem;
+    border-top: 1px solid var(--line);
+    color: var(--soft);
+    font-size: 0.875rem;
+  }
+
+  footer p {
+    margin: 0;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--mark);
+    outline-offset: 3px;
+  }
+
+  *,
+  *::before,
+  *::after {
+    min-width: 0;
+  }
+
+  h1,
+  h2,
+  p,
+  li,
+  a,
+  span {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 768px) {
+    body {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    .top-inner {
+      padding-block: 0.65rem;
+    }
+
+    .wordmark-name {
+      font-size: 1.35rem;
+    }
+
+    html.js .menu-panel {
+      top: calc(100% + 0.5rem);
+      width: min(21rem, calc(100vw - 2.5rem));
+      padding: 1.1rem 1.25rem 0.9rem;
+    }
+
+    main {
+      padding-block: 2rem 2.5rem;
+    }
+
+    h1 {
+      margin-bottom: 0.6rem;
+      font-size: clamp(1.9rem, 8vw, 2.4rem);
+    }
+
+    .intro {
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+
+    h2 {
+      margin-top: 2rem;
+      color: var(--soft);
+      font-size: 0.9375rem;
+      letter-spacing: 0;
+    }
+
+    .pages li {
+      display: block;
+      padding-block: 1rem;
+    }
+
+    .meta {
+      margin-top: 0.15rem;
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .hours {
+      margin-top: 0.3rem;
+      font-size: 0.875rem;
+      line-height: 1.45;
+    }
+
+    .compare {
+      margin-top: 0.35rem;
+      font-size: 0.9375rem;
+    }
+
+    footer {
+      padding-block: 1.35rem 1.75rem;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .top-inner,
+    main,
+    footer {
+      width: calc(100% - 2.5rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+</style>
