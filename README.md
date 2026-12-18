@@ -1,6 +1,6 @@
 # Örebro-demos
 
-Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Byggda med Astro som fem fristående sidor och publicerade på GitHub Pages med GitHub Actions. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall. Alla sju sidor har en hamburgermeny i sidhuvudets övre högra hörn och bolagssidorna följer samma logiska ordning.
+Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Byggda med Astro som fem fristående sidor och publicerade på GitHub Pages med GitHub Actions. Varje sida har egen HTML, egen CSS, egna typsnitt, egen layout och eget innehåll. Det finns ingen gemensam mall. Alla sju sidor har en hamburgermeny i sidhuvudets övre högra hörn och bolagssidorna följer samma logiska ordning. Sedan 18 december 2026 finns också variant 2 av alla fem bolagssidor under `/v2/<slug>/` med översikten `/v2/`.
 
 ## Live
 
@@ -12,6 +12,28 @@ Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Byggda 
 - Salong Drottninggatan: https://jacof3412443.github.io/orebro-demos/salong-drottninggatan/
 
 Alla sidor har `noindex, nofollow`. Inget är skickat till eller visat för bolagen.
+
+### Variant 2
+
+- Översikt: https://jacof3412443.github.io/orebro-demos/v2/
+- Kafé Karsbjer: https://jacof3412443.github.io/orebro-demos/v2/kafe-karsbjer/
+- Bai Cha: https://jacof3412443.github.io/orebro-demos/v2/bai-cha/
+- HairbyKiiba: https://jacof3412443.github.io/orebro-demos/v2/hairbykiiba/
+- RS Barber: https://jacof3412443.github.io/orebro-demos/v2/rs-barber/
+- Salong Drottninggatan: https://jacof3412443.github.io/orebro-demos/v2/salong-drottninggatan/
+
+Den nuvarande versionen, startsidan, 404 och sitemap är oförändrade.
+
+## Variant 2
+
+Variant 2 är en ny layoutidé för varje bolag, med samma fakta, priser, öppettider, adress, bilder, logga, typsnitt och stilfärger som i den nuvarande versionen. Sidorna har samma meny (med grupperna "På sidan", "Kontakt" och "Jämför"), samma snabbvalsrad och samma "Till toppen"-länk. Översikten `/v2/` länkar till alla fem nya sidor och till den nuvarande versionen av varje sida.
+
+Exakt två komponenter från 21st.dev är använda:
+
+- **Craft Hero** (site section från 21st.dev community sites, `www.craft.do/01-section`) till hero-sektionen: en färgad scen med centrerad rubrik och knapp, en bild som reser sig ur scenen med negativ marginal och dekorativa block i hörnen (dolda på mobil).
+- **Restaurant Menu Block** (`olewandowski1/menu-1`, id 27052) till priser: tvåspaltiga grupper med prickade linjer hos HairbyKiiba, prisbricka med "30 min" och prickade linjer hos RS Barber och tvåspaltig lista hos Salong Drottninggatan. Kafé Karsbjer och Bai Cha har inga priser och använder bara hero-komponenten.
+
+Formen är återanvänd med varje bolags egna färger, typsnitt och text. Inga andra komponenter är hämtade eller använda. Varje sida är fortfarande fristående med egen HTML och egen CSS i samma fil. På mobil har varje sida en ren hero med rubrik, kort mening, en knapp och bild.
 
 ## Översikt
 
@@ -39,6 +61,12 @@ site/                      Astro-projektet
     hairbykiiba/index.astro
     rs-barber/index.astro
     salong-drottninggatan/index.astro
+    v2/index.astro         översikt för variant 2
+    v2/kafe-karsbjer/index.astro
+    v2/bai-cha/index.astro
+    v2/hairbykiiba/index.astro
+    v2/rs-barber/index.astro
+    v2/salong-drottninggatan/index.astro
   src/utils/url.ts         hjälpare för basadressen /orebro-demos
   src/utils/images.ts      hjälpare för srcset, sizes och basadress på bilder
   public/fonts/            självhostade woff2-typsnitt
@@ -114,4 +142,4 @@ Följ stegen i ordning när en sida ska bli kundens skarpa sajt. Varje bolagssid
 
 Alvins mätning 16 december 2026: Kafé Karsbjer 0 %, HairbyKiiba 0 %, Salong Drottninggatan 0 %, Bai Cha 11 % och RS Barber 4 %. Alla ligger i bandet "Handmade".
 
-Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Runda 9 är en hantverksrunda med copy och layout, runda 10 är en visuell och språklig finslipning och runda 11 är en slutgranskning med test av kantfall och runda 12 är små säkra förbättringar av kantfall, bild och HTML och runda 13 är en sista puts- och slutkontroll, runda 14 lägger till egna favicons och apple-touch-icons, runda 15 är en mobilbesökargranskning med kompletta öppettider, runda 16 är ett blindtest och en överlämningsguide, runda 17 är en städning och slutkontroll, runda 18 lägger till hamburgermeny och tydligare upplägg, runda 19 är en mobilanpassning, runda 20 är en mobilrensning, runda 21 är en mobilgenomgång, runda 22 är en figma-anpassning och runda 23 är en enklare hero på mobil, alla utan ny mätning. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.
+Alvins mätning 17 december 2026 (01:50): Bai Cha 3 % (1 tecken: "Cards with a colored stripe"), RS Barber 1 % (1 tecken: "Dark mode with dim gray text") och översikten 18 % i bandet "Has taste" (1 tecken: "The usual typeface"). Alla tre tecknen är åtgärdade i runda 8: Bai Cha har inga färgade kantstreck kvar, RS Barber har ljus text med minst 7,5:1 i kontrast och översikten har Bree Serif som rubriktypsnitt. Runda 9 är en hantverksrunda med copy och layout, runda 10 är en visuell och språklig finslipning och runda 11 är en slutgranskning med test av kantfall och runda 12 är små säkra förbättringar av kantfall, bild och HTML och runda 13 är en sista puts- och slutkontroll, runda 14 lägger till egna favicons och apple-touch-icons, runda 15 är en mobilbesökargranskning med kompletta öppettider, runda 16 är ett blindtest och en överlämningsguide, runda 17 är en städning och slutkontroll, runda 18 lägger till hamburgermeny och tydligare upplägg, runda 19 är en mobilanpassning, runda 20 är en mobilrensning, runda 21 är en mobilgenomgång, runda 22 är en figma-anpassning, runda 23 är en enklare hero på mobil och runda 24 är variant 2 med ny layout, alla utan ny mätning. Ingen ny mätning är gjord av oss. Resultat, åtgärder och granskning finns i `tools/slopscore-granskning.md`, `tools/slopscore-karsbjer.png` och `STATUS.md`.

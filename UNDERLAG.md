@@ -1,6 +1,6 @@
 # Underlag: fem demosidor för lokala bolag i Örebro
 
-Framtaget 15 december 2026 och uppdaterat 17 december 2026 som säljunderlag till Alvin. Inget är skickat till eller visat för bolagen. Sidorna är märkta med `noindex, nofollow`.
+Framtaget 15 december 2026 och uppdaterat 18 december 2026 som säljunderlag till Alvin. Inget är skickat till eller visat för bolagen. Sidorna är märkta med `noindex, nofollow`.
 
 ## Publika länkar
 
@@ -10,6 +10,17 @@ Framtaget 15 december 2026 och uppdaterat 17 december 2026 som säljunderlag til
 - HairbyKiiba: https://jacof3412443.github.io/orebro-demos/hairbykiiba/
 - RS Barber: https://jacof3412443.github.io/orebro-demos/rs-barber/
 - Salong Drottninggatan: https://jacof3412443.github.io/orebro-demos/salong-drottninggatan/
+
+### Variant 2 (ny layout, samma fakta)
+
+- Översikt: https://jacof3412443.github.io/orebro-demos/v2/
+- Kafé Karsbjer: https://jacof3412443.github.io/orebro-demos/v2/kafe-karsbjer/
+- Bai Cha: https://jacof3412443.github.io/orebro-demos/v2/bai-cha/
+- HairbyKiiba: https://jacof3412443.github.io/orebro-demos/v2/hairbykiiba/
+- RS Barber: https://jacof3412443.github.io/orebro-demos/v2/rs-barber/
+- Salong Drottninggatan: https://jacof3412443.github.io/orebro-demos/v2/salong-drottninggatan/
+
+Den nuvarande versionen, startsidan, 404 och sitemap är oförändrade.
 
 ## Teknisk översikt
 
@@ -26,6 +37,7 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 - JSON-LD per sida: `LocalBusiness` med bara verifierade uppgifter (namn, adress, telefon, bild, karta och `sameAs`). Öppettider och omdömen är utelämnade eftersom tiderna inte är bekräftade av ägarna.
 - Sidorna har bara inline-skript: JSON-LD, ett litet skript som lägger till klassen `js` och ett litet menyskript som öppnar och stänger hamburgermenyn. Inga externa skript eller andra externa anrop.
 - Sidfoten innehåller bara raden: "Demoversion. Uppgifterna är hämtade från publika källor, december 2026."
+- Variant 2 ligger i `site/src/pages/v2/` (översikt och fem bolagssidor). Sidorna är fristående med egen HTML och CSS i samma fil, samma fakta, bilder, logotyper och färger som den nuvarande versionen. Två komponenter från 21st.dev är återanvända till formen: Craft Hero (site section, `www.craft.do/01-section`) till hero-sektionen och Restaurant Menu Block (`olewandowski1/menu-1`, id 27052) till priser hos HairbyKiiba, RS Barber och Salong Drottninggatan. Kafé Karsbjer och Bai Cha använder bara hero-komponenten. Inga andra komponenter är hämtade eller använda. `sitemap.xml` är oförändrad och listar bara den nuvarande versionen.
 
 ## Bolagen
 
@@ -113,15 +125,15 @@ Sidorna är byggda med Astro som fem fristående sidor. Varje sida har egen HTML
 ## Kontroller
 
 - `cd site && npm run check` – Astro och TypeScript, 0 fel.
-- `cd site && npm run build` – bygger sju sidor.
-- `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, canonical, og:locale, og:site_name, Twitter-kort, JSON-LD-fält utan öppettider/betyg, inline-skript utan `src` (externa skript avvisas), meny (`button.menu-toggle` med `aria-expanded`/`aria-controls` och `nav#meny`), srcset/sizes/preloads, sitemap/robots, 404-länkar, förbjudna ord och em dashes. 0 fel.
-- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla fem sidor, översikten och 404 vid 360, 390, 768 och 1440 px samt med menyn öppen vid 360, 390 och 768 px, lokalt: 0 fel. Live efter publicering: se `STATUS.md`.
+- `cd site && npm run build` – bygger 13 sidor (sju sidor i den nuvarande versionen och sex sidor i variant 2).
+- `node tools/fakta-kontroll.mjs` – fakta, noindex, basadresser, interna ankare, interna länkar, externa länkar, OG-bilder 1200×630, sidfot, canonical, og:locale, og:site_name, Twitter-kort, JSON-LD-fält utan öppettider/betyg, inline-skript utan `src` (externa skript avvisas), meny (`button.menu-toggle` med `aria-expanded`/`aria-controls` och `nav#meny`), srcset/sizes/preloads, sitemap/robots, 404-länkar, förbjudna ord och em dashes. Kontrollen omfattar alla 13 HTML-filerna, även variant 2, och kräver unika titlar och beskrivningar. 0 fel.
+- axe-core (WCAG 2.0/2.1/2.2 A och AA) mot alla fem sidor, översikten och 404 vid 360, 390, 768 och 1440 px samt med menyn öppen vid 360, 390 och 768 px, lokalt: 0 fel. Variant 2: axe 0 fel på alla sex nya sidor vid 390 och 1440 px samt med menyn öppen vid 390 px; ingen horisontell överflytning vid 320–1440 px eller vid 390 px med 200 % textzoom; meny och Escape fungerar; med JavaScript av syns menyn som lista. Live efter publicering: se `STATUS.md`.
 - Mobil 360 och 390 px samt 768 och 1440 px: inga brutna bilder och ingen horisontell överflytning. Även 320 px och 390 px + 200 % textzoom utan överflytning.
 - Mobil (max 768 px): mycket enkel hero på de fem bolagssidorna med rubrik, en kort mening, en huvudknapp och hero-bilden. Snabbfakta, hero-bildens bildtext och hero-textlänken är dolda via CSS, och RS Barbers pristavla står efter hero-bilden. Fakta, priser och öppettider finns kvar i "Hitta hit"-sektionen. Brödtext 16 px/1,55, ingress 17 px, h1 cirka 33–35 px, h2 26 px, h3 18 px, etiketter 14 px, sidopadding 20 px. Hero-bilderna är full innehållsbredd med beskurna proportioner. De fem bolagssidorna har en fast snabbvalsrad längst ner med två 48 px-knappar i sidans färger (göms under 300 px). Prislistor har tunna avdelarlinjer, "Hitta"-länkarna är 48 px rader med pil och öppettiderna bryts bara mellan dag och tid. RS Barber använder normal skrift utom H1 och har ingen "30 min"-underrad. Logotypen länkar till toppen av sidan (`#topp`) och längst ner finns länken "Till toppen" (48 px, dold på datorn). Snabbvalsraden har 10 px mellan knapparna. Layouten över 768 px är oförändrad.
 - Prestanda lokalt i Playwright med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s): LCP under 2,0 s och CLS under 0,05 på alla fem sidor i senaste mätningen. Se `STATUS.md`.
 - Alla sju OG-bilder svarar 200 och alla tio typsnittfiler laddar på live-sajten. Alla interna ankare finns.
 - Alla bilder har alt, width, height, srcset och sizes. Alla externa länkar öppnas i ny flik med `noopener noreferrer`.
-- Slop Score (Alvins mätning 17 december 2026 01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (Has taste). Tecknen på Bai Cha, RS Barber och översikten är åtgärdade i runda 8. Runda 9 putsade copy och layout och runda 10 finslipade typografi, bildrutnät och övergångar, båda utan nya fakta. Runda 11–22 är egna granskningar och anpassningar utan ny mätning. Se `tools/slopscore-granskning.md` och `STATUS.md`.
+- Slop Score (Alvins mätning 17 december 2026 01:50): Kafé Karsbjer 0 %, Bai Cha 3 %, HairbyKiiba 0 %, RS Barber 1 %, Salong Drottninggatan 0 %, översikten 18 % (Has taste). Tecknen på Bai Cha, RS Barber och översikten är åtgärdade i runda 8. Runda 9 putsade copy och layout och runda 10 finslipade typografi, bildrutnät och övergångar, båda utan nya fakta. Runda 11–24 är egna granskningar och anpassningar utan ny mätning. Se `tools/slopscore-granskning.md` och `STATUS.md`.
 
 ## Kontakt med bolagen
 

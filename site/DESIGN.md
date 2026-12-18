@@ -27,6 +27,25 @@ Fem demosidor för lokala bolag i Örebro, plus en enkel översiktssida. Varje s
 
 Översikten `/` använder Bree Serif för rubriken (lokalt, med preload och reservmått) och systemtypsnitt för texten i en enkel dokumentlayout med sidhuvud och hamburgermeny. `404.html` använder systemtypsnitt och har också sidhuvud och hamburgermeny.
 
+## Variant 2
+
+Variant 2 är en andra, fristående layout per bolag under `/v2/<slug>/` med översikten `/v2/`. Sidorna behåller varje bolags fakta, priser, öppettider, adress, bilder, logga, typsnitt och stilfärger. Den nuvarande versionen, startsidan, 404 och sitemap är oförändrade. Varje v2-sida har egen HTML och CSS i samma fil, samma meny med grupperna "På sidan", "Kontakt" och "Jämför", samma snabbvalsrad och samma "Till toppen"-länk.
+
+**Två komponenter från 21st.dev (exakt två):**
+
+- **Craft Hero** (site section från 21st.dev community sites, `www.craft.do/01-section`) till hero-sektionen: en färgad scen med centrerad rubrik och knapp, en bild som reser sig ur scenen med negativ marginal och dekorativa block i hörnen (dolda på mobil).
+- **Restaurant Menu Block** (`olewandowski1/menu-1`, id 27052) till priser: tvåspaltiga grupper med prickade linjer hos HairbyKiiba, prisbricka med "30 min" och prickade linjer hos RS Barber och tvåspaltig lista hos Salong Drottninggatan. Kafé Karsbjer och Bai Cha har inga priser och använder bara hero-komponenten.
+
+| Sida | Layoutidé i variant 2 |
+| --- | --- |
+| Kafé Karsbjer | Mörk scen, smörgul "I disken", tre bilder, lingonröd "Om" med stort betyg, mörk "Hitta hit" |
+| Bai Cha | Ljus cream-bas, mint hero-scen, mörk dryckesmeny, korall "Om", förskjuten 4-bildsrad, mörk "Hitta hit" med mint-tabell |
+| HairbyKiiba | Rosabeige hero-scen, Lookbook först i tolv kolumner, mörk prislista med prickade linjer, stort citat och bild/text, rosabeige "Hitta hit" med entréfoto |
+| RS Barber | Svart-vit-röd affisch, svart sidhuvud med vit logga, svart hero-scen med stor versal Big Shoulders-rubrik, vit prisbricka, varmgrå "Om" med två betyg, ljust galleri, röd "Hitta hit" |
+| Salong Drottninggatan | Svart skylt-sidhuvud, buttergul hero-scen, mörk prislista med prickade linjer, buttergul "Om", ljust kontaktblad, mörk "Hitta hit" med buttergul öppettidsbricka |
+
+På mobil har varje v2-sida en ren hero med rubrik, kort mening, en knapp och bild. Snabbvalsraden och "Till toppen" fungerar som i den nuvarande versionen. Utan JavaScript visas menyn som en synlig lista. Alla v2-sidor har `noindex, nofollow`, unik titel och beskrivning (med "(variant 2)") och `canonical` mot sin egen `/v2/`-adress. `sitemap.xml` är oförändrad.
+
 ## Logotyper
 
 - **Kafé Karsbjer:** textordbild i Bree Serif med platsraden Wadköping.
@@ -80,4 +99,5 @@ På mobil (max 768 px) har alla sidor en lugnare första skärm i en `@media (ma
 - Hamburgermenyn kontrollerad i Playwright: Enter/Space öppnar, Tab går in i menyn, Escape stänger och sätter fokus tillbaka på knappen, klick utanför och länkval stänger, och med JavaScript avstängt är menyvalen synliga och minst 44 px höga.
 - OG-bilder 1200×630 i `public/og/` för fem sidor, översikt och 404 (egen bild).
 - Prestandamätning i Playwright med mobil emulering (360×800, DPR 2, 4× CPU, 150 ms RTT, 1,6 Mbit/s): LCP och CLS mätta per sida. Se `STATUS.md`.
+- Variant 2 är kontrollerad med samma `fakta-kontroll` (alla 13 HTML-filer) och med axe 0 fel vid 390 och 1440 px samt med menyn öppen vid 390 px, ingen horisontell överflytning vid 320–1440 px eller 390 px + 200 % textzoom, och fungerande meny med och utan JavaScript.
 - `tools/build-responsive.mjs` skapar och uppdaterar WebP-varianterna i `public/images/` och `public/logos/`.
