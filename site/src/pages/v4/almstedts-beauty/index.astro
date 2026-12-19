@@ -1,0 +1,508 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+import { fontFaceCss, fontStack, displayFontFile } from '../../../utils/fonts';
+import '../../../styles/v4-batch.css';
+
+const slug = 'almstedts-beauty';
+const canonical = absoluteUrl(`/v4/${slug}/`);
+const title = "Almstedt's Beauty – fransar och lashlift i Örebro";
+const description =
+  "Almstedt's Beauty hos My Corner på Ringgatan 20 i Örebro. Singelfransar, mix, volym, mega, lashlift och browlift. Se priser och boka tid via Bokadirekt.";
+const ogImage = absoluteUrl(`/og/${slug}.jpg`);
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Ringgatan 20, 703 42 Örebro')}`;
+const instagram = 'https://www.instagram.com/almstedtsbeauty/';
+const booking = 'https://www.bokadirekt.se/places/almstedts-beauty-37996';
+const phoneLabel = '072-333 35 93';
+const phoneHref = 'tel:+46723333593';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/almstedts-beauty.png'),
+  alt: "Almstedt's Beauty profilbild",
+  width: 420,
+  height: 420,
+  wordmark: true
+};
+
+const fontCss = fontFaceCss('Bodoni Moda', 'Jost');
+const preload = [displayFontFile('Bodoni Moda')];
+
+const themeCss = `
+:root{
+  --paper:#f8efe4;
+  --paper-2:#efdfce;
+  --card:#fff8f0;
+  --ink:#3a2117;
+  --ink-2:#513325;
+  --muted:#7a5d4d;
+  --line:rgba(58,33,23,.24);
+  --accent:#4a2c2a;
+  --accent-2:#d89a6a;
+  --accent-3:#ecd4c1;
+  --focus:#4a2c2a;
+  --focus-dark:#d89a6a;
+  --cta-bg:#4a2c2a;
+  --cta-ink:#fff8f0;
+  --cta-border:#4a2c2a;
+  --cta-shadow:0 5px 0 0 rgba(58,33,23,.3);
+  --display:${fontStack('Bodoni Moda')};
+  --body:${fontStack('Jost')};
+  --display-weight:600;
+  --display-track:-0.03em;
+  --header-bg:#f8efe4;
+  --header-ink:#3a2117;
+  --header-line:rgba(58,33,23,.2);
+  --header-border:1px solid rgba(58,33,23,.15);
+  --logo-h:42px;
+  --brand-size:clamp(1.05rem,3.9vw,1.55rem);
+  --footer-bg:#3a2117;
+  --footer-ink:#fff8f0;
+  --footer-muted:#d9c5b5;
+  --footer-line:rgba(255,248,240,.18);
+  --footer-accent:#d89a6a;
+  --footer-btn-bg:#d89a6a;
+  --footer-btn-ink:#3a2117;
+  --bar-bg:#3a2117;
+  --bar-ink:#fff8f0;
+  --bar-border:#3a2117;
+  --bar-call-border:#d89a6a;
+  --radius-xl:clamp(28px,5vw,52px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  '@id': `${canonical}#business`,
+  name: "Almstedt's Beauty",
+  url: canonical,
+  telephone: '+46723333593',
+  image: absoluteUrl(`/images/${slug}/hero.webp`),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Ringgatan 20',
+    postalCode: '703 42',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, booking]
+};
+
+const hours = [
+  { day: 'Måndag', time: '10–20' },
+  { day: 'Tisdag', time: '10–20' },
+  { day: 'Onsdag', time: '10–20' },
+  { day: 'Torsdag', time: '10–20' },
+  { day: 'Fredag', time: '10–16' },
+  { day: 'Lördag', time: 'Stängt' },
+  { day: 'Söndag', time: 'Stängt' }
+];
+
+const nav = [
+  { label: 'Priser', href: '#priser' },
+  { label: 'Galleri', href: '#galleri' },
+  { label: 'Om', href: '#om' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+const cta = { label: 'Boka tid', href: booking, external: true };
+
+const hero = responsiveImage(`/images/${slug}/hero.webp`, 1123, imageWidths, '(max-width: 899px) 88vw, 42vw, 540px');
+const portrait = responsiveImage(`/images/${slug}/portrait.webp`, 768, imageWidths, '(max-width: 899px) 80vw, 38vw, 480px');
+
+const gSizes = '(max-width: 819px) 46vw, 30vw, 420px';
+const wideSizes = '(max-width: 819px) 92vw, (max-width: 1200px) 46vw, 620px';
+const gallery = [
+  {
+    img: responsiveImage(`/images/${slug}/volym.webp`, 1600, imageWidths, gSizes),
+    alt: 'Volymfransar på kund hos Almstedt\'s Beauty',
+    caption: 'Volymfransar',
+    ratio: '4 / 5',
+    cls: '',
+    w: 1600,
+    h: 1200
+  },
+  {
+    img: responsiveImage(`/images/${slug}/naturlig.webp`, 954, imageWidths, gSizes),
+    alt: 'Naturliga fransar och markerade bryn',
+    caption: 'Lashlift och bryn',
+    ratio: '1 / 1',
+    cls: '',
+    w: 954,
+    h: 811
+  },
+  {
+    img: responsiveImage(`/images/${slug}/nara.webp`, 1005, imageWidths, gSizes),
+    alt: 'Närbild på fransar med öppen blick',
+    caption: 'Fransar i närbild',
+    ratio: '1 / 1',
+    cls: '',
+    w: 1005,
+    h: 805
+  },
+  {
+    img: responsiveImage(`/images/${slug}/behandling.webp`, 1124, imageWidths, gSizes),
+    alt: 'Behandling med fransar i stolen hos Almstedt\'s Beauty',
+    caption: 'I stolen',
+    ratio: '1 / 1',
+    cls: 'nb-g-item--half',
+    w: 1124,
+    h: 1126
+  },
+  {
+    img: responsiveImage(`/images/${slug}/fore-efter.webp`, 1179, imageWidths, wideSizes),
+    alt: 'Före och efter lashlift',
+    caption: 'Före och efter lashlift',
+    ratio: '16 / 9',
+    cls: 'nb-g-item--half',
+    w: 1179,
+    h: 608
+  }
+];
+
+const prices = [
+  {
+    title: 'Nytt set',
+    tone: 'accent',
+    items: [
+      { name: 'Nytt set singelfransar', price: '700 kr' },
+      { name: 'Nytt set mix', price: '750 kr' },
+      { name: 'Nytt set volymfransar', price: '850 kr' },
+      { name: 'Nytt set mega volym', price: '950 kr' }
+    ]
+  },
+  {
+    title: 'Återbesök',
+    tone: '',
+    items: [
+      { name: 'Återbesök singelfransar', price: '550 kr' },
+      { name: 'Återbesök mixfransar', price: '600 kr' },
+      { name: 'Återbesök volymfransar', price: '650 kr' },
+      { name: 'Återbesök megavolym', price: '720 kr' }
+    ]
+  },
+  {
+    title: 'Lashlift och bryn',
+    tone: 'soft',
+    items: [
+      { name: 'Lashlift inkl. färg', price: '700 kr' },
+      { name: 'Brow lift inkl. färgning', price: '650 kr' },
+      { name: 'Lashlift och browlift kombi inkl. färg', price: '1 200 kr' },
+      { name: 'Färgning av fransar och bryn', price: '450 kr' }
+    ]
+  },
+  {
+    title: 'Borttagning och quick fix',
+    tone: '',
+    items: [
+      { name: 'Borttagning av fransar', price: '349 kr' },
+      { name: 'Quick fix', price: '379 kr' }
+    ]
+  }
+];
+
+const ticker = ['Singelfransar', 'Mix', 'Volym', 'Mega', 'Lashlift', 'Browlift'];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-almstedts.svg"
+  appleTouch="/logos/apple-touch-almstedts.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={preload}
+  preloadImage={hero}
+  brandName="Almstedt's Beauty"
+  brandWordmark="Almstedt's Beauty"
+  {logo}
+  {nav}
+  {cta}
+  footerTagline="Fransar, lashlift och bryn hos My Corner på Ringgatan 20 i Örebro."
+  addressLines={['Ringgatan 20', '703 42 Örebro']}
+  {mapUrl}
+  {phoneLabel}
+  {phoneHref}
+  {hours}
+  hoursNote="Helger och röda dagar tillkommer 100 kr. Tider enligt Bokadirekt."
+  directions="Inne hos My Corner på Ringgatan 20, gångavstånd från Resecentrum."
+  instagram={{ label: "Almstedt's Beauty på Instagram", href: instagram }}
+>
+  <section class="nb-hero alms-hero" aria-labelledby="hero-titel">
+    <span class="alms-arc" aria-hidden="true"></span>
+    <div class="container nb-grid-hero nb-grid-hero--flip">
+      <div class="nb-hero-copy reveal">
+        <p class="nb-eyebrow"><span>Fransstylist</span><span aria-hidden="true">·</span><span>Ringgatan 20</span></p>
+        <h1 id="hero-titel" class="nb-hero-title">Fransar med <span class="nb-hl">precision.</span></h1>
+        <p class="nb-lead">
+          Almstedt's Beauty håller till hos My Corner på Ringgatan 20. Singelfransar, mix, volym, mega, lashlift
+          och browlift – med nio år i yrket.
+        </p>
+        <div class="nb-actions">
+          <a class="btn btn--cta" href={booking} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link" href="#priser">Se priser <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="nb-hero-visual reveal reveal--zoom">
+        <div class="nb-frame nb-frame--arch alms-frame">
+          <img
+            {...hero}
+            alt="Volymfransar på nära håll hos Almstedt's Beauty"
+            width="1123"
+            height="1070"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-badge">
+          <span class="nb-badge-num">4,9</span>
+          <span class="nb-badge-text"><strong>av 5 på Bokadirekt</strong>439 betyg</span>
+        </p>
+        <p class="nb-sticker" aria-hidden="true">Ca 9 år som fransstylist</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nb-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star" aria-hidden="true">✦</span></span>)}
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star">✦</span></span>)}
+    </div>
+  </div>
+
+  <section class="nb-section alms-prices" id="priser" aria-labelledby="priser-titel">
+    <div class="container">
+      <div class="nb-head nb-head--split reveal">
+        <div>
+          <p class="nb-kicker">Priser</p>
+          <h2 id="priser-titel" class="nb-title">Välj din fransstil.</h2>
+        </div>
+        <p class="nb-section-lead">
+          Priser för nytt set, återbesök, lashlift och bryn. Alla tider och tjänster finns i Bokadirekt.
+        </p>
+      </div>
+
+      <div class="nb-prices">
+        {
+          prices.map((group, index) => (
+            <article class={`nb-price-card ${group.tone ? `nb-price-card--${group.tone}` : ''} reveal`} style={`--delay:${index * 0.06}s`}>
+              <h3 class="nb-price-title">{group.title}</h3>
+              <ul class="nb-price-list">
+                {group.items.map((item) => (
+                  <li class="nb-price-row">
+                    <span class="nb-price-name">{item.name}</span>
+                    <span class="nb-price-val">{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <p class="nb-note">
+        Priser enligt Bokadirekt, december 2026. Påfyllning på annans arbete räknas som nytt set. Helger och röda
+        dagar tillkommer 100 kr.
+      </p>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--pink" id="galleri" aria-labelledby="galleri-titel">
+    <div class="container">
+      <div class="nb-head reveal">
+        <p class="nb-kicker">Galleri</p>
+        <h2 id="galleri-titel" class="nb-title">Fransar, bryn och lugnet i stolen.</h2>
+        <p class="nb-section-lead">Närbilder från behandlingar och resultat. Fler bilder finns på Instagram.</p>
+      </div>
+
+      <div class="nb-gallery">
+        {
+          gallery.map((item, index) => (
+            <figure class={`nb-g-item ${item.cls} reveal`} style={`--delay:${index * 0.05}s`}>
+              <div class="nb-shot" style={`--ratio:${item.ratio}`}>
+                <img
+                  {...item.img}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-section" id="om" aria-labelledby="om-titel">
+    <div class="container nb-split">
+      <div class="nb-split-media reveal reveal--left">
+        <div class="nb-shot alms-portrait">
+          <img
+            {...portrait}
+            alt="Fransstylist på Almstedt's Beauty"
+            width="768"
+            height="1365"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-sticker">Hos My Corner</p>
+      </div>
+
+      <div class="nb-split-copy reveal reveal--right">
+        <p class="nb-kicker">Om Almstedt's Beauty</p>
+        <h2 id="om-titel" class="nb-title">Nio år bakom stolen.</h2>
+        <div class="nb-body">
+          <p>
+            Almstedt's Beauty är en fransstudio inne hos My Corner på Ringgatan 20, väster i Örebro. Fransstylisten
+            har arbetat med fransar i cirka nio år och har certifikat och diplom för behandlingarna.
+          </p>
+          <p>
+            Här finns singelfransar, mix, volym, mega, lashlift, browlift och färgning. Kunden står i fokus och
+            målet är alltid det resultat du önskar.
+          </p>
+          <p>
+            Salongen ligger på gångavstånd från Resecentrum, med bussar och parkeringar runt omkring. Betalning
+            sker med Swish eller via Qliro.
+          </p>
+        </div>
+
+        <ul class="nb-chips">
+          <li class="nb-chip">Swish</li>
+          <li class="nb-chip">Qliro</li>
+          <li class="nb-chip">Parkering nära</li>
+          <li class="nb-chip">Gångavstånd från Resecentrum</li>
+        </ul>
+
+        <ul class="nb-contact-list">
+          <li>
+            <span class="nb-contact-label">Adress</span>
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer">Ringgatan 20, 703 42 Örebro <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Telefon</span>
+            <a href={phoneHref}>Ring {phoneLabel}</a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Bokning</span>
+            <a href={booking} target="_blank" rel="noopener noreferrer">Boka tid på Bokadirekt <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+        </ul>
+        <p class="nb-small">
+          Avbokning sker senast 24 timmar innan bokad tid via Bokadirekt. Uteblivet besök eller sen ankomst
+          debiteras enligt salongens villkor.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--tight" aria-labelledby="cta-titel">
+    <div class="container">
+      <div class="nb-cta alms-cta reveal">
+        <div>
+          <h2 id="cta-titel" class="nb-cta-title">Boka tid hos Almstedt's Beauty.</h2>
+          <p>
+            Välj behandling och tid i Bokadirekt. Frågor går bra att ställa via Instagram eller telefon 072-333 35 93.
+          </p>
+        </div>
+        <div class="nb-cta-actions">
+          <a class="btn btn--ink" href={booking} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="btn btn--outline" href={phoneHref}>Ring {phoneLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .alms-hero {
+    --hero-bg: #efdfce;
+    --hero-ink: #3a2117;
+    --hero-muted: #6a4d3e;
+    --hero-hl: #7b3f2a;
+    --frame-border: #3a2117;
+    --frame-shadow: #d89a6a;
+    --sticker-bg: #d89a6a;
+    --sticker-ink: #3a2117;
+    --tick-bg: #4a2c2a;
+    --tick-ink: #fff8f0;
+    --tick-star: #d89a6a;
+  }
+
+  .alms-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -10rem;
+    left: -8rem;
+    width: 26rem;
+    height: 26rem;
+    border-radius: 50%;
+    background: rgb(216 154 106 / 0.35);
+  }
+
+  .alms-arc {
+    position: absolute;
+    z-index: -1;
+    right: 3%;
+    bottom: -11rem;
+    width: 32rem;
+    height: 32rem;
+    border: 2px solid rgb(58 33 23 / 0.25);
+    border-radius: 50%;
+  }
+
+  .alms-frame {
+    --hero-ratio: 1 / 1;
+  }
+
+  .alms-hero .nb-hero-title {
+    font-size: clamp(2.8rem, 8.2vw, 6.5rem);
+  }
+
+  .alms-portrait .nb-shot,
+  .alms-portrait .nb-shot img {
+    aspect-ratio: 4 / 5;
+  }
+
+  .alms-portrait .nb-shot {
+    border-radius: 44% 44% 28px 28px / 24% 24% 28px 28px;
+  }
+
+  .alms-portrait img {
+    object-position: 50% 25%;
+  }
+
+  .alms-cta {
+    --cta-panel: #d89a6a;
+  }
+
+  @media (max-width: 600px) {
+    .alms-arc {
+      width: 18rem;
+      height: 18rem;
+      right: -6rem;
+    }
+
+    .alms-hero .nb-sticker {
+      top: 0.7rem;
+      right: 0;
+      font-size: 0.72rem;
+    }
+  }
+</style>

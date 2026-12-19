@@ -1,0 +1,521 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+import { fontFaceCss, fontStack, displayFontFile } from '../../../utils/fonts';
+import '../../../styles/v4-batch.css';
+
+const slug = 'erikas-skonhet';
+const canonical = absoluteUrl(`/v4/${slug}/`);
+const title = 'Erikas Skönhet – fransar, bryn och naglar i Örebro';
+const description =
+  'Erikas Skönhet på Storgatan 28–30 i Örebro. Singelfransar, mix, volym, Korean lashlift, browlift, naglar och microneedling. Se priser och boka tid via Bokadirekt.';
+const ogImage = absoluteUrl(`/og/${slug}.jpg`);
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Storgatan 28–30, 703 61 Örebro')}`;
+const instagram = 'https://www.instagram.com/erikasskonhet/';
+const booking = 'https://www.bokadirekt.se/places/erikas-skonhet-8363';
+const phoneLabel = '072-732 47 32';
+const phoneHref = 'tel:+46727324732';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/erikas-skonhet.png'),
+  alt: 'Erikas Skönhet profilbild',
+  width: 420,
+  height: 420,
+  wordmark: true
+};
+
+const fontCss = fontFaceCss('Baloo 2', 'Asap');
+const preload = [displayFontFile('Baloo 2')];
+
+const themeCss = `
+:root{
+  --paper:#f5f2e8;
+  --paper-2:#e6efe6;
+  --card:#fbfaf3;
+  --ink:#15332a;
+  --ink-2:#2b4c40;
+  --muted:#4f6b60;
+  --line:rgba(21,51,42,.24);
+  --accent:#1d4a3a;
+  --accent-2:#f08a6a;
+  --accent-3:#cfe6d8;
+  --focus:#1d4a3a;
+  --focus-dark:#f08a6a;
+  --cta-bg:#1d4a3a;
+  --cta-ink:#f5f2e8;
+  --cta-border:#15332a;
+  --cta-shadow:0 5px 0 0 rgba(21,51,42,.3);
+  --display:${fontStack('Baloo 2')};
+  --body:${fontStack('Asap')};
+  --display-weight:800;
+  --display-track:-0.025em;
+  --header-bg:#f5f2e8;
+  --header-ink:#15332a;
+  --header-line:rgba(21,51,42,.2);
+  --header-border:1px solid rgba(21,51,42,.15);
+  --logo-h:44px;
+  --brand-size:clamp(1.1rem,4.2vw,1.55rem);
+  --footer-bg:#15332a;
+  --footer-ink:#f5f2e8;
+  --footer-muted:#c6dad0;
+  --footer-line:rgba(245,242,232,.18);
+  --footer-accent:#f08a6a;
+  --footer-btn-bg:#f08a6a;
+  --footer-btn-ink:#15332a;
+  --bar-bg:#15332a;
+  --bar-ink:#f5f2e8;
+  --bar-border:#15332a;
+  --bar-call-border:#f08a6a;
+  --radius-xl:clamp(30px,6vw,56px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  '@id': `${canonical}#business`,
+  name: 'Erikas Skönhet',
+  url: canonical,
+  telephone: '+46727324732',
+  image: absoluteUrl(`/images/${slug}/hero.webp`),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Storgatan 28–30',
+    postalCode: '703 61',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, booking]
+};
+
+const hours = [
+  { day: 'Måndag', time: '10–18' },
+  { day: 'Tisdag', time: '10–18' },
+  { day: 'Onsdag', time: '10–18' },
+  { day: 'Torsdag', time: '10–18' },
+  { day: 'Fredag', time: '10–18' },
+  { day: 'Lördag', time: 'Stängt' },
+  { day: 'Söndag', time: 'Stängt' }
+];
+
+const nav = [
+  { label: 'Priser', href: '#priser' },
+  { label: 'Galleri', href: '#galleri' },
+  { label: 'Om', href: '#om' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+const cta = { label: 'Boka tid', href: booking, external: true };
+
+const hero = responsiveImage(`/images/${slug}/hero.webp`, 1284, imageWidths, '(max-width: 899px) 88vw, 42vw, 540px');
+const portrait = responsiveImage(`/images/${slug}/portrait.webp`, 800, imageWidths, '(max-width: 899px) 82vw, 38vw, 480px');
+
+const gSizes = '(max-width: 819px) 46vw, 30vw, 420px';
+const gallery = [
+  {
+    img: responsiveImage(`/images/${slug}/volym.webp`, 1024, imageWidths, gSizes),
+    alt: 'Volymfransar hos Erikas Skönhet',
+    caption: 'Volymfransar',
+    w: 1024,
+    h: 1024
+  },
+  {
+    img: responsiveImage(`/images/${slug}/mix.webp`, 1284, imageWidths, gSizes),
+    alt: 'Mixfransar med markerade bryn',
+    caption: 'Mix och bryn',
+    w: 1284,
+    h: 1276
+  },
+  {
+    img: responsiveImage(`/images/${slug}/fore-efter.webp`, 1284, imageWidths, gSizes),
+    alt: 'Före och efter fransförlängning',
+    caption: 'Före och efter',
+    w: 1284,
+    h: 1276
+  },
+  {
+    img: responsiveImage(`/images/${slug}/naglar.webp`, 500, imageWidths, gSizes),
+    alt: 'Rosa och glitterfärgade naglar från Erikas Skönhet',
+    caption: 'Naglar',
+    w: 500,
+    h: 500
+  },
+  {
+    img: responsiveImage(`/images/${slug}/microneedling.webp`, 500, imageWidths, gSizes),
+    alt: 'Microneedling på kund hos Erikas Skönhet',
+    caption: 'Microneedling',
+    w: 500,
+    h: 500
+  },
+  {
+    img: responsiveImage(`/images/${slug}/portrait.webp`, 800, imageWidths, gSizes),
+    alt: 'Erika på Erikas Skönhet',
+    caption: 'Erika',
+    w: 800,
+    h: 800
+  }
+];
+
+const prices = [
+  {
+    title: 'Fransar',
+    tone: 'accent',
+    items: [
+      { name: 'Singelfransar', price: '1 000 kr' },
+      { name: 'Mixfransar', price: '1 095 kr' },
+      { name: 'Volymfransar', price: '1 195 kr' },
+      { name: 'Flatlashes', price: '1 000 kr' },
+      { name: 'Återbesök flatlashes', price: '600 kr' },
+      { name: 'Borttagning fransförlängning', price: '300 kr' }
+    ]
+  },
+  {
+    title: 'Lashlift och bryn',
+    tone: 'soft',
+    items: [
+      { name: 'Korean lashlift – Yumi 3.0', price: '990 kr' },
+      { name: 'Korean lashlift och browlift', price: '1 400 kr' },
+      { name: 'Browlift inkl. färg och keratin', price: '500 kr' },
+      { name: 'Quickfix fransar', price: '500 kr' }
+    ]
+  }
+];
+
+const facts = [
+  {
+    title: 'Naglar och hud',
+    text: 'Erika är certifierad nagelteknolog och utbildad inom microneedling. Naglar, microneedling och bryn bokas via Bokadirekt – aktuella priser och tider finns i bokningen.'
+  },
+  {
+    title: 'Bra att veta',
+    text: 'Avbokning sker minst 24 timmar innan bokad tid. Vid uteblivet besök eller sen avbokning debiteras fullt pris.'
+  }
+];
+
+const ticker = ['Fransar', 'Lashlift', 'Bryn', 'Naglar', 'Yumilashes', 'Microneedling'];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-erikas.svg"
+  appleTouch="/logos/apple-touch-erikas.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={preload}
+  preloadImage={hero}
+  brandName="Erikas Skönhet"
+  brandWordmark="Erikas Skönhet"
+  {logo}
+  {nav}
+  {cta}
+  footerTagline="Fransar, bryn, naglar och microneedling på Storgatan 28–30 i Örebro."
+  addressLines={['Storgatan 28–30', '703 61 Örebro']}
+  {mapUrl}
+  {phoneLabel}
+  {phoneHref}
+  {hours}
+  hoursNote="Öppettider kan variera. Tider enligt Bokadirekt."
+  directions="Ligger på Storgatan 28–30 i centrala Örebro."
+  instagram={{ label: 'Erikas Skönhet på Instagram', href: instagram }}
+>
+  <section class="nb-hero erikas-hero" aria-labelledby="hero-titel">
+    <span class="erikas-blob" aria-hidden="true"></span>
+    <div class="container nb-grid-hero">
+      <div class="nb-hero-copy reveal">
+        <p class="nb-eyebrow"><span>Storgatan 28–30</span><span aria-hidden="true">·</span><span>Örebro</span></p>
+        <h1 id="hero-titel" class="nb-hero-title">Fransar, bryn och naglar <span class="nb-hl">som syns.</span></h1>
+        <p class="nb-lead">
+          Erikas Skönhet på Storgatan 28–30. Fransar, Korean lashlift, browlift, naglar och microneedling – 4,9 av
+          5 på Bokadirekt.
+        </p>
+        <div class="nb-actions">
+          <a class="btn btn--cta" href={booking} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link" href="#priser">Se priser <span aria-hidden="true">↓</span></a>
+        </div>
+        <ul class="nb-chips" aria-label="Behandlingar">
+          <li class="nb-chip">Singelfransar</li>
+          <li class="nb-chip">Volymfransar</li>
+          <li class="nb-chip">Yumilashes</li>
+          <li class="nb-chip">Naglar</li>
+          <li class="nb-chip">Microneedling</li>
+        </ul>
+      </div>
+
+      <div class="nb-hero-visual reveal reveal--zoom">
+        <div class="nb-frame erikas-frame">
+          <img
+            {...hero}
+            alt="Fransar och bryn på nära håll hos Erikas Skönhet"
+            width="1284"
+            height="1269"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-badge">
+          <span class="nb-badge-num">4,9</span>
+          <span class="nb-badge-text"><strong>av 5 på Bokadirekt</strong>960 betyg</span>
+        </p>
+        <p class="nb-sticker" aria-hidden="true">Certifierad nagelteknolog</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nb-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star" aria-hidden="true">✦</span></span>)}
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star">✦</span></span>)}
+    </div>
+  </div>
+
+  <section class="nb-section erikas-prices" id="priser" aria-labelledby="priser-titel">
+    <div class="container">
+      <div class="nb-head reveal">
+        <p class="nb-kicker">Priser</p>
+        <h2 id="priser-titel" class="nb-title">Behandlingar hos Erika.</h2>
+        <p class="nb-section-lead">
+          Ett urval ur prislistan. Alla tjänster, paket och lediga tider hittar du i Bokadirekt.
+        </p>
+      </div>
+
+      <div class="nb-prices">
+        {
+          prices.map((group, index) => (
+            <article class={`nb-price-card ${group.tone ? `nb-price-card--${group.tone}` : ''} reveal`} style={`--delay:${index * 0.06}s`}>
+              <h3 class="nb-price-title">{group.title}</h3>
+              <ul class="nb-price-list">
+                {group.items.map((item) => (
+                  <li class="nb-price-row">
+                    <span class="nb-price-name">{item.name}</span>
+                    <span class="nb-price-val">{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+        {
+          facts.map((fact, index) => (
+            <article class={`nb-fact ${index === 0 ? 'nb-fact--accent' : ''} reveal`} style={`--delay:${(index + 2) * 0.06}s`}>
+              <h3>{fact.title}</h3>
+              <p>{fact.text}</p>
+            </article>
+          ))
+        }
+      </div>
+      <p class="nb-note">
+        Priser enligt Bokadirekt, december 2026. Salongen kan följa upp återbesök och borttagning med egna priser
+        i bokningen.
+      </p>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--pink" id="galleri" aria-labelledby="galleri-titel">
+    <div class="container">
+      <div class="nb-head nb-head--split reveal">
+        <div>
+          <p class="nb-kicker">Galleri</p>
+          <h2 id="galleri-titel" class="nb-title">Närbilder från salongen.</h2>
+        </div>
+        <p class="nb-section-lead">
+          Fransar, bryn, naglar och hudvård. Fler bilder finns på Instagram.
+        </p>
+      </div>
+
+      <div class="nb-gallery">
+        {
+          gallery.map((item, index) => (
+            <figure class="nb-g-item reveal" style={`--delay:${index * 0.05}s`}>
+              <div class="nb-shot" style="--ratio:1 / 1">
+                <img
+                  {...item.img}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-section" id="om" aria-labelledby="om-titel">
+    <div class="container nb-split nb-split--flip">
+      <div class="nb-split-copy reveal reveal--left">
+        <p class="nb-kicker">Om Erikas Skönhet</p>
+        <h2 id="om-titel" class="nb-title">Erika och Josefin på Storgatan.</h2>
+        <div class="nb-body">
+          <p>
+            Erikas Skönhet drivs av Erika Karlsson, fransstylist och nagelteknolog. Hon är även utbildad inom
+            microneedling och Yumilashes. Josefin Irming är fransstylist och jobbar också i salongen.
+          </p>
+          <p>
+            Salongen ligger på Storgatan 28–30 i Örebro och erbjuder nagelförlängning, singelfransar, volymfransar,
+            Yumilashes, microneedling samt färg och form av bryn.
+          </p>
+        </div>
+
+        <ul class="nb-contact-list">
+          <li>
+            <span class="nb-contact-label">Adress</span>
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer">Storgatan 28–30, 703 61 Örebro <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Telefon</span>
+            <a href={phoneHref}>Ring {phoneLabel}</a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Bokning</span>
+            <a href={booking} target="_blank" rel="noopener noreferrer">Boka tid på Bokadirekt <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+        </ul>
+        <p class="nb-small">Avbokning sker minst 24 timmar innan bokad tid via Bokadirekt.</p>
+      </div>
+
+      <div class="nb-split-media reveal reveal--right">
+        <div class="nb-shot erikas-portrait">
+          <img
+            {...portrait}
+            alt="Erika på Erikas Skönhet"
+            width="800"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-sticker">Erika Karlsson</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--tight" aria-labelledby="cta-titel">
+    <div class="container">
+      <div class="nb-cta erikas-cta reveal">
+        <div>
+          <h2 id="cta-titel" class="nb-cta-title">Boka din tid på Erikas Skönhet.</h2>
+          <p>
+            Boka via Bokadirekt eller ring 072-732 47 32. Frågor om behandlingar går också bra att ställa på
+            Instagram.
+          </p>
+        </div>
+        <div class="nb-cta-actions">
+          <a class="btn btn--ink" href={booking} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="btn btn--outline" href={phoneHref}>Ring {phoneLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .erikas-hero {
+    --hero-bg: #cfe6d8;
+    --hero-ink: #15332a;
+    --hero-muted: #2f5346;
+    --hero-hl: #d95f3f;
+    --frame-border: #15332a;
+    --frame-shadow: #f08a6a;
+    --sticker-bg: #f08a6a;
+    --sticker-ink: #15332a;
+    --tick-bg: #1d4a3a;
+    --tick-ink: #f5f2e8;
+    --tick-star: #f08a6a;
+  }
+
+  .erikas-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -12rem;
+    right: -6rem;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 48% 52% 44% 56% / 55% 46% 54% 45%;
+    background: rgb(255 255 255 / 0.32);
+  }
+
+  .erikas-blob {
+    position: absolute;
+    z-index: -1;
+    left: -8rem;
+    bottom: -10rem;
+    width: 24rem;
+    height: 24rem;
+    border-radius: 52% 48% 58% 42% / 46% 56% 44% 54%;
+    background: #f08a6a;
+    opacity: 0.6;
+  }
+
+  .erikas-frame {
+    --hero-ratio: 1 / 1;
+    border-radius: 48% 52% 42% 58% / 52% 44% 56% 48%;
+    transform: rotate(2deg);
+  }
+
+  .erikas-hero .nb-hero-title {
+    font-size: clamp(2.65rem, 7.8vw, 6.2rem);
+    line-height: 0.93;
+  }
+
+  .erikas-hero .nb-chip {
+    background: rgb(255 255 255 / 0.35);
+    border-color: var(--ink);
+  }
+
+  .erikas-prices .nb-price-card:nth-child(1) {
+    background: var(--accent);
+  }
+
+  .erikas-prices .nb-fact {
+    box-shadow: 6px 6px 0 0 var(--ink);
+  }
+
+  .erikas-portrait .nb-shot,
+  .erikas-portrait .nb-shot img {
+    aspect-ratio: 1 / 1;
+  }
+
+  .erikas-portrait .nb-shot {
+    border-radius: 48% 52% 42% 58% / 52% 44% 56% 48%;
+  }
+
+  .erikas-cta {
+    --cta-panel: #f08a6a;
+  }
+
+  @media (max-width: 600px) {
+    .erikas-frame {
+      border-radius: 44% 56% 40% 60% / 50% 44% 56% 50%;
+    }
+
+    .erikas-hero .nb-sticker {
+      right: 0;
+      top: 0.6rem;
+      font-size: 0.7rem;
+    }
+
+    .erikas-blob {
+      width: 14rem;
+      height: 14rem;
+      left: -5rem;
+      bottom: -6rem;
+    }
+  }
+</style>

@@ -3,9 +3,9 @@ import { url, absoluteUrl } from '../../utils/url';
 import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/v4/');
-const title = 'Örebro-demos v4 – fem lokala sidor med egna stilar';
+const title = 'Örebro-demos v4 – femton lokala sidor med egna stilar';
 const description =
-  'Version 4 av fem demosidor för lokala bolag i Örebro: Kafé Karsbjer, Bai Cha, HairbyKiiba, RS Barber och Salong Drottninggatan. Ung, djärv och byggd för mobilen.';
+  'Femton demosidor i v4 för lokala bolag i Örebro med omnejd: kaféer, restauranger, frisörer, nagelstudior, bageri och skivbutik. Ung, djärv och byggd för mobilen.';
 const ogImage = absoluteUrl('/og/oversikt.jpg');
 
 const fontCss = `
@@ -114,7 +114,198 @@ const pages = [
   }
 ];
 
-const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong Drottninggatan'];
+const cardSizesMore = '(max-width: 767px) calc(100vw - 36px), (max-width: 1023px) 46vw, 46vw, 620px';
+
+const morePages = [
+  {
+    name: 'Lalisa Salong',
+    kind: 'Naglar, fransar och bryn',
+    address: 'Näbbtorgsgatan 3',
+    hours: 'Mån–fre 10–19, lör 10–17',
+    href: '/v4/lalisa-salong/',
+    bg: '#2a1c33',
+    ink: '#fbf3ea',
+    accent: '#e8c9a0',
+    btnInk: '#2a1c33',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/lalisa-salong/nails-pink.webp', 1022, imageWidths, cardSizesMore),
+    width: 1022,
+    height: 1025,
+    alt: 'Fransk manikyr i rosa och vitt från Lalisa Salong'
+  },
+  {
+    name: "Almstedt's Beauty",
+    kind: 'Fransstylist och naglar',
+    address: 'Ringgatan 20, hos My Corner',
+    hours: 'Mån–tors 10–20, fre 10–16',
+    href: '/v4/almstedts-beauty/',
+    bg: '#e9d5cb',
+    ink: '#2e1f1c',
+    accent: '#7a3b2e',
+    btnInk: '#fff6ef',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/almstedts-beauty/hero.webp', 1123, imageWidths, cardSizesMore),
+    width: 1123,
+    height: 1070,
+    alt: "Bild från Almstedt's Beauty i Örebro"
+  },
+  {
+    name: 'Erikas Skönhet',
+    kind: 'Fransar, naglar och hudvård',
+    address: 'Storgatan 28–30',
+    hours: 'Mån–fre 10–18',
+    href: '/v4/erikas-skonhet/',
+    bg: '#1f3d33',
+    ink: '#f4eee2',
+    accent: '#f2c879',
+    btnInk: '#1f3d33',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/erikas-skonhet/hero.webp', 1284, imageWidths, cardSizesMore),
+    width: 1284,
+    height: 1269,
+    alt: 'Bild från Erikas Skönhet i Örebro'
+  },
+  {
+    name: 'Gull Salong',
+    kind: 'Frisör och skönhet',
+    address: 'Svartå Bangatan 2, Örebro',
+    hours: 'Mån–fre 10–18, lör 11–16',
+    href: '/v4/gull-salong/',
+    bg: '#214e9c',
+    ink: '#f7f3e8',
+    accent: '#f5d76e',
+    btnInk: '#151515',
+    font: "'Rokkitt', serif",
+    fontClass: '',
+    image: responsiveImage('/images/gull-salong/salong.webp', 1600, imageWidths, cardSizesMore),
+    width: 1600,
+    height: 1000,
+    alt: 'Entrén till Gull Salong på Svartå Bangatan 2'
+  },
+  {
+    name: 'The Beauty Shop',
+    kind: 'Naglar och lashlift',
+    address: 'Köpmangatan 49A, Örebro',
+    hours: 'Mån–fre 09–20, lör–sön 10–18',
+    href: '/v4/the-beauty-shop/',
+    bg: '#e94b86',
+    ink: '#fff5ec',
+    accent: '#d9f27a',
+    btnInk: '#1c1118',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/the-beauty-shop/blue-nails.webp', 1440, imageWidths, cardSizesMore),
+    width: 1440,
+    height: 1079,
+    alt: 'Blå naglar med dekor från The Beauty Shop'
+  },
+  {
+    name: 'Cosmos Ink Studio',
+    kind: 'PMU och tatuering',
+    address: 'Järnvägsgatan 20, Örebro',
+    hours: 'Enligt bokning',
+    href: '/v4/cosmos-ink-studio/',
+    bg: '#151011',
+    ink: '#f2eadc',
+    accent: '#c8ff4d',
+    btnInk: '#111010',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/cosmos-ink-studio/hero.webp', 1290, imageWidths, cardSizesMore),
+    width: 1290,
+    height: 806,
+    alt: 'Läppar efter läppigmentering hos Cosmos Ink Studio'
+  },
+  {
+    name: 'Kabuls Hörn',
+    kind: 'Bageri och café',
+    address: 'Järnvägsgatan 30, Örebro',
+    hours: 'Tis–fre 16.30–19, sön 10–17',
+    href: '/v4/kabuls-horn/',
+    bg: '#b8431c',
+    ink: '#fff6e4',
+    accent: '#f2b33d',
+    btnInk: '#2a1a10',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/kabuls-horn/hero.webp', 946, imageWidths, cardSizesMore),
+    width: 946,
+    height: 1390,
+    alt: 'Bröd från Kabuls Hörn i Örebro'
+  },
+  {
+    name: 'Jennys Bageri',
+    kind: 'Hantverksbageri',
+    address: 'Storgatan 7, bakgården, Nora',
+    hours: 'Tis–tors 09–17, fre–lör 09–21, sön 10–16',
+    href: '/v4/jennys-bageri/',
+    bg: '#f0e2c8',
+    ink: '#2a2118',
+    accent: '#e9b85c',
+    btnInk: '#2a2118',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/jennys-bageri/hero.webp', 1600, imageWidths, cardSizesMore),
+    width: 1600,
+    height: 1200,
+    alt: 'Surdegsbröd med mönster i skorpan från Jennys Bageri'
+  },
+  {
+    name: 'Kavalkad',
+    kind: 'Retro och secondhand',
+    address: 'Olaigatan 13, Örebro',
+    hours: 'Tis–fre 12–18, lör 12–16',
+    href: '/v4/kavalkad/',
+    bg: '#a9cbbd',
+    ink: '#12261f',
+    accent: '#f3c04a',
+    btnInk: '#12261f',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/kavalkad/hero.webp', 900, imageWidths, cardSizesMore),
+    width: 900,
+    height: 1200,
+    alt: 'Skyltfönstret till Kavalkad på Olaigatan'
+  },
+  {
+    name: 'Nya Bananamoon',
+    kind: 'Skivbutik',
+    address: 'Klostergatan 7, Örebro',
+    hours: 'Mån–fre 12–18, lör 12–16',
+    href: '/v4/nya-bananamoon/',
+    bg: '#2246e0',
+    ink: '#fff6e2',
+    accent: '#ffd02e',
+    btnInk: '#151236',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/nya-bananamoon/butik.webp', 1200, imageWidths, cardSizesMore),
+    width: 1200,
+    height: 675,
+    alt: 'Nya Bananamoon på Klostergatan 7 i Örebro'
+  }
+];
+
+const ticker = [
+  'Kafé Karsbjer',
+  'Bai Cha',
+  'HairbyKiiba',
+  'RS Barber',
+  'Salong Drottninggatan',
+  'Lalisa Salong',
+  "Almstedt's Beauty",
+  'Erikas Skönhet',
+  'Gull Salong',
+  'The Beauty Shop',
+  'Cosmos Ink Studio',
+  'Kabuls Hörn',
+  'Jennys Bageri',
+  'Kavalkad',
+  'Nya Bananamoon'
+];
 ---
 
 <!doctype html>
@@ -922,6 +1113,26 @@ const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong
         translate: 0 0;
       }
 
+      .ov-more-head {
+        margin-top: clamp(3.5rem, 8vw, 6rem);
+      }
+
+      @media (min-width: 900px) {
+        .ov-grid.ov-grid--more {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 2.25rem 1.75rem;
+        }
+
+        .ov-grid.ov-grid--more .ov-card {
+          grid-column: auto;
+          margin-top: 0;
+        }
+
+        .ov-grid.ov-grid--more .ov-card:hover {
+          transform: translateY(-6px) rotate(-0.7deg);
+        }
+      }
+
       @media (min-width: 700px) {
         .ov-how-grid {
           grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1056,12 +1267,12 @@ const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong
         <div class="container ov-hero-grid">
           <div class="ov-reveal">
             <p class="ov-eyebrow">Version 4 · Örebro · December 2026</p>
-            <h1 id="ov-hero-title" class="ov-hero-title">Fem bolag. Fem <span>helt egna</span> sidor.</h1>
+            <h1 id="ov-hero-title" class="ov-hero-title">Femton bolag. Femton <span>helt egna</span> sidor.</h1>
             <p class="ov-hero-lead">
               Ung, djärv och byggd för mobilen. Varje sida har sin egen stil, sina färger och sitt tempo.
             </p>
             <div class="ov-hero-actions">
-              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla fem <span aria-hidden="true">↓</span></a>
+              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla femton <span aria-hidden="true">↓</span></a>
               <a class="ov-btn ov-btn--outline-light" href="#stilen">Så känns v4</a>
             </div>
           </div>
@@ -1102,7 +1313,7 @@ const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong
         <div class="container">
           <div class="ov-head ov-reveal">
             <p class="ov-kicker">Sidorna i v4</p>
-            <h2 id="sidorna-title" class="ov-title">Fem sidor. Noll mallkänsla.</h2>
+            <h2 id="sidorna-title" class="ov-title">Femton sidor. Noll mallkänsla.</h2>
             <p class="ov-lead">
               Öppna en sida. Varje bolag har fått sin egen stil, sina egna färgblock och sina egna bilder.
             </p>
@@ -1127,6 +1338,49 @@ const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong
                         width={page.width}
                         height={page.height}
                         loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ov-card-body">
+                      <h2 class="ov-card-name">{page.name}</h2>
+                      <p class="ov-card-address">{page.address}</p>
+                      <span class="ov-card-cta">
+                        Öppna sidan <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))
+            }
+          </div>
+
+          <div class="ov-head ov-more-head ov-reveal">
+            <p class="ov-kicker">Nya i december</p>
+            <h2 class="ov-title">Tio nya sidor.</h2>
+            <p class="ov-lead">
+              Frisörer, nagelstudior, bagerier, en skivbutik och en retrobutik. Samma v4-stil, helt egna uttryck.
+            </p>
+          </div>
+
+          <div class="ov-grid ov-grid--more">
+            {
+              morePages.map((page, index) => (
+                <article
+                  class={`ov-card ${page.fontClass} ov-reveal`}
+                  style={`--card-bg:${page.bg};--card-ink:${page.ink};--card-accent:${page.accent};--card-btn-ink:${page.btnInk};--card-font:${page.font};--delay:${(index % 2) * 0.08}s`}
+                >
+                  <a class="ov-card-link" href={url(page.href)} aria-label={`Öppna ${page.name}`}>
+                    <div class="ov-card-head">
+                      <p class="ov-card-kind">{page.kind}</p>
+                      <p class="ov-card-hours">{page.hours}</p>
+                    </div>
+                    <div class="ov-card-photo">
+                      <img
+                        {...page.image}
+                        alt={page.alt}
+                        width={page.width}
+                        height={page.height}
+                        loading="lazy"
                         decoding="async"
                       />
                     </div>
@@ -1172,7 +1426,7 @@ const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong
             </article>
             <article class="ov-feature ov-feature--3 ov-reveal" style="--delay:0.16s">
               <p class="ov-feature-num">Egna röster</p>
-              <h3>Fem bolag, fem uttryck.</h3>
+              <h3>Femton bolag, femton uttryck.</h3>
               <p>
                 Karsbjer är varmt och bakat. Bai Cha är neon och bubbligt. Varje sida känns som sitt bolag.
               </p>
@@ -1187,7 +1441,7 @@ const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong
         <div class="ov-footer-top">
           <p class="ov-footer-name">Örebro-demos <span>v4</span></p>
           <nav class="ov-footer-links" aria-label="Sidorna i v4">
-            {pages.map((page) => <a href={url(page.href)}>{page.name}</a>)}
+            {[...pages, ...morePages].map((page) => <a href={url(page.href)}>{page.name}</a>)}
           </nav>
         </div>
         <p class="ov-legal">Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>

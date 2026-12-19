@@ -1,0 +1,526 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+import { fontFaceCss, fontStack, displayFontFile } from '../../../utils/fonts';
+import '../../../styles/v4-batch.css';
+
+const slug = 'lalisa-salong';
+const canonical = absoluteUrl(`/v4/${slug}/`);
+const title = 'Lalisa Salong – naglar, fransar och bryn i Örebro';
+const description =
+  'Lalisa Salong på Näbbtorgsgatan 3 i Örebro. Naglar, fransar, lashlift och bryn. Se priser, bilder och boka tid via Bokadirekt.';
+const ogImage = absoluteUrl(`/og/${slug}.jpg`);
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Näbbtorgsgatan 3, 702 23 Örebro')}`;
+const instagram = 'https://www.instagram.com/lalisa_salong/';
+const booking = 'https://www.bokadirekt.se/places/lalisa-salong-43314';
+const phoneLabel = '076-287 59 79';
+const phoneHref = 'tel:+46762875979';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/lalisa-salong.png'),
+  alt: 'Lalisa Salong logotyp',
+  width: 800,
+  height: 800
+};
+
+const fontCss = fontFaceCss('Bree Serif', 'Karla');
+const preload = [displayFontFile('Bree Serif')];
+
+const themeCss = `
+:root{
+  --paper:#fbf3ea;
+  --paper-2:#f1e2d5;
+  --card:#fffaf4;
+  --ink:#2a1c33;
+  --ink-2:#493455;
+  --muted:#6d5a76;
+  --line:rgba(42,28,51,.24);
+  --accent:#7b5ea7;
+  --accent-2:#e8c9a0;
+  --accent-3:#f3d9d2;
+  --focus:#7b5ea7;
+  --focus-dark:#e8c9a0;
+  --cta-bg:#e8c9a0;
+  --cta-ink:#2a1c33;
+  --cta-border:#2a1c33;
+  --cta-shadow:0 5px 0 0 rgba(42,28,51,.32);
+  --display:${fontStack('Bree Serif')};
+  --body:${fontStack('Karla')};
+  --display-weight:400;
+  --display-track:-0.02em;
+  --header-bg:#1d1426;
+  --header-ink:#fbf3ea;
+  --header-line:rgba(251,243,234,.18);
+  --header-border:1px solid rgba(251,243,234,.16);
+  --logo-h:46px;
+  --brand-size:clamp(1.25rem,4.4vw,1.65rem);
+  --footer-bg:#2a1c33;
+  --footer-ink:#fbf3ea;
+  --footer-muted:#d3c5dd;
+  --footer-line:rgba(251,243,234,.18);
+  --footer-accent:#e8c9a0;
+  --footer-btn-bg:#e8c9a0;
+  --footer-btn-ink:#2a1c33;
+  --bar-bg:#2a1c33;
+  --bar-ink:#fbf3ea;
+  --bar-border:#2a1c33;
+  --bar-call-border:#e8c9a0;
+  --radius-xl:clamp(28px,5vw,48px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  '@id': `${canonical}#business`,
+  name: 'Lalisa Salong',
+  url: canonical,
+  telephone: '+46762875979',
+  image: absoluteUrl(`/images/${slug}/hero.webp`),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Näbbtorgsgatan 3',
+    postalCode: '702 23',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, booking]
+};
+
+const hours = [
+  { day: 'Måndag', time: '10–19' },
+  { day: 'Tisdag', time: '10–19' },
+  { day: 'Onsdag', time: '10–19' },
+  { day: 'Torsdag', time: '10–19' },
+  { day: 'Fredag', time: '10–19' },
+  { day: 'Lördag', time: '10–17' },
+  { day: 'Söndag', time: 'Stängt' }
+];
+
+const nav = [
+  { label: 'Priser', href: '#priser' },
+  { label: 'Galleri', href: '#galleri' },
+  { label: 'Om salongen', href: '#om' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+const cta = { label: 'Boka tid', href: booking, external: true };
+
+const hero = responsiveImage(`/images/${slug}/hero.webp`, 1024, imageWidths, '(max-width: 899px) 88vw, 42vw, 540px');
+const store = responsiveImage(`/images/${slug}/store.webp`, 1183, imageWidths, '(max-width: 899px) 88vw, 42vw, 520px');
+
+const gSizes = '(max-width: 819px) 46vw, 30vw, 420px';
+const gallery = [
+  {
+    img: responsiveImage(`/images/${slug}/lashes.webp`, 1024, imageWidths, gSizes),
+    alt: 'Volymfransar på kund hos Lalisa Salong',
+    caption: 'Volymfransar',
+    ratio: '1 / 1',
+    cls: '',
+    w: 1024,
+    h: 935
+  },
+  {
+    img: responsiveImage(`/images/${slug}/nails-pink.webp`, 1022, imageWidths, gSizes),
+    alt: 'Fransk manikyr i rosa och vitt från Lalisa Salong',
+    caption: 'Fransk manikyr',
+    ratio: '1 / 1',
+    cls: '',
+    w: 1022,
+    h: 1025
+  },
+  {
+    img: responsiveImage(`/images/${slug}/lash-portrait.webp`, 1170, imageWidths, gSizes),
+    alt: 'Nära bild på fransar och bryn hos Lalisa Salong',
+    caption: 'Fransar och bryn',
+    ratio: '4 / 5',
+    cls: '',
+    w: 1170,
+    h: 1561
+  },
+  {
+    img: responsiveImage(`/images/${slug}/nails-black.webp`, 1242, imageWidths, gSizes),
+    alt: 'Svarta akrylnaglar med dekor från Lalisa Salong',
+    caption: 'Akryl med dekor',
+    ratio: '16 / 10',
+    cls: 'nb-g-item--half',
+    w: 1242,
+    h: 1243
+  },
+  {
+    img: responsiveImage(`/images/${slug}/pedicure.webp`, 772, imageWidths, gSizes),
+    alt: 'Röda tånaglar efter pedikyr hos Lalisa Salong',
+    caption: 'Pedikyr',
+    ratio: '16 / 10',
+    cls: 'nb-g-item--half',
+    w: 772,
+    h: 723
+  }
+];
+
+const prices = [
+  {
+    title: 'Fransar',
+    tone: 'accent',
+    items: [
+      { name: 'Singelfransar', price: '580 kr' },
+      { name: 'Mixfransar', price: '680 kr' },
+      { name: 'Volymfransar', price: '780 kr' },
+      { name: 'Mega fransar', price: '950 kr' },
+      { name: 'Katun fransar', price: '850 kr' },
+      { name: 'Lashlift inkl. färg', price: '500 kr' }
+    ]
+  },
+  {
+    title: 'Naglar',
+    tone: '',
+    items: [
+      { name: 'Akryl förlängning / nytt set', price: '420 kr' },
+      { name: 'Akryl förstärkning / påfyllning', price: '400 kr' },
+      { name: 'Gelé förlängning / förstärkning', price: '480 kr' },
+      { name: 'Manikyr med gellack', price: '300 kr' },
+      { name: 'Akryl ombre, fransk eller glitter', price: '480 kr' }
+    ]
+  },
+  {
+    title: 'Bryn',
+    tone: 'soft',
+    items: [
+      { name: 'Brow lift inkl. färg', price: '500 kr' },
+      { name: 'Plock och färgning av bryn', price: '300 kr' }
+    ]
+  },
+  {
+    title: 'Fotvård',
+    tone: '',
+    items: [
+      { name: 'Pedikyr med gellack', price: '400 kr' },
+      { name: 'Gellack för tån', price: '280 kr' },
+      { name: 'Borttagning av naglar', price: '200 kr' },
+      { name: 'Borttagning av fransar', price: '200 kr' }
+    ]
+  }
+];
+
+const ticker = ['Naglar', 'Singelfransar', 'Volymfransar', 'Lashlift', 'Bryn', 'Pedikyr'];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-lalisa.svg"
+  appleTouch="/logos/apple-touch-lalisa.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={preload}
+  preloadImage={hero}
+  brandName="Lalisa Salong"
+  brandWordmark="Lalisa Salong"
+  {logo}
+  {nav}
+  {cta}
+  footerTagline="Naglar, fransar och bryn på Näbbtorgsgatan 3 i Örebro."
+  addressLines={['Näbbtorgsgatan 3', '702 23 Örebro']}
+  {mapUrl}
+  {phoneLabel}
+  {phoneHref}
+  {hours}
+  hoursNote="Tider enligt Bokadirekt."
+  directions="Ligger på Näbbtorgsgatan 3, mitt i centrala Örebro."
+  instagram={{ label: 'Lalisa Salong på Instagram', href: instagram }}
+>
+  <section class="nb-hero lalisa-hero" aria-labelledby="hero-titel">
+    <span class="lalisa-spark" aria-hidden="true">✦</span>
+    <span class="lalisa-ring" aria-hidden="true"></span>
+    <div class="container nb-grid-hero">
+      <div class="nb-hero-copy reveal">
+        <p class="nb-eyebrow"><span>Näbbtorgsgatan 3</span><span aria-hidden="true">·</span><span>Örebro</span></p>
+        <h1 id="hero-titel" class="nb-hero-title">Fransar, bryn och <span class="nb-hl">naglar.</span></h1>
+        <p class="nb-lead">
+          Lalisa Salong mitt i Örebro. Naglar, fransar, lashlift och bryn med omsorg om detaljerna. Boka din tid
+          via Bokadirekt.
+        </p>
+        <div class="nb-actions">
+          <a class="btn btn--cta" href={booking} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link" href="#priser">Se priser <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="nb-hero-visual reveal reveal--zoom">
+        <div class="nb-frame lalisa-frame">
+          <img
+            {...hero}
+            alt="Fransk manikyr i rosa och vitt hos Lalisa Salong"
+            width="1024"
+            height="766"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-badge">
+          <span class="nb-badge-num">4,5</span>
+          <span class="nb-badge-text"><strong>av 5 på Bokadirekt</strong>916 betyg</span>
+        </p>
+        <p class="nb-sticker" aria-hidden="true">Näbbtorgsgatan 3</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nb-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star" aria-hidden="true">✦</span></span>)}
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star">✦</span></span>)}
+    </div>
+  </div>
+
+  <section class="nb-section lalisa-prices" id="priser" aria-labelledby="priser-titel">
+    <div class="container">
+      <div class="nb-head reveal">
+        <p class="nb-kicker">Priser</p>
+        <h2 id="priser-titel" class="nb-title">Behandlingar och priser.</h2>
+        <p class="nb-section-lead">
+          Ett urval ur prislistan. Alla behandlingar och lediga tider hittar du i bokningen hos Bokadirekt.
+        </p>
+      </div>
+
+      <div class="nb-prices">
+        {
+          prices.map((group, index) => (
+            <article class={`nb-price-card ${group.tone ? `nb-price-card--${group.tone}` : ''} reveal`} style={`--delay:${index * 0.06}s`}>
+              <h3 class="nb-price-title">{group.title}</h3>
+              <ul class="nb-price-list">
+                {group.items.map((item) => (
+                  <li class="nb-price-row">
+                    <span class="nb-price-name">{item.name}</span>
+                    <span class="nb-price-val">{item.price}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <p class="nb-note">Priser enligt Bokadirekt, december 2026. Ändringar kan ske hos salongen.</p>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--pink" id="galleri" aria-labelledby="galleri-titel">
+    <div class="container">
+      <div class="nb-head nb-head--split reveal">
+        <div>
+          <p class="nb-kicker">Galleri</p>
+          <h2 id="galleri-titel" class="nb-title">Resultat från stolen.</h2>
+        </div>
+        <p class="nb-section-lead">Fransar, bryn och naglar i närbild. Fler bilder finns på Instagram.</p>
+      </div>
+
+      <div class="nb-gallery">
+        {
+          gallery.map((item, index) => (
+            <figure class={`nb-g-item ${item.cls} reveal`} style={`--delay:${index * 0.05}s`}>
+              <div class="nb-shot" style={`--ratio:${item.ratio}`}>
+                <img
+                  {...item.img}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="nb-note">
+        Se fler bilder på <a class="text-link" href={instagram} target="_blank" rel="noopener noreferrer">@lalisa_salong<span class="sr"> (öppnas i ny flik)</span></a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="nb-section" id="om" aria-labelledby="om-titel">
+    <div class="container nb-split">
+      <div class="nb-split-media reveal reveal--left">
+        <div class="nb-shot">
+          <img
+            {...store}
+            alt="Ingången till Lalisa Salong på Näbbtorgsgatan i Örebro"
+            width="1183"
+            height="886"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-sticker">Mitt i city</p>
+      </div>
+
+      <div class="nb-split-copy reveal reveal--right">
+        <p class="nb-kicker">Om Lalisa Salong</p>
+        <h2 id="om-titel" class="nb-title">En salong för händer, fransar och bryn.</h2>
+        <div class="nb-body">
+          <p>
+            Lalisa Salong ligger på Näbbtorgsgatan 3 i centrala Örebro. Här kan du boka nagelförlängning, manikyr,
+            fransförlängning, lashlift och behandlingar för bryn.
+          </p>
+          <p>
+            Salongen har 4,5 av 5 i betyg på Bokadirekt med 916 omdömen. Boka tid online och välj den behandling
+            som passar dig.
+          </p>
+        </div>
+
+        <ul class="nb-contact-list">
+          <li>
+            <span class="nb-contact-label">Adress</span>
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer">Näbbtorgsgatan 3, 702 23 Örebro <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Telefon</span>
+            <a href={phoneHref}>Ring {phoneLabel}</a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Bokning</span>
+            <a href={booking} target="_blank" rel="noopener noreferrer">Boka tid på Bokadirekt <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--tight" aria-labelledby="cta-titel">
+    <div class="container">
+      <div class="nb-cta reveal">
+        <div>
+          <h2 id="cta-titel" class="nb-cta-title">Boka din tid hos Lalisa.</h2>
+          <p>
+            Välj behandling och tid i Bokadirekt. Undrar du över något? Ring 076-287 59 79.
+          </p>
+        </div>
+        <div class="nb-cta-actions">
+          <a class="btn btn--ink" href={booking} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="btn btn--outline" href={phoneHref}>Ring {phoneLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .lalisa-hero {
+    --hero-bg: #f3d9d2;
+    --hero-ink: #2a1c33;
+    --hero-muted: #5b4665;
+    --hero-hl: #7b5ea7;
+    --frame-border: #2a1c33;
+    --frame-shadow: #7b5ea7;
+    --sticker-bg: #e8c9a0;
+    --sticker-ink: #2a1c33;
+    --tick-bg: #2a1c33;
+    --tick-ink: #fbf3ea;
+    --tick-star: #e8c9a0;
+  }
+
+  .lalisa-hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -9rem;
+    right: -7rem;
+    width: 26rem;
+    height: 26rem;
+    border-radius: 50%;
+    background: rgb(123 94 167 / 0.22);
+  }
+
+  .lalisa-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: -6rem;
+    bottom: -8rem;
+    width: 20rem;
+    height: 20rem;
+    border: 2px dashed rgb(42 28 51 / 0.28);
+    border-radius: 50%;
+  }
+
+  .lalisa-spark {
+    position: absolute;
+    z-index: 0;
+    top: 1.3rem;
+    right: clamp(1rem, 6vw, 5rem);
+    color: #7b5ea7;
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+    line-height: 1;
+    transform: rotate(12deg);
+    animation: lalisa-twinkle 5s ease-in-out infinite;
+  }
+
+  .lalisa-ring {
+    position: absolute;
+    z-index: 0;
+    right: -4.5rem;
+    bottom: -5rem;
+    width: 14rem;
+    height: 14rem;
+    border: 2.2rem solid #e8c9a0;
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .lalisa-frame {
+    --hero-ratio: 4 / 3;
+  }
+
+  .lalisa-hero .nb-sticker {
+    background: #e8c9a0;
+    color: #2a1c33;
+  }
+
+  .lalisa-prices .nb-price-card:nth-child(3) {
+    background: var(--accent-3);
+  }
+
+  .lalisa-prices .nb-price-card:nth-child(3) .nb-price-row {
+    border-top-color: rgb(42 28 51 / 0.2);
+  }
+
+  @keyframes lalisa-twinkle {
+    0%,
+    100% {
+      transform: rotate(12deg) scale(1);
+    }
+    50% {
+      transform: rotate(22deg) scale(1.12);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .lalisa-spark {
+      top: 1rem;
+      right: 1.1rem;
+    }
+
+    .lalisa-ring {
+      width: 9rem;
+      height: 9rem;
+      border-width: 1.4rem;
+    }
+
+    .lalisa-hero .nb-badge {
+      left: 0.1rem;
+    }
+  }
+</style>

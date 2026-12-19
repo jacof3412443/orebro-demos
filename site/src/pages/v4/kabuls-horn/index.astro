@@ -1,0 +1,477 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+import { fontFaceCss, fontStack, displayFontFile } from '../../../utils/fonts';
+import '../../../styles/v4-batch.css';
+
+const slug = 'kabuls-horn';
+const canonical = absoluteUrl(`/v4/${slug}/`);
+const title = 'Kabuls Hörn – afghanskt bageri och café i Örebro';
+const description =
+  'Kabuls Hörn på Järnvägsgatan 30 i Örebro. Färskt bröd varje dag, barbari, bolani och söta afghanska bakverk. Se öppettider, bilder och hitta hit.';
+const ogImage = absoluteUrl(`/og/${slug}.jpg`);
+const addressQuery = 'Järnvägsgatan 30, 703 62 Örebro';
+const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressQuery)}`;
+const instagram = 'https://www.instagram.com/kabuls.horn/';
+const phoneLabel = '073-511 11 31';
+const phoneHref = 'tel:+46735111131';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/kabuls-horn.png'),
+  alt: 'Kabuls Hörn logotyp med bröd',
+  width: 420,
+  height: 420,
+  wordmark: true
+};
+
+const fontCss = fontFaceCss('Bree Serif', 'Karla');
+const preload = [displayFontFile('Bree Serif')];
+
+const themeCss = `
+:root{
+  --paper:#fbf1dc;
+  --paper-2:#f2e0bd;
+  --card:#fff9ec;
+  --ink:#2a1a10;
+  --ink-2:#4a3120;
+  --muted:#72563f;
+  --line:rgba(42,26,16,.24);
+  --accent:#b8431c;
+  --accent-2:#f2b33d;
+  --accent-3:#f0d8a8;
+  --focus:#b8431c;
+  --focus-dark:#f2b33d;
+  --cta-bg:#f2b33d;
+  --cta-ink:#2a1a10;
+  --cta-border:#2a1a10;
+  --cta-shadow:0 5px 0 0 rgba(42,26,16,.35);
+  --display:${fontStack('Bree Serif')};
+  --body:${fontStack('Karla')};
+  --display-weight:400;
+  --display-track:-0.02em;
+  --header-bg:#2a1a10;
+  --header-ink:#fff6e4;
+  --header-line:rgba(255,246,228,.18);
+  --header-border:1px solid rgba(255,246,228,.15);
+  --logo-h:40px;
+  --brand-size:clamp(1.15rem,4.2vw,1.65rem);
+  --footer-bg:#2a1a10;
+  --footer-ink:#fff6e4;
+  --footer-muted:#d9c7ae;
+  --footer-line:rgba(255,246,228,.18);
+  --footer-accent:#f2b33d;
+  --footer-btn-bg:#f2b33d;
+  --footer-btn-ink:#2a1a10;
+  --bar-bg:#2a1a10;
+  --bar-ink:#fff6e4;
+  --bar-border:#2a1a10;
+  --bar-call-border:#f2b33d;
+  --radius-xl:clamp(28px,5vw,48px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': `${canonical}#business`,
+  name: 'Kabuls Hörn',
+  url: canonical,
+  telephone: '+46735111131',
+  image: absoluteUrl(`/images/${slug}/hero.webp`),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Järnvägsgatan 30',
+    postalCode: '703 62',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram]
+};
+
+const hours = [
+  { day: 'Måndag', time: 'Stängt' },
+  { day: 'Tisdag', time: '16.30–19' },
+  { day: 'Onsdag', time: '16.30–19' },
+  { day: 'Torsdag', time: '16.30–19' },
+  { day: 'Fredag', time: '16.30–19' },
+  { day: 'Lördag', time: 'Stängt' },
+  { day: 'Söndag', time: '10–17' }
+];
+
+const nav = [
+  { label: 'Sortiment', href: '#sortiment' },
+  { label: 'Galleri', href: '#galleri' },
+  { label: 'Om bageriet', href: '#om' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+const cta = { label: 'Hitta hit', href: mapUrl, external: true };
+
+const hero = responsiveImage(`/images/${slug}/hero.webp`, 946, imageWidths, '(max-width: 899px) 86vw, 40vw, 500px');
+
+const gallery = [
+  {
+    file: 'bread.webp',
+    alt: 'Bröd på bakplåt hos Kabuls Hörn',
+    caption: 'Bröd på plåten',
+    w: 270,
+    h: 418
+  },
+  {
+    file: 'naan.webp',
+    alt: 'Nybakat bröd från Kabuls Hörn',
+    caption: 'Nybakat bröd',
+    w: 221,
+    h: 645
+  },
+  {
+    file: 'table.webp',
+    alt: 'Bord med bröd, bakverk och te hos Kabuls Hörn',
+    caption: 'Vid bordet',
+    w: 330,
+    h: 296
+  },
+  {
+    file: 'tebord.webp',
+    alt: 'Te, bröd och bakverk på bord',
+    caption: 'Te och bakverk',
+    w: 223,
+    h: 320
+  },
+  {
+    file: 'triangle.webp',
+    alt: 'Triangulärt bakverk på tallrik hos Kabuls Hörn',
+    caption: 'Bakverk på tallrik',
+    w: 399,
+    h: 345
+  }
+];
+
+const ticker = ['Barbari', 'Bolani', 'Varmt bröd', 'Söta bakverk', 'Bageri och café'];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-kabuls.svg"
+  appleTouch="/logos/apple-touch-kabuls.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={preload}
+  preloadImage={hero}
+  brandName="Kabuls Hörn"
+  brandWordmark="Kabuls Hörn"
+  {logo}
+  {nav}
+  {cta}
+  footerTagline="Bageri och café på Järnvägsgatan 30 i Örebro. Bröd, barbari och afghanska bakverk."
+  addressLines={['Järnvägsgatan 30', '703 62 Örebro']}
+  {mapUrl}
+  {phoneLabel}
+  {phoneHref}
+  {hours}
+  hoursNote="Tider enligt Instagram och Google, december 2026. Tiderna kan ändras."
+  directions="Ligger på Järnvägsgatan 30 i Örebro."
+  instagram={{ label: 'Kabuls Hörn på Instagram', href: instagram }}
+>
+  <section class="nb-hero kabuls-hero" aria-labelledby="hero-titel">
+    <span class="kabuls-dots" aria-hidden="true"></span>
+    <span class="kabuls-arch" aria-hidden="true"></span>
+    <div class="container nb-grid-hero">
+      <div class="nb-hero-copy reveal">
+        <p class="nb-eyebrow"><span>Bageri och café</span><span aria-hidden="true">·</span><span>Järnvägsgatan 30</span></p>
+        <h1 id="hero-titel" class="nb-hero-title">Varmt bröd <span class="nb-hl">varje dag.</span></h1>
+        <p class="nb-lead">
+          Kabuls Hörn på Järnvägsgatan 30 i Örebro. Bageri och café med afghanskt bröd, barbari, bolani och
+          söta bakverk. 4,5 av 5 på Google.
+        </p>
+        <div class="nb-actions">
+          <a class="btn btn--cta" href={mapUrl} target="_blank" rel="noopener noreferrer">
+            Hitta hit <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link" href={phoneHref}>Ring {phoneLabel}</a>
+        </div>
+      </div>
+
+      <div class="nb-hero-visual reveal reveal--zoom">
+        <div class="nb-frame kabuls-frame">
+          <img
+            {...hero}
+            alt="Bröd från Kabuls Hörn i Örebro"
+            width="946"
+            height="1390"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="nb-badge">
+          <span class="nb-badge-num">4,5</span>
+          <span class="nb-badge-text"><strong>av 5 på Google</strong>58 omdömen</span>
+        </p>
+        <p class="nb-sticker" aria-hidden="true">Varmt bröd 25 kr</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="nb-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star" aria-hidden="true">✦</span></span>)}
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {ticker.map((word) => <span class="nb-tick">{word} <span class="nb-tick-star">✦</span></span>)}
+    </div>
+  </div>
+
+  <section class="nb-section kabuls-sort" id="sortiment" aria-labelledby="sortiment-titel">
+    <div class="container">
+      <div class="nb-head nb-head--split reveal">
+        <div>
+          <p class="nb-kicker">Sortiment</p>
+          <h2 id="sortiment-titel" class="nb-title">Från ugnen och disken.</h2>
+        </div>
+        <p class="nb-section-lead">
+          Bröd, barbari och söta bakverk. Det som finns i disken står på tavlan i bageriet.
+        </p>
+      </div>
+
+      <div class="nb-cards nb-cards--3">
+        <article class="nb-fact nb-fact--accent reveal">
+          <h3>Barbari</h3>
+          <p>Brödet barbari finns varje dag. Varmt bröd kostar 25 kr.</p>
+        </article>
+        <article class="nb-fact reveal" style="--delay:0.06s">
+          <h3>Bolani</h3>
+          <p>Bolani finns i disken tillsammans med barbari och söta afghanska bakverk.</p>
+        </article>
+        <article class="nb-fact reveal" style="--delay:0.12s">
+          <h3>Söta bakverk</h3>
+          <p>Söta afghanska bakverk att ta med hem eller äta på plats.</p>
+        </article>
+      </div>
+      <p class="nb-note">
+        Varmt bröd 25 kr enligt publika uppgifter, december 2026. Utbud och priser kan ändras – ring gärna innan
+        du åker dit.
+      </p>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--pink" id="galleri" aria-labelledby="galleri-titel">
+    <div class="container">
+      <div class="nb-head reveal">
+        <p class="nb-kicker">Galleri</p>
+        <h2 id="galleri-titel" class="nb-title">Bröd och bakverk i närbild.</h2>
+        <p class="nb-section-lead">Bilder från bageriet och bordet. Fler bilder finns på Instagram.</p>
+      </div>
+
+      <div class="kabuls-gallery">
+        {
+          gallery.map((item, index) => (
+            <figure class="nb-g-item reveal" style={`--delay:${index * 0.05}s`}>
+              <div class="nb-shot">
+                <img
+                  src={url(`/images/kabuls-horn/${item.file}`)}
+                  alt={item.alt}
+                  width={item.w}
+                  height={item.h}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{item.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+      <p class="nb-note">
+        Se fler bilder på <a class="text-link" href={instagram} target="_blank" rel="noopener noreferrer">@kabuls.horn<span class="sr"> (öppnas i ny flik)</span></a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="nb-section" id="om" aria-labelledby="om-titel">
+    <div class="container nb-split">
+      <div class="nb-split-copy reveal reveal--left">
+        <p class="nb-kicker">Om Kabuls Hörn</p>
+        <h2 id="om-titel" class="nb-title">Ett bageri och café på Järnvägsgatan.</h2>
+        <div class="nb-body">
+          <p>
+            Kabuls Hörn är ett bageri och café på Järnvägsgatan 30 i Örebro. Här finns bröd varje dag, bland annat
+            barbari, och i disken finns bolani och söta afghanska bakverk.
+          </p>
+          <p>
+            Varmt bröd kostar 25 kr. Öppettiderna är tis–fre 16.30–19 och sön 10–17. Tiderna kan ändras, så ring
+            gärna innan du åker dit.
+          </p>
+        </div>
+
+        <ul class="nb-chips">
+          <li class="nb-chip">Barbari</li>
+          <li class="nb-chip">Bolani</li>
+          <li class="nb-chip">Söta bakverk</li>
+          <li class="nb-chip">Bageri och café</li>
+        </ul>
+      </div>
+
+      <div class="nb-fact kabuls-contact reveal reveal--right">
+        <h3>Kontakt och adress</h3>
+        <ul class="nb-contact-list">
+          <li>
+            <span class="nb-contact-label">Adress</span>
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer">Järnvägsgatan 30, 703 62 Örebro <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Telefon</span>
+            <a href={phoneHref}>Ring {phoneLabel}</a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Instagram</span>
+            <a href={instagram} target="_blank" rel="noopener noreferrer">@kabuls.horn <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+          <li>
+            <span class="nb-contact-label">Vägbeskrivning</span>
+            <a href={mapUrl} target="_blank" rel="noopener noreferrer">Öppna i Google Maps <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="nb-section nb-section--tight" aria-labelledby="cta-titel">
+    <div class="container">
+      <div class="nb-cta kabuls-cta reveal">
+        <div>
+          <h2 id="cta-titel" class="nb-cta-title">Hitta till Kabuls Hörn.</h2>
+          <p>
+            Bageriet ligger på Järnvägsgatan 30 i Örebro. Ring 073-511 11 31 om du undrar över dagens bröd.
+          </p>
+        </div>
+        <div class="nb-cta-actions">
+          <a class="btn btn--ink" href={mapUrl} target="_blank" rel="noopener noreferrer">
+            Hitta hit <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="btn btn--outline" href={phoneHref}>Ring {phoneLabel}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .kabuls-hero {
+    --hero-bg: #b8431c;
+    --hero-ink: #fff6e4;
+    --hero-muted: #fbe0c9;
+    --hero-hl: #f2b33d;
+    --frame-border: #2a1a10;
+    --frame-shadow: #f2b33d;
+    --sticker-bg: #f2b33d;
+    --sticker-ink: #2a1a10;
+    --tick-bg: #2a1a10;
+    --tick-ink: #fff6e4;
+    --tick-star: #f2b33d;
+    --section-tint: #f2e0bd;
+  }
+
+  .kabuls-dots {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: radial-gradient(rgb(255 246 228 / 0.18) 1.6px, transparent 1.6px);
+    background-size: 22px 22px;
+  }
+
+  .kabuls-arch {
+    position: absolute;
+    z-index: -1;
+    right: -5rem;
+    bottom: -8rem;
+    width: 22rem;
+    height: 22rem;
+    border-radius: 50% 50% 0 0;
+    background: #f2b33d;
+    opacity: 0.92;
+  }
+
+  .kabuls-frame {
+    --hero-ratio: 4 / 5;
+    transform: rotate(-1.5deg);
+  }
+
+  .kabuls-frame img {
+    object-position: center 42%;
+  }
+
+  .kabuls-hero .nb-hero-title {
+    font-size: clamp(3rem, 8.8vw, 7rem);
+  }
+
+  .kabuls-sort .nb-fact--accent p {
+    color: #3a2415;
+  }
+
+  .kabuls-contact {
+    background: var(--card);
+  }
+
+  .kabuls-contact .nb-contact-list {
+    margin-top: 0.2rem;
+  }
+
+  .kabuls-gallery {
+    max-width: 54rem;
+    margin-inline: auto;
+    columns: 2;
+    column-gap: 0.85rem;
+  }
+
+  .kabuls-gallery .nb-g-item {
+    display: block;
+    margin: 0 0 1rem;
+    break-inside: avoid;
+  }
+
+  .kabuls-gallery .nb-shot {
+    aspect-ratio: auto;
+  }
+
+  .kabuls-gallery .nb-shot img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .kabuls-gallery .nb-g-item figcaption {
+    margin-top: 0.4rem;
+  }
+
+  @media (min-width: 760px) {
+    .kabuls-gallery {
+      columns: 3;
+      column-gap: 1rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .kabuls-arch {
+      width: 13rem;
+      height: 13rem;
+      right: -4.5rem;
+      bottom: -5rem;
+    }
+
+    .kabuls-hero .nb-sticker {
+      top: 0.5rem;
+      font-size: 0.72rem;
+      padding: 0.45rem 0.75rem;
+    }
+
+    .kabuls-hero .nb-badge {
+      left: 0;
+    }
+  }
+</style>

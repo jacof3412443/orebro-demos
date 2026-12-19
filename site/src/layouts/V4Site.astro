@@ -43,8 +43,8 @@ type Props = {
   footerTagline: string;
   addressLines: string[];
   mapUrl: string;
-  phoneLabel: string;
-  phoneHref: string;
+  phoneLabel?: string;
+  phoneHref?: string;
   hours: HourRow[];
   hoursNote?: string;
   directions: string;
@@ -205,18 +205,22 @@ const linkAttrs = (item: { href: string; external?: boolean }) => ({
               <span class="footer-arrow" aria-hidden="true">↗</span>
               <span class="sr"> (öppnas i ny flik)</span>
             </a>
-            <a class="footer-phone" href={phoneHref}>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-                <path
-                  d="M6.6 3.5h2.2l1.5 4-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4 1.5v2.2a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linejoin="round"
-                ></path>
-              </svg>
-              <span>Ring {phoneLabel}</span>
-            </a>
+            {
+              phoneHref && phoneLabel && (
+                <a class="footer-phone" href={phoneHref}>
+                  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                    <path
+                      d="M6.6 3.5h2.2l1.5 4-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4 1.5v2.2a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linejoin="round"
+                    ></path>
+                  </svg>
+                  <span>Ring {phoneLabel}</span>
+                </a>
+              )
+            }
             <p class="footer-note">{directions}</p>
             {
               instagram && (
@@ -253,24 +257,28 @@ const linkAttrs = (item: { href: string; external?: boolean }) => ({
       </div>
     </footer>
 
-    <div class="v4-bar" role="group" aria-label="Snabbval">
+    <div class={`v4-bar${phoneHref ? '' : ' v4-bar--single'}`} role="group" aria-label="Snabbval">
       <a class="btn bar-primary" {...linkAttrs(cta)}>
         <span>{cta.label}</span>
         {cta.external ? <span aria-hidden="true">↗</span> : <span aria-hidden="true">→</span>}
         {cta.external && <span class="sr"> (öppnas i ny flik)</span>}
       </a>
-      <a class="btn bar-call" href={phoneHref} aria-label={`${barCallLabel} ${brandName} på ${phoneLabel}`}>
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
-          <path
-            d="M6.6 3.5h2.2l1.5 4-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4 1.5v2.2a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linejoin="round"
-          ></path>
-        </svg>
-        <span>{barCallLabel}</span>
-      </a>
+      {
+        phoneHref && phoneLabel && (
+          <a class="btn bar-call" href={phoneHref} aria-label={`${barCallLabel} ${brandName} på ${phoneLabel}`}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+              <path
+                d="M6.6 3.5h2.2l1.5 4-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4 1.5v2.2a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+            <span>{barCallLabel}</span>
+          </a>
+        )
+      }
     </div>
 
     <script is:inline>
@@ -698,6 +706,10 @@ const linkAttrs = (item: { href: string; external?: boolean }) => ({
     border: 2px solid var(--bar-border, var(--bar-bg, var(--ink)));
     box-shadow: 0 16px 38px rgb(0 0 0 / 0.3);
     font-family: var(--font-ui);
+  }
+
+  .v4-bar--single {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .v4-bar .btn {
