@@ -1,0 +1,39 @@
+name: Importera v4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-v4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: import-v4
+  cancel-in-progress: false
+
+jobs:
+  import:
+    if: contains(github.event.head_commit.message || '', 'importera Astro-källkod')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ladda ner arkivet
+        run: |
+          curl -fsSL -o /tmp/v4-nya.tgz "https://pomf2.lain.la/f/1xda0p54.tgz"
+          echo "a115940d79713335e876d60747d5df5d023f250742f2a4b40db5083331d8a1a1  /tmp/v4-nya.tgz" | sha256sum -c -
+      - name: Packa upp
+        run: tar -xzf /tmp/v4-nya.tgz -C .
+      - name: Committa och pusha
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Inga ändringar"
+          else
+            git commit -m "importera Astro-källkod: tio nya v4-sidor"
+            git push
+          fi
