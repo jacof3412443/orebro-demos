@@ -1,0 +1,1015 @@
+---
+import { url } from '../utils/url';
+
+type LinkItem = {
+  label: string;
+  href: string;
+  external?: boolean;
+};
+
+type LogoData = {
+  src: string;
+  srcset?: string;
+  sizes?: string;
+  alt: string;
+  width: number;
+  height: number;
+  wordmark?: boolean;
+};
+
+type HourRow = {
+  day: string;
+  time: string;
+};
+
+type Props = {
+  title: string;
+  description: string;
+  canonical: string;
+  ogImage: string;
+  favicon: string;
+  appleTouch: string;
+  themeCss: string;
+  fontCss: string;
+  jsonLd?: Record<string, unknown>;
+  preloadFonts?: string[];
+  preloadImage?: { src: string; srcset?: string; sizes?: string };
+  brandName: string;
+  brandWordmark: string;
+  logo?: LogoData;
+  nav: LinkItem[];
+  cta: LinkItem;
+  barCallLabel?: string;
+  footerTagline: string;
+  addressLines: string[];
+  mapUrl: string;
+  phoneLabel: string;
+  phoneHref: string;
+  hours: HourRow[];
+  hoursNote?: string;
+  directions: string;
+  instagram?: { label: string; href: string };
+};
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage,
+  favicon,
+  appleTouch,
+  themeCss,
+  fontCss,
+  jsonLd,
+  preloadFonts = [],
+  preloadImage,
+  brandName,
+  brandWordmark,
+  logo,
+  nav,
+  cta,
+  barCallLabel = 'Ring',
+  footerTagline,
+  addressLines,
+  mapUrl,
+  phoneLabel,
+  phoneHref,
+  hours,
+  hoursNote,
+  directions,
+  instagram
+} = Astro.props;
+
+const hrefFor = (item: { href: string; external?: boolean }) => (item.external ? item.href : url(item.href));
+const linkAttrs = (item: { href: string; external?: boolean }) => ({
+  href: hrefFor(item),
+  ...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})
+});
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={url(favicon)} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url(appleTouch)} />
+    {
+      preloadFonts.map((font) => (
+        <link rel="preload" href={url(font)} as="font" type="font/woff2" crossorigin />
+      ))
+    }
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage.src}
+          imagesrcset={preloadImage.srcset}
+          imagesizes={preloadImage.sizes}
+          fetchpriority="high"
+        />
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content={brandName} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <style is:inline set:html={fontCss + themeCss}></style>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body id="topp" class="v4-page">
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="v4-header">
+      <div class="container header-inner">
+        <a class="brand" href="#topp" aria-label={`${brandName}, till toppen av sidan`}>
+          {
+            logo ? (
+              <>
+                <img
+                  {...logo}
+                  alt={logo.alt}
+                  width={logo.width}
+                  height={logo.height}
+                  decoding="async"
+                />
+                {logo.wordmark && <span class="brand-word">{brandWordmark}</span>}
+              </>
+            ) : (
+              <span class="brand-word">{brandWordmark}</span>
+            )
+          }
+        </a>
+
+        <nav class="desktop-nav" aria-label="Huvudmeny">
+          {
+            nav.map((item) => (
+              <a {...linkAttrs(item)}>
+                {item.label}
+                {item.external && <span class="sr"> (öppnas i ny flik)</span>}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn--cta header-cta" {...linkAttrs(cta)}>
+            {cta.label}
+            {cta.external && <span class="sr"> (öppnas i ny flik)</span>}
+          </a>
+        </div>
+      </div>
+      <span class="scroll-progress" aria-hidden="true"></span>
+    </header>
+
+    <main id="innehall" class="v4-main">
+      <slot />
+    </main>
+
+    <footer class="site-footer" id="hitta">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <p class="footer-name">{brandName}</p>
+            <p class="footer-tagline">{footerTagline}</p>
+            <a class="btn btn--footer footer-cta" {...linkAttrs(cta)}>
+              {cta.label}
+              {cta.external && <span class="sr"> (öppnas i ny flik)</span>}
+            </a>
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-h">Hitta hit</h2>
+            <a class="footer-address" {...linkAttrs({ href: mapUrl, external: true })}>
+              <span>
+                {addressLines.map((line, index) => (
+                  <>
+                    {line}
+                    {index < addressLines.length - 1 && <br />}
+                  </>
+                ))}
+              </span>
+              <span class="footer-arrow" aria-hidden="true">↗</span>
+              <span class="sr"> (öppnas i ny flik)</span>
+            </a>
+            <a class="footer-phone" href={phoneHref}>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                <path
+                  d="M6.6 3.5h2.2l1.5 4-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4 1.5v2.2a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linejoin="round"
+                ></path>
+              </svg>
+              <span>Ring {phoneLabel}</span>
+            </a>
+            <p class="footer-note">{directions}</p>
+            {
+              instagram && (
+                <p class="footer-social">
+                  <a {...linkAttrs({ href: instagram.href, external: true })}>
+                    {instagram.label}
+                    <span aria-hidden="true"> ↗</span>
+                    <span class="sr"> (öppnas i ny flik)</span>
+                  </a>
+                </p>
+              )
+            }
+          </div>
+
+          <div class="footer-col">
+            <h2 class="footer-h">Öppettider</h2>
+            <dl class="footer-days">
+              {
+                hours.map((row) => (
+                  <div>
+                    <dt>{row.day}</dt>
+                    <dd>{row.time}</dd>
+                  </div>
+                ))
+              }
+            </dl>
+            {hoursNote && <p class="footer-note">{hoursNote}</p>}
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <p>Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
+        </div>
+      </div>
+    </footer>
+
+    <div class="v4-bar" role="group" aria-label="Snabbval">
+      <a class="btn bar-primary" {...linkAttrs(cta)}>
+        <span>{cta.label}</span>
+        {cta.external ? <span aria-hidden="true">↗</span> : <span aria-hidden="true">→</span>}
+        {cta.external && <span class="sr"> (öppnas i ny flik)</span>}
+      </a>
+      <a class="btn bar-call" href={phoneHref} aria-label={`${barCallLabel} ${brandName} på ${phoneLabel}`}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+          <path
+            d="M6.6 3.5h2.2l1.5 4-2 1.4a12 12 0 0 0 6.8 6.8l1.4-2 4 1.5v2.2a2 2 0 0 1-2.2 2A15.7 15.7 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+        <span>{barCallLabel}</span>
+      </a>
+    </div>
+
+    <script is:inline>
+      (function () {
+        var bar = document.querySelector('.scroll-progress');
+        function updateProgress() {
+          if (!bar) return;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + progress + ')';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+
+        var items = document.querySelectorAll('.reveal');
+        if (!items.length) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) {
+          items.forEach(function (el) {
+            el.classList.add('is-in');
+          });
+          return;
+        }
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+        );
+        items.forEach(function (el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --font-ui: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --gutter: 18px;
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --section: clamp(4rem, 10vw, 7.5rem);
+  }
+
+  @media (min-width: 768px) {
+    :root {
+      --gutter: 32px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    :root {
+      --gutter: 48px;
+    }
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  html {
+    background: var(--paper);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 84px;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (max-width: 899px) {
+    body.v4-page {
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus, var(--accent-2));
+    outline-offset: 3px;
+  }
+
+  .v4-header :focus-visible,
+  .site-footer :focus-visible,
+  .v4-bar :focus-visible {
+    outline-color: var(--focus-dark, var(--accent-2));
+  }
+
+  ::selection {
+    background: var(--accent-2);
+    color: var(--ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: var(--display-weight, 800);
+    line-height: 0.94;
+    letter-spacing: var(--display-track, -0.03em);
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0 0 1rem;
+    text-wrap: pretty;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  li,
+  a,
+  span,
+  dt,
+  dd,
+  figcaption {
+    overflow-wrap: anywhere;
+  }
+
+  .sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 200;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-ui);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .skip:focus {
+    top: 0.75rem;
+  }
+
+  .container {
+    width: min(100% - (var(--gutter) * 2), 1280px);
+    margin-inline: auto;
+  }
+
+  .v4-main {
+    overflow: clip;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.8rem 1.4rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      transform 0.25s var(--ease),
+      background-color 0.25s var(--ease),
+      color 0.25s var(--ease),
+      border-color 0.25s var(--ease),
+      box-shadow 0.25s var(--ease);
+  }
+
+  .btn:hover {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn--cta {
+    background: var(--cta-bg, var(--accent-2));
+    border-color: var(--cta-border, var(--cta-bg, var(--accent-2)));
+    color: var(--cta-ink, var(--ink));
+    box-shadow: var(--cta-shadow, 0 6px 0 0 rgb(0 0 0 / 0.22));
+  }
+
+  .btn--cta:hover {
+    filter: brightness(0.96);
+  }
+
+  .btn--ink {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
+  }
+
+  .btn--outline {
+    background: transparent;
+    border-color: currentColor;
+    color: inherit;
+  }
+
+  .btn--footer {
+    background: var(--footer-btn-bg, var(--accent-2));
+    border-color: var(--footer-btn-bg, var(--accent-2));
+    color: var(--footer-btn-ink, var(--ink));
+    box-shadow: none;
+  }
+
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    color: inherit;
+    font-family: var(--font-ui);
+    font-weight: 800;
+    font-size: 1rem;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  .text-link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  /* Minimal header */
+  .v4-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--header-bg, var(--paper));
+    color: var(--header-ink, var(--ink));
+    border-bottom: var(--header-border, 2px solid var(--header-line, var(--ink)));
+    font-family: var(--font-ui);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 66px;
+    padding-block: 0.55rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex: 0 1 auto;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    color: inherit;
+    line-height: 1;
+    text-decoration: none;
+  }
+
+  .brand img {
+    width: auto;
+    max-width: min(46vw, 190px);
+    height: var(--logo-h, 44px);
+    object-fit: contain;
+    mix-blend-mode: var(--logo-blend, normal);
+  }
+
+  .brand-word {
+    font-family: var(--display);
+    font-weight: var(--display-weight, 800);
+    font-size: var(--brand-size, clamp(1.35rem, 2.2vw, 1.75rem));
+    line-height: 1;
+    letter-spacing: var(--brand-track, var(--display-track, -0.03em));
+    text-transform: var(--brand-case, none);
+    white-space: nowrap;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: clamp(0.9rem, 2vw, 1.7rem);
+    margin-left: auto;
+  }
+
+  .desktop-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    font-family: var(--font-ui);
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .desktop-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 7px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+
+  .header-cta {
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+  }
+
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 4px;
+    background: var(--accent-2, var(--cta-bg));
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
+  @media (min-width: 900px) {
+    .desktop-nav {
+      display: flex;
+    }
+
+    .header-actions {
+      margin-left: 0;
+    }
+
+    .header-cta {
+      min-height: 46px;
+      padding: 0.6rem 1.2rem;
+    }
+  }
+
+  /* Sticky mobile action bar */
+  .v4-bar {
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 90;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.4rem;
+    padding: 0.4rem;
+    border-radius: 999px;
+    background: var(--bar-bg, var(--ink));
+    color: var(--bar-ink, var(--paper));
+    border: 2px solid var(--bar-border, var(--bar-bg, var(--ink)));
+    box-shadow: 0 16px 38px rgb(0 0 0 / 0.3);
+    font-family: var(--font-ui);
+  }
+
+  .v4-bar .btn {
+    min-height: 50px;
+    padding: 0.6rem 1rem;
+    box-shadow: none;
+    white-space: nowrap;
+  }
+
+  .v4-bar .btn:hover {
+    transform: none;
+  }
+
+  .v4-bar .bar-primary {
+    background: var(--cta-bg, var(--accent-2));
+    border-color: var(--cta-bg, var(--accent-2));
+    color: var(--cta-ink, var(--ink));
+  }
+
+  .v4-bar .bar-call {
+    background: transparent;
+    border-color: var(--bar-call-border, currentColor);
+    color: var(--bar-ink, var(--paper));
+  }
+
+  @media (min-width: 900px) {
+    .v4-bar {
+      display: none;
+    }
+  }
+
+  /* Compact footer */
+  .site-footer {
+    position: relative;
+    background: var(--footer-bg, var(--ink));
+    color: var(--footer-ink, var(--paper));
+    padding-block: clamp(3rem, 6vw, 4.5rem) 1.35rem;
+    font-family: var(--font-ui);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-bottom: clamp(1.75rem, 4vw, 3rem);
+  }
+
+  @media (min-width: 760px) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(1.75rem, 4vw, 3.5rem);
+    }
+  }
+
+  .footer-name {
+    margin: 0 0 0.5rem;
+    color: var(--footer-ink, var(--paper));
+    font-family: var(--display);
+    font-weight: var(--display-weight, 800);
+    font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+    line-height: 0.98;
+    letter-spacing: var(--display-track, -0.03em);
+    text-transform: var(--brand-case, none);
+  }
+
+  .footer-tagline {
+    max-width: 26rem;
+    margin: 0;
+    color: var(--footer-muted, var(--paper));
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .footer-cta {
+    margin-top: 1.1rem;
+  }
+
+  .footer-h {
+    margin: 0 0 0.75rem;
+    color: var(--footer-accent, var(--accent-2));
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .footer-address {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    min-height: 44px;
+    padding-block: 0.15rem;
+    color: var(--footer-ink, var(--paper));
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-arrow {
+    flex: none;
+    line-height: 1.45;
+  }
+
+  .footer-address:hover {
+    color: var(--footer-accent, var(--accent-2));
+  }
+
+  .footer-phone {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    min-height: 44px;
+    color: var(--footer-ink, var(--paper));
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .footer-phone:hover {
+    color: var(--footer-accent, var(--accent-2));
+  }
+
+  .footer-note {
+    max-width: 27rem;
+    margin: 0.45rem 0 0;
+    color: var(--footer-muted, var(--paper));
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .footer-social {
+    margin: 0.5rem 0 0;
+    font-size: 0.9375rem;
+  }
+
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--footer-ink, var(--paper));
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-social a:hover {
+    color: var(--footer-accent, var(--accent-2));
+  }
+
+  .footer-days {
+    margin: 0;
+  }
+
+  .footer-days div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.38rem;
+    border-top: 1px solid var(--footer-line, rgb(255 255 255 / 0.18));
+    font-family: var(--font-ui);
+    font-size: 0.975rem;
+    line-height: 1.35;
+  }
+
+  .footer-days div:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .footer-days dt {
+    color: var(--footer-muted, var(--paper));
+  }
+
+  .footer-days dd {
+    margin: 0;
+    color: var(--footer-ink, var(--paper));
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .footer-legal {
+    padding-top: 1rem;
+    border-top: 1px solid var(--footer-line, rgb(255 255 255 / 0.18));
+    color: var(--footer-muted, var(--paper));
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  .footer-legal p {
+    margin: 0;
+  }
+
+  /* Shared motion helpers */
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    user-select: none;
+  }
+
+  .marquee-track {
+    display: flex;
+    flex-shrink: 0;
+    min-width: 100%;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2rem;
+    padding-block: 0.85rem;
+    padding-inline: 1rem;
+    animation: v4-marquee var(--marquee-speed, 26s) linear infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes v4-marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  @keyframes v4-bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--rot, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(var(--rot, 0deg));
+    }
+  }
+
+  @keyframes v4-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes v4-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.06);
+    }
+  }
+
+  html.js .reveal {
+    opacity: 0;
+    translate: 0 30px;
+    transition:
+      opacity 0.7s var(--ease),
+      translate 0.8s var(--ease),
+      scale 0.8s var(--ease);
+    transition-delay: var(--delay, 0s);
+  }
+
+  html.js .reveal--left {
+    translate: -30px 0;
+  }
+
+  html.js .reveal--right {
+    translate: 30px 0;
+  }
+
+  html.js .reveal--zoom {
+    scale: 0.92;
+  }
+
+  html.js .reveal.is-in {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    html.js .reveal,
+    html.js .reveal--left,
+    html.js .reveal--right,
+    html.js .reveal--zoom {
+      opacity: 1;
+      translate: none;
+      scale: none;
+    }
+
+    .marquee-track {
+      animation: none;
+    }
+  }
+</style>

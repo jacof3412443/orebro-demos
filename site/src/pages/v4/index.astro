@@ -1,0 +1,1236 @@
+---
+import { url, absoluteUrl } from '../../utils/url';
+import { responsiveImage } from '../../utils/images';
+
+const canonical = absoluteUrl('/v4/');
+const title = 'Örebro-demos v4 – fem lokala sidor med egna stilar';
+const description =
+  'Version 4 av fem demosidor för lokala bolag i Örebro: Kafé Karsbjer, Bai Cha, HairbyKiiba, RS Barber och Salong Drottninggatan. Ung, djärv och byggd för mobilen.';
+const ogImage = absoluteUrl('/og/oversikt.jpg');
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bree Serif';src:url('${url('/fonts/bree-serif-400-latin.woff2')}') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo 2';src:url('${url('/fonts/baloo-2-400-800-latin.woff2')}') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url('${url('/fonts/bodoni-moda-400-900-latin.woff2')}') format('woff2');font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Big Shoulders Display';src:url('${url('/fonts/big-shoulders-display-100-900-latin.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'Rokkitt';src:url('${url('/fonts/rokkitt-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cabin';src:url('${url('/fonts/cabin-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+`;
+
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+const cardSizes = '(max-width: 767px) calc(100vw - 36px), (max-width: 1023px) 46vw, 32vw, 520px';
+
+const pages = [
+  {
+    name: 'Kafé Karsbjer',
+    kind: 'Kafé och bagarstuga',
+    address: 'Bertil Waldéns gata 1A, Wadköping',
+    hours: 'Tis–sön 10–16',
+    href: '/v4/kafe-karsbjer/',
+    initial: 'K',
+    bg: '#9a3324',
+    ink: '#fff3df',
+    accent: '#f3c45c',
+    btnInk: '#2d1c12',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/karsbjer/karsbjer-2.webp', 640, imageWidths, cardSizes),
+    width: 640,
+    height: 640,
+    alt: 'Pain au chocolat och en bulle från Kafé Karsbjer'
+  },
+  {
+    name: 'Bai Cha',
+    kind: 'Bubble tea-café',
+    address: 'Drottninggatan 27, plan 3 i Krämaren',
+    hours: 'Mån–fre 10–19, lör 10–17, sön 11–17',
+    href: '/v4/bai-cha/',
+    initial: 'B',
+    bg: '#0d1b15',
+    ink: '#f7f2e8',
+    accent: '#f6b94a',
+    btnInk: '#0d1b15',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/baicha/hero.webp', 1400, imageWidths, cardSizes),
+    width: 1400,
+    height: 880,
+    alt: 'En Bai Cha-kopp framför den gröna neonskylten'
+  },
+  {
+    name: 'HairbyKiiba',
+    kind: 'Frisör',
+    address: 'Trädgårdsgatan 22B',
+    hours: 'Mån–tors 10–17, fre 10–18, lör 12–18',
+    href: '/v4/hairbykiiba/',
+    initial: 'H',
+    bg: '#e8c9bb',
+    ink: '#231b17',
+    accent: '#5a3f30',
+    btnInk: '#fbf6f1',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/hairbykiiba/hero.webp', 1200, imageWidths, cardSizes),
+    width: 1200,
+    height: 750,
+    alt: 'Kvinna med långt, vågigt blont hår hos HairbyKiiba'
+  },
+  {
+    name: 'RS Barber',
+    kind: 'Barbershop',
+    address: 'Jakobsgatan 23B',
+    hours: 'Alla dagar 10–20',
+    href: '/v4/rs-barber/',
+    initial: 'RS',
+    bg: '#b83a24',
+    ink: '#fff8ef',
+    accent: '#f0c36b',
+    btnInk: '#1c1815',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/rsbarber/gallery-5.webp', 541, imageWidths, cardSizes),
+    width: 541,
+    height: 457,
+    alt: 'Kund i RS Barber-kappa med logotypen på ryggen'
+  },
+  {
+    name: 'Salong Drottninggatan',
+    kind: 'Barbershop och frisör',
+    address: 'Drottninggatan 21',
+    hours: 'Mån–fre 10–18, lör 10–16',
+    href: '/v4/salong-drottninggatan/',
+    initial: 'SD',
+    bg: '#e3d3a3',
+    ink: '#171614',
+    accent: '#171614',
+    btnInk: '#e3d3a3',
+    font: "'Rokkitt', serif",
+    fontClass: 'ov-card--wide',
+    image: responsiveImage('/images/salongdrottninggatan/hero.webp', 886, imageWidths, cardSizes),
+    width: 886,
+    height: 1182,
+    alt: 'Entrén till Salong Drottninggatan Barbershop'
+  }
+];
+
+const ticker = ['Kafé Karsbjer', 'Bai Cha', 'HairbyKiiba', 'RS Barber', 'Salong Drottninggatan'];
+---
+
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" type="image/svg+xml" href={url('/logos/favicon-oversikt.svg')} />
+    <link rel="apple-touch-icon" sizes="180x180" href={url('/logos/apple-touch-oversikt.png')} />
+    <link rel="preload" href={url('/fonts/inter-tight-400-700-latin.woff2')} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="sv_SE" />
+    <meta property="og:site_name" content="Örebro-demos" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <style is:inline set:html={fontCss}></style>
+    <style is:global>
+      :root {
+        --font-ui: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        --paper: #f4efe4;
+        --ink: #141412;
+        --lime: #d8ff5f;
+        --coral: #ff7a55;
+        --sky: #a9c7ff;
+        --gold: #f6b94a;
+        --gutter: 18px;
+        --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+        --section: clamp(4rem, 10vw, 7.5rem);
+      }
+
+      @media (min-width: 768px) {
+        :root {
+          --gutter: 32px;
+        }
+      }
+
+      @media (min-width: 1200px) {
+        :root {
+          --gutter: 48px;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 80px;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100svh;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: 'Cabin', Arial, sans-serif;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+
+      .ov-header :focus-visible,
+      .ov-hero :focus-visible,
+      .ov-marquee :focus-visible,
+      .ov-how :focus-visible,
+      .ov-footer :focus-visible {
+        outline-color: var(--lime);
+      }
+
+      .ov-card :focus-visible {
+        outline-color: var(--card-ink);
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        font-family: var(--font-ui);
+        font-weight: 800;
+        line-height: 0.94;
+        letter-spacing: -0.04em;
+        text-wrap: balance;
+      }
+
+      p {
+        margin: 0 0 1rem;
+        text-wrap: pretty;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      li,
+      a,
+      span {
+        overflow-wrap: anywhere;
+      }
+
+      .container {
+        width: min(100% - (var(--gutter) * 2), 1320px);
+        margin-inline: auto;
+      }
+
+      .skip {
+        position: absolute;
+        left: 1rem;
+        top: -5rem;
+        z-index: 200;
+        padding: 0.75rem 1rem;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--ink);
+        font-family: var(--font-ui);
+        font-weight: 800;
+        text-decoration: none;
+      }
+
+      .skip:focus {
+        top: 0.75rem;
+      }
+
+      .ov-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 48px;
+        padding: 0.8rem 1.4rem;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-family: var(--font-ui);
+        font-size: 1rem;
+        font-weight: 800;
+        line-height: 1.15;
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.25s var(--ease),
+          background-color 0.25s var(--ease),
+          color 0.25s var(--ease);
+      }
+
+      .ov-btn:hover {
+        transform: translateY(-2px) rotate(-1deg);
+      }
+
+      .ov-btn--lime {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+        box-shadow: 0 5px 0 0 rgb(0 0 0 / 0.35);
+      }
+
+      .ov-btn--outline-light {
+        background: transparent;
+        border-color: var(--paper);
+        color: var(--paper);
+      }
+
+      .ov-header {
+        position: sticky;
+        top: 0;
+        z-index: 80;
+        background: var(--ink);
+        color: var(--paper);
+        border-bottom: 2px solid var(--lime);
+        font-family: var(--font-ui);
+      }
+
+      .ov-header-inner {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        min-height: 64px;
+        padding-block: 0.55rem;
+      }
+
+      .ov-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        color: var(--paper);
+        font-family: var(--font-ui);
+        font-size: clamp(1.25rem, 4.5vw, 1.5rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        text-decoration: none;
+      }
+
+      .ov-version {
+        padding: 0.2rem 0.5rem;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--ink);
+        font-size: 0.8125rem;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+      }
+
+      .ov-header-cta {
+        margin-left: auto;
+        min-height: 44px;
+        padding: 0.5rem 1rem;
+        font-size: 0.9375rem;
+        white-space: nowrap;
+      }
+
+      .ov-progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 4px;
+        background: var(--lime);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        pointer-events: none;
+      }
+
+      .ov-hero {
+        position: relative;
+        overflow: hidden;
+        background: var(--ink);
+        color: var(--paper);
+        padding-block: clamp(2.75rem, 7vw, 5.5rem) clamp(3rem, 7vw, 5.5rem);
+        border-radius: 0 0 clamp(30px, 5vw, 52px) clamp(30px, 5vw, 52px);
+      }
+
+      .ov-blob {
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .ov-blob--1 {
+        right: -6rem;
+        bottom: 0.5rem;
+        width: 15rem;
+        height: 15rem;
+        background: var(--lime);
+      }
+
+      .ov-blob--2 {
+        left: -4.5rem;
+        bottom: -5rem;
+        width: 12rem;
+        height: 12rem;
+        background: var(--coral);
+      }
+
+      .ov-hero-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .ov-eyebrow {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.55rem;
+        margin: 0 0 1.15rem;
+        padding: 0.42rem 0.9rem;
+        border: 2px solid var(--lime);
+        border-radius: 999px;
+        color: var(--lime);
+        font-family: var(--font-ui);
+        font-size: 0.8125rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        line-height: 1.2;
+        text-transform: uppercase;
+      }
+
+      .ov-hero-title {
+        color: var(--paper);
+        font-size: clamp(3rem, 12.5vw, 8.75rem);
+        line-height: 0.86;
+        letter-spacing: -0.055em;
+      }
+
+      .ov-hero-title span {
+        display: inline-block;
+        margin-right: 0.12em;
+        color: var(--lime);
+        transform: rotate(-2deg);
+        transform-origin: left center;
+      }
+
+      .ov-hero-lead {
+        max-width: 34rem;
+        margin: 1.4rem 0 0;
+        color: #d9d4c8;
+        font-size: 1.125rem;
+        line-height: 1.5;
+      }
+
+      .ov-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.8rem 1rem;
+        margin-top: 1.7rem;
+      }
+
+      .ov-hero-tiles {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        max-width: 30rem;
+        margin-inline: auto;
+      }
+
+      .ov-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: clamp(5.1rem, 17vw, 7.5rem);
+        aspect-ratio: 1;
+        border: 2px solid var(--paper);
+        border-radius: 26px;
+        box-shadow: 5px 5px 0 0 var(--paper);
+        font-family: var(--font-ui);
+        font-weight: 800;
+        line-height: 0.9;
+        text-align: center;
+        animation: ov-bob 6s ease-in-out infinite;
+      }
+
+      .ov-tile--1 {
+        background: #9a3324;
+        color: #fff3df;
+        font-family: 'Bree Serif', serif;
+        font-size: 2.4rem;
+        transform: rotate(-6deg);
+      }
+
+      .ov-tile--2 {
+        background: #a8f0c2;
+        color: #0d1b15;
+        font-family: 'Baloo 2', sans-serif;
+        font-size: 2.4rem;
+        transform: rotate(4deg);
+        animation-delay: -1.5s;
+      }
+
+      .ov-tile--3 {
+        background: #e8c9bb;
+        color: #231b17;
+        font-family: 'Bodoni Moda', serif;
+        font-size: clamp(1.15rem, 3.6vw, 1.55rem);
+        font-weight: 700;
+        letter-spacing: -0.05em;
+        transform: rotate(-3deg);
+        animation-delay: -3s;
+      }
+
+      .ov-tile--4 {
+        background: #b83a24;
+        color: #fff8ef;
+        font-family: 'Big Shoulders Display', sans-serif;
+        font-size: 2.5rem;
+        transform: rotate(5deg);
+        animation-delay: -4.5s;
+      }
+
+      .ov-tile--5 {
+        background: #e3d3a3;
+        color: #171614;
+        font-family: 'Rokkitt', serif;
+        font-size: 2.3rem;
+        transform: rotate(-4deg);
+        animation-delay: -2s;
+      }
+
+      .ov-tile--6 {
+        background: var(--sky);
+        color: var(--ink);
+        font-size: 1.7rem;
+        transform: rotate(3deg);
+        animation-delay: -5s;
+      }
+
+      @keyframes ov-bob {
+        0%,
+        100% {
+          translate: 0 0;
+          rotate: 0deg;
+        }
+        50% {
+          translate: 0 -9px;
+          rotate: 2deg;
+        }
+      }
+
+      .ov-marquee {
+        display: flex;
+        overflow: hidden;
+        background: var(--lime);
+        color: var(--ink);
+        border-block: 3px solid var(--ink);
+        font-family: var(--font-ui);
+        font-weight: 800;
+        font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .ov-marquee-track {
+        display: flex;
+        flex-shrink: 0;
+        min-width: 100%;
+        align-items: center;
+        justify-content: space-around;
+        gap: 1.5rem;
+        padding-block: 0.75rem;
+        padding-inline: 1rem;
+        animation: ov-marquee 28s linear infinite;
+      }
+
+      .ov-tick {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.2rem;
+        white-space: nowrap;
+      }
+
+      @keyframes ov-marquee {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+
+      .ov-pages {
+        padding-block: var(--section);
+      }
+
+      .ov-head {
+        max-width: 52rem;
+        margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+      }
+
+      .ov-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0 0 0.7rem;
+        color: #5a574f;
+        font-family: var(--font-ui);
+        font-size: 0.8125rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .ov-kicker::before {
+        content: '';
+        width: 0.65rem;
+        height: 0.65rem;
+        border-radius: 50%;
+        background: var(--coral);
+      }
+
+      .ov-title {
+        color: var(--ink);
+        font-size: clamp(2.65rem, 7.4vw, 5.8rem);
+        line-height: 0.88;
+      }
+
+      .ov-lead {
+        max-width: 39rem;
+        margin: 1.1rem 0 0;
+        color: #3e3b35;
+        font-size: 1.0625rem;
+        line-height: 1.55;
+      }
+
+      .ov-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+      }
+
+      .ov-card {
+        --card-bg: #eee;
+        --card-ink: #111;
+        --card-accent: #fc0;
+        --card-btn-ink: #111;
+        --card-font: var(--font-ui);
+        position: relative;
+        border: 2px solid var(--ink);
+        border-radius: clamp(26px, 4vw, 42px);
+        background: var(--card-bg);
+        color: var(--card-ink);
+        box-shadow: 8px 8px 0 0 var(--ink);
+        transition:
+          transform 0.3s var(--ease),
+          box-shadow 0.3s var(--ease);
+      }
+
+      .ov-card:hover {
+        transform: translateY(-6px) rotate(-0.7deg);
+        box-shadow: 12px 12px 0 0 var(--ink);
+      }
+
+      .ov-card-link {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        height: 100%;
+        padding: clamp(1rem, 2.4vw, 1.75rem);
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .ov-card-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        font-family: var(--font-ui);
+      }
+
+      .ov-card-kind {
+        margin: 0;
+        padding: 0.35rem 0.65rem;
+        border: 2px solid currentColor;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .ov-card-hours {
+        margin: 0;
+        font-size: 0.8125rem;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .ov-card-photo {
+        overflow: hidden;
+        aspect-ratio: 4 / 3;
+        border: 2px solid currentColor;
+        border-radius: clamp(18px, 3vw, 26px);
+        background: rgb(0 0 0 / 0.12);
+      }
+
+      .ov-card-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.55s var(--ease);
+      }
+
+      .ov-card:hover .ov-card-photo img {
+        transform: scale(1.05);
+      }
+
+      .ov-card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+        margin-top: auto;
+      }
+
+      .ov-card-name {
+        color: inherit;
+        font-family: var(--card-font);
+        font-size: clamp(2.3rem, 5.4vw, 4.1rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.035em;
+      }
+
+      .ov-card--caps .ov-card-name {
+        font-family: 'Big Shoulders Display', sans-serif;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+      }
+
+      .ov-card-address {
+        margin: 0;
+        font-family: var(--font-ui);
+        font-size: 0.9375rem;
+        font-weight: 700;
+        line-height: 1.35;
+        opacity: 0.9;
+      }
+
+      .ov-card-cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        min-height: 46px;
+        margin-top: 0.6rem;
+        padding: 0.55rem 0.9rem 0.55rem 1.1rem;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        background: var(--card-accent);
+        color: var(--card-btn-ink);
+        font-family: var(--font-ui);
+        font-size: 0.9375rem;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .ov-card-cta span[aria-hidden] {
+        display: inline-grid;
+        place-items: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 1rem;
+        transition: transform 0.25s var(--ease);
+      }
+
+      .ov-card:hover .ov-card-cta span[aria-hidden] {
+        transform: translateX(3px);
+      }
+
+      .ov-how {
+        padding-block: var(--section);
+        border-radius: clamp(30px, 5vw, 52px);
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .ov-how .ov-kicker {
+        color: var(--lime);
+      }
+
+      .ov-how .ov-title {
+        color: var(--paper);
+      }
+
+      .ov-how-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1rem;
+      }
+
+      .ov-feature {
+        display: flex;
+        flex-direction: column;
+        min-height: 15rem;
+        padding: clamp(1.3rem, 3vw, 2rem);
+        border: 2px solid var(--ink);
+        border-radius: clamp(24px, 4vw, 34px);
+        color: var(--ink);
+        box-shadow: 6px 6px 0 0 rgb(244 239 228 / 0.3);
+      }
+
+      .ov-feature--1 {
+        background: var(--lime);
+      }
+
+      .ov-feature--2 {
+        background: var(--coral);
+      }
+
+      .ov-feature--3 {
+        background: var(--sky);
+      }
+
+      .ov-feature-num {
+        display: inline-flex;
+        align-self: flex-start;
+        margin: 0 0 1.25rem;
+        padding: 0.35rem 0.7rem;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        font-family: var(--font-ui);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        line-height: 1;
+        text-transform: uppercase;
+      }
+
+      .ov-feature h3 {
+        margin-top: auto;
+        font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+        line-height: 0.94;
+      }
+
+      .ov-feature p {
+        margin: 0.7rem 0 0;
+        font-size: 1rem;
+        line-height: 1.5;
+      }
+
+      .ov-footer {
+        padding-block: clamp(2.75rem, 5vw, 4rem) 1.35rem;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-ui);
+      }
+
+      .ov-footer-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 1.25rem 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      .ov-footer-name {
+        margin: 0;
+        font-family: var(--font-ui);
+        font-size: clamp(2rem, 5vw, 3.6rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+      }
+
+      .ov-footer-name span {
+        color: #9a3324;
+      }
+
+      .ov-footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+      }
+
+      .ov-footer-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 0.9375rem;
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.2em;
+      }
+
+      .ov-legal {
+        margin: 1rem 0 0;
+        color: #5a574f;
+        font-size: 0.8125rem;
+        line-height: 1.5;
+      }
+
+      html.js .ov-reveal {
+        opacity: 0;
+        translate: 0 30px;
+        transition:
+          opacity 0.7s var(--ease),
+          translate 0.8s var(--ease);
+        transition-delay: var(--delay, 0s);
+      }
+
+      html.js .ov-reveal.is-in {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @media (min-width: 700px) {
+        .ov-how-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (min-width: 900px) {
+        .ov-header-inner {
+          min-height: 70px;
+        }
+
+        .ov-blob--1 {
+          top: -7rem;
+          right: -7rem;
+          bottom: auto;
+          width: 22rem;
+          height: 22rem;
+        }
+
+        .ov-blob--2 {
+          left: -6rem;
+          bottom: -8rem;
+          width: 18rem;
+          height: 18rem;
+        }
+
+        .ov-hero-grid {
+          grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+          gap: clamp(2rem, 5vw, 4rem);
+        }
+
+        .ov-grid {
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 2rem 1.75rem;
+          align-items: start;
+        }
+
+        .ov-card:nth-child(1) {
+          grid-column: 1 / span 7;
+        }
+
+        .ov-card:nth-child(2) {
+          grid-column: 8 / span 5;
+          margin-top: 4.5rem;
+        }
+
+        .ov-card:nth-child(3) {
+          grid-column: 1 / span 5;
+          margin-top: 0.5rem;
+        }
+
+        .ov-card:nth-child(4) {
+          grid-column: 6 / span 7;
+          margin-top: 4.5rem;
+        }
+
+        .ov-card:nth-child(5) {
+          grid-column: 2 / span 10;
+          margin-top: 0.5rem;
+        }
+
+        .ov-card--wide .ov-card-link {
+          display: grid;
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+          grid-template-rows: auto 1fr;
+          gap: 1rem 1.75rem;
+          align-items: center;
+        }
+
+        .ov-card--wide .ov-card-head {
+          grid-column: 1 / -1;
+        }
+
+        .ov-card--wide .ov-card-photo {
+          grid-column: 2;
+          grid-row: 2;
+          aspect-ratio: 16 / 10;
+        }
+
+        .ov-card--wide .ov-card-body {
+          grid-column: 1;
+          grid-row: 2;
+          margin-top: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .ov-marquee-track {
+          animation: none;
+        }
+
+        .ov-tile {
+          animation: none;
+        }
+
+        html.js .ov-reveal {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+    </style>
+  </head>
+  <body id="topp">
+    <a class="skip" href="#innehall">Hoppa till innehållet</a>
+
+    <header class="ov-header">
+      <div class="container ov-header-inner">
+        <a class="ov-brand" href="#topp" aria-label="Örebro-demos v4, till toppen">
+          Örebro-demos <span class="ov-version">v4</span>
+        </a>
+        <a class="ov-btn ov-btn--lime ov-header-cta" href="#sidorna">Se sidorna <span aria-hidden="true">↓</span></a>
+      </div>
+      <span class="ov-progress" aria-hidden="true"></span>
+    </header>
+
+    <main id="innehall">
+      <section class="ov-hero" aria-labelledby="ov-hero-title">
+        <span class="ov-blob ov-blob--1" aria-hidden="true"></span>
+        <span class="ov-blob ov-blob--2" aria-hidden="true"></span>
+        <div class="container ov-hero-grid">
+          <div class="ov-reveal">
+            <p class="ov-eyebrow">Version 4 · Örebro · December 2026</p>
+            <h1 id="ov-hero-title" class="ov-hero-title">Fem bolag. Fem <span>helt egna</span> sidor.</h1>
+            <p class="ov-hero-lead">
+              Ung, djärv och byggd för mobilen. Varje sida har sin egen stil, sina färger och sitt tempo.
+            </p>
+            <div class="ov-hero-actions">
+              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla fem <span aria-hidden="true">↓</span></a>
+              <a class="ov-btn ov-btn--outline-light" href="#stilen">Så känns v4</a>
+            </div>
+          </div>
+
+          <div class="ov-hero-tiles" aria-hidden="true">
+            <span class="ov-tile ov-tile--1">K</span>
+            <span class="ov-tile ov-tile--2">B</span>
+            <span class="ov-tile ov-tile--3">Kiiba</span>
+            <span class="ov-tile ov-tile--4">RS</span>
+            <span class="ov-tile ov-tile--5">SD</span>
+            <span class="ov-tile ov-tile--6">V4</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="ov-marquee" role="presentation">
+        <div class="ov-marquee-track">
+          {
+            ticker.map((word) => (
+              <span class="ov-tick">
+                {word} <span aria-hidden="true">✦</span>
+              </span>
+            ))
+          }
+        </div>
+        <div class="ov-marquee-track" aria-hidden="true">
+          {
+            ticker.map((word) => (
+              <span class="ov-tick">
+                {word} <span aria-hidden="true">✦</span>
+              </span>
+            ))
+          }
+        </div>
+      </div>
+
+      <section class="ov-pages" id="sidorna" aria-labelledby="sidorna-title">
+        <div class="container">
+          <div class="ov-head ov-reveal">
+            <p class="ov-kicker">Sidorna i v4</p>
+            <h2 id="sidorna-title" class="ov-title">Fem sidor. Noll mallkänsla.</h2>
+            <p class="ov-lead">
+              Öppna en sida. Varje bolag har fått sin egen stil, sina egna färgblock och sina egna bilder.
+            </p>
+          </div>
+
+          <div class="ov-grid">
+            {
+              pages.map((page, index) => (
+                <article
+                  class={`ov-card ${page.fontClass} ov-reveal`}
+                  style={`--card-bg:${page.bg};--card-ink:${page.ink};--card-accent:${page.accent};--card-btn-ink:${page.btnInk};--card-font:${page.font};--delay:${(index % 2) * 0.08}s`}
+                >
+                  <a class="ov-card-link" href={url(page.href)} aria-label={`Öppna ${page.name}`}>
+                    <div class="ov-card-head">
+                      <p class="ov-card-kind">{page.kind}</p>
+                      <p class="ov-card-hours">{page.hours}</p>
+                    </div>
+                    <div class="ov-card-photo">
+                      <img
+                        {...page.image}
+                        alt={page.alt}
+                        width={page.width}
+                        height={page.height}
+                        loading="eager"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ov-card-body">
+                      <h2 class="ov-card-name">{page.name}</h2>
+                      <p class="ov-card-address">{page.address}</p>
+                      <span class="ov-card-cta">
+                        Öppna sidan <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+      </section>
+
+      <section class="ov-how" id="stilen" aria-labelledby="stilen-title">
+        <div class="container">
+          <div class="ov-head ov-reveal">
+            <p class="ov-kicker">Så känns v4</p>
+            <h2 id="stilen-title" class="ov-title">Större. Rundare. Mer liv.</h2>
+            <p class="ov-lead" style="color:#d9d4c8">
+              En ny riktning mot v3. Mobilen först, starka färgblock och rörelse som respekterar din inställning.
+            </p>
+          </div>
+
+          <div class="ov-how-grid">
+            <article class="ov-feature ov-feature--1 ov-reveal">
+              <p class="ov-feature-num">Mobilen först</p>
+              <h3>Byggd för 375–430 px.</h3>
+              <p>
+                Minimal header, sticky action bar längst ner och knappar på minst 44 px. Brödtexten är minst 16 px.
+              </p>
+            </article>
+            <article class="ov-feature ov-feature--2 ov-reveal" style="--delay:0.08s">
+              <p class="ov-feature-num">Rörelse i scrollen</p>
+              <h3>Sidan vaknar när du scrollar.</h3>
+              <p>
+                Rubriker, bilder och färgblock glider in. Med reduced motion står allt stilla direkt.
+              </p>
+            </article>
+            <article class="ov-feature ov-feature--3 ov-reveal" style="--delay:0.16s">
+              <p class="ov-feature-num">Egna röster</p>
+              <h3>Fem bolag, fem uttryck.</h3>
+              <p>
+                Karsbjer är varmt och bakat. Bai Cha är neon och bubbligt. Varje sida känns som sitt bolag.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="ov-footer">
+      <div class="container">
+        <div class="ov-footer-top">
+          <p class="ov-footer-name">Örebro-demos <span>v4</span></p>
+          <nav class="ov-footer-links" aria-label="Sidorna i v4">
+            {pages.map((page) => <a href={url(page.href)}>{page.name}</a>)}
+          </nav>
+        </div>
+        <p class="ov-legal">Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var bar = document.querySelector('.ov-progress');
+        function updateProgress() {
+          if (!bar) return;
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          var progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + progress + ')';
+        }
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        window.addEventListener('resize', updateProgress);
+        updateProgress();
+
+        var items = document.querySelectorAll('.ov-reveal');
+        if (!items.length) return;
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce || !('IntersectionObserver' in window)) {
+          items.forEach(function (el) {
+            el.classList.add('is-in');
+          });
+          return;
+        }
+        var observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }
+        );
+        items.forEach(function (el) {
+          observer.observe(el);
+        });
+      })();
+    </script>
+  </body>
+</html>

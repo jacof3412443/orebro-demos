@@ -1,0 +1,1077 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v4/bai-cha/');
+const title = 'Bai Cha – bubble tea i Krämaren, Örebro';
+const description =
+  'Bai Cha på plan 3 i Krämaren, Drottninggatan 27 i Örebro. Matcha Cheese, Boba Milk Tea, Crème Brûlée och Mango på Foodora. Öppet mån–fre 10–19, lör 10–17, sön 11–17. Ring 073-646 25 38.';
+const ogImage = absoluteUrl('/og/bai-cha.jpg');
+const mapUrl = 'https://www.google.com/maps/search/?api=1&query=Drottninggatan+27%2C+702+23+%C3%96rebro';
+const instagram = 'https://www.instagram.com/baicha.orebro/';
+const foodora = 'https://www.foodora.se/restaurant/futx/bai-cha';
+const phoneHref = 'tel:+46736462538';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const hero = responsiveImage('/images/baicha/hero.webp', 1400, imageWidths, '100vw');
+const aboutPhoto = responsiveImage(
+  '/images/baicha/about.webp',
+  1400,
+  imageWidths,
+  '(max-width: 899px) 88vw, 44vw, 560px'
+);
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo 2';src:url('${url('/fonts/baloo-2-400-800-latin.woff2')}') format('woff2');font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Asap';src:url('${url('/fonts/asap-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo 2 fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:93.96%;ascent-override:114.95%;descent-override:55.34%;line-gap-override:0%}
+@font-face{font-family:'Asap fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:97.74%;ascent-override:95.15%;descent-override:21.48%;line-gap-override:0%}
+`;
+
+const themeCss = `
+:root{
+  --paper:#f5efdf;
+  --paper-2:#e7efd9;
+  --card:#fffdf5;
+  --ink:#0d1b15;
+  --ink-2:#1e3529;
+  --muted:#446052;
+  --accent:#136043;
+  --accent-2:#f6b94a;
+  --accent-3:#a8f0c2;
+  --accent-4:#ff8f5a;
+  --focus:#136043;
+  --focus-dark:#a8f0c2;
+  --cta-bg:#f6b94a;
+  --cta-ink:#0d1b15;
+  --cta-border:#f6b94a;
+  --cta-shadow:0 5px 0 0 rgba(0,0,0,.35);
+  --display:'Baloo 2','Baloo 2 fallback',sans-serif;
+  --body:'Asap','Asap fallback',sans-serif;
+  --display-weight:800;
+  --display-track:-0.035em;
+  --header-bg:#0d1b15;
+  --header-ink:#f7f2e8;
+  --header-line:#a8f0c2;
+  --brand-size:clamp(1.55rem,5.6vw,2rem);
+  --footer-bg:#0d1b15;
+  --footer-ink:#f7f2e8;
+  --footer-muted:#b8cbbd;
+  --footer-line:rgba(247,242,232,.18);
+  --footer-accent:#a8f0c2;
+  --footer-btn-bg:#f6b94a;
+  --footer-btn-ink:#0d1b15;
+  --bar-bg:#0d1b15;
+  --bar-ink:#f7f2e8;
+  --bar-border:#a8f0c2;
+  --bar-call-border:#a8f0c2;
+  --radius-xl:clamp(30px,5vw,50px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CafeOrCoffeeShop',
+  '@id': `${canonical}#business`,
+  name: 'Bai Cha',
+  url: canonical,
+  telephone: '+46736462538',
+  image: absoluteUrl('/images/baicha/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Drottninggatan 27',
+    postalCode: '702 23',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, foodora]
+};
+
+const categories = ['Milk & Tea', 'Boba Flavored', 'Hot Drinks', 'Ice Tea', 'Laktosfritt', 'Lemonade', 'Snacks'];
+const drinks = ['Matcha Cheese', 'Boba Milk Tea', 'Crème Brûlée', 'Mango'];
+const photos = [
+  {
+    src: '/images/baicha/gallery-1.webp',
+    alt: 'Mango sticky rice med färska mangobitar från Bai Cha',
+    caption: 'Mango sticky rice',
+    width: 680,
+    height: 720,
+    tone: 'mint'
+  },
+  {
+    src: '/images/baicha/gallery-2.webp',
+    alt: 'Mango sticky rice i en mugg från Bai Cha',
+    caption: 'Mango sticky rice i mugg',
+    width: 520,
+    height: 580,
+    tone: 'yellow'
+  },
+  {
+    src: '/images/baicha/gallery-3.webp',
+    alt: 'Grönt te med vattenmelon och is från Bai Cha',
+    caption: 'Grönt te med vattenmelon',
+    width: 520,
+    height: 620,
+    tone: 'coral'
+  },
+  {
+    src: '/images/baicha/gallery-4.webp',
+    alt: 'Dulce de Leche-milkshake med vispad grädde och kolasås',
+    caption: 'Dulce de Leche-milkshake',
+    width: 640,
+    height: 620,
+    tone: 'cream'
+  }
+];
+
+const ticker = [
+  'Bubble tea',
+  'Matcha Cheese',
+  'Boba Milk Tea',
+  'Crème Brûlée',
+  'Mango',
+  'Öppet varje dag'
+];
+
+const nav = [
+  { label: 'Meny', href: '#drycker' },
+  { label: 'Om Bai Cha', href: '#om' },
+  { label: 'Bilder', href: '#foton' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+
+const cta = { label: 'Beställ online', href: foodora, external: true };
+
+const hours = [
+  { day: 'Måndag', time: '10–19' },
+  { day: 'Tisdag', time: '10–19' },
+  { day: 'Onsdag', time: '10–19' },
+  { day: 'Torsdag', time: '10–19' },
+  { day: 'Fredag', time: '10–19' },
+  { day: 'Lördag', time: '10–17' },
+  { day: 'Söndag', time: '11–17' }
+];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-baicha.svg"
+  appleTouch="/logos/apple-touch-baicha.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={['/fonts/baloo-2-400-800-latin.woff2', '/fonts/asap-400-700-latin.woff2']}
+  preloadImage={hero}
+  brandName="Bai Cha"
+  brandWordmark="Bai Cha"
+  {nav}
+  {cta}
+  footerTagline="Bubble tea på Drottninggatan 27, plan 3 i Krämaren."
+  addressLines={['Drottninggatan 27', '702 23 Örebro']}
+  {mapUrl}
+  phoneLabel="073-646 25 38"
+  {phoneHref}
+  {hours}
+  hoursNote="Mån–fre 10–19, lör 10–17, sön 11–17. Öppet varje dag."
+  directions="Plan 3 i Krämaren. Krämaren har ett eget parkeringshus med 135 platser."
+  instagram={{ label: '@baicha.orebro på Instagram', href: instagram }}
+>
+  <section class="b-hero" aria-labelledby="hero-titel">
+    <div class="b-bubbles" aria-hidden="true">
+      <span class="b-bubble b-bubble--1"></span>
+      <span class="b-bubble b-bubble--2"></span>
+      <span class="b-bubble b-bubble--3"></span>
+      <span class="b-bubble b-bubble--4"></span>
+      <span class="b-bubble b-bubble--5"></span>
+    </div>
+
+    <div class="container b-hero-grid">
+      <div class="b-hero-copy reveal">
+        <p class="b-eyebrow">
+          <span>Plan 3 i Krämaren</span>
+          <span class="b-dot" aria-hidden="true"></span>
+          <span>Örebro</span>
+        </p>
+        <h1 id="hero-titel" class="b-hero-title"><span class="b-yellow">Bubble tea</span> i Krämaren</h1>
+        <p class="b-hero-lead">
+          Söta drycker med tapiokapärlor mitt i Örebro. Hitta hit till Drottninggatan 27 eller beställ hem via
+          Foodora.
+        </p>
+        <div class="b-hero-actions">
+          <a class="btn btn--cta" href={foodora} target="_blank" rel="noopener noreferrer">
+            Beställ online <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link b-menu-link" href="#drycker">Se menyn <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="b-hero-visual reveal reveal--zoom">
+        <div class="b-hero-photo">
+          <img
+            {...hero}
+            alt="En Bai Cha-kopp med kolasås och tapiokapärlor framför den gröna neonskylten"
+            width="1400"
+            height="880"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="b-sticker b-sticker--since" aria-hidden="true">Sedan 2020</p>
+        <p class="b-badge">
+          <span class="b-badge-num">4,2</span>
+          <span class="b-badge-text"><strong>av 5 på Google</strong><br />169 omdömen</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="b-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {
+        ticker.map((word) => (
+          <span class="b-tick">
+            {word} <span class="b-tick-bubble" aria-hidden="true"></span>
+          </span>
+        ))
+      }
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {
+        ticker.map((word) => (
+          <span class="b-tick">
+            {word} <span class="b-tick-bubble"></span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="b-menu" id="drycker" aria-labelledby="drycker-titel">
+    <div class="container">
+      <div class="b-head reveal">
+        <p class="b-kicker">Meny · sju kategorier</p>
+        <h2 id="drycker-titel" class="b-title">Sött, kallt och <span>färgstarkt.</span></h2>
+        <p class="b-lead">
+          Kategorierna och några kända drycker från Foodora. På Foodora gäller leveranspriser. I butiken gäller
+          butikens priser.
+        </p>
+      </div>
+
+      <div class="b-cats reveal" aria-label="Sju kategorier">
+        {categories.map((category, index) => <span class={`b-cat b-cat--${(index % 4) + 1}`}>{category}</span>)}
+      </div>
+
+      <h3 class="b-drinks-label">Kända från menyn</h3>
+      <div class="b-drinks">
+        {
+          drinks.map((name, index) => (
+            <article class={`b-drink b-drink--${index + 1} reveal`} style={`--delay:${index * 0.08}s`}>
+              <h3 class="b-drink-name">{name}</h3>
+              <div class="b-drink-bubbles" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="b-menu-foot reveal">
+        <p>Beställ hem via Foodora eller ta en kopp på plats.</p>
+        <a class="btn btn--ink" href={foodora} target="_blank" rel="noopener noreferrer">
+          Beställ online <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="b-about" id="om" aria-labelledby="om-titel">
+    <div class="container b-about-grid">
+      <div class="b-about-copy reveal">
+        <p class="b-kicker b-kicker--mint">Om Bai Cha</p>
+        <h2 id="om-titel" class="b-title b-title--light">Örebros första bubble tea-café.</h2>
+        <p class="b-big-year">Sedan 2020.</p>
+        <p class="b-lead b-lead--light">
+          Ett bubble tea-café på plan 3 i Krämaren. Här serveras söta drycker med tapiokapärlor.
+        </p>
+        <div class="b-rating">
+          <span class="b-rating-num">4,2</span>
+          <span class="b-rating-text"><strong>av 5</strong> på Google, 169 omdömen.</span>
+          <a class="text-link b-rating-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+            Se omdömen <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+        </div>
+      </div>
+
+      <figure class="b-about-fig reveal reveal--right">
+        <div class="b-about-photo">
+          <img
+            {...aboutPhoto}
+            alt="En hand räcker över en Bai Cha-kopp med kolasås och tapiokapärlor"
+            width="1400"
+            height="880"
+            decoding="async"
+          />
+        </div>
+        <figcaption>Plan 3 i Krämaren, Drottninggatan 27.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="b-gallery" id="foton" aria-labelledby="foton-titel">
+    <div class="container">
+      <div class="b-gallery-head reveal">
+        <div>
+          <p class="b-kicker">Bilder</p>
+          <h2 id="foton-titel" class="b-title">Sött i flödet.</h2>
+        </div>
+        <div class="b-gallery-aside">
+          <p class="b-lead">Några bilder från Instagram.</p>
+          <a class="text-link b-insta" href={instagram} target="_blank" rel="noopener noreferrer">
+            @baicha.orebro <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="b-gallery-track">
+        {
+          photos.map((photo, index) => (
+            <figure class={`b-shot b-shot--${photo.tone} reveal`} style={`--delay:${index * 0.07}s`}>
+              <div class="b-shot-photo">
+                <img
+                  {...responsiveImage(photo.src, photo.width, imageWidths, '(max-width: 899px) 76vw, 22vw, 300px')}
+                  alt={photo.alt}
+                  width={photo.width}
+                  height={photo.height}
+                  decoding="async"
+                />
+              </div>
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .v4-header .brand-word {
+    color: var(--accent-2);
+  }
+
+  .b-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2.25rem, 5vw, 4rem) clamp(3.5rem, 8vw, 6.5rem);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    background: #0d1b15;
+    color: #f7f2e8;
+  }
+
+  .b-bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .b-bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.95;
+    animation: v4-bob 6s ease-in-out infinite;
+  }
+
+  .b-bubble--1 {
+    top: 8%;
+    right: -2.5rem;
+    width: 7.5rem;
+    height: 7.5rem;
+    background: #136043;
+    animation-delay: -1s;
+  }
+
+  .b-bubble--2 {
+    bottom: 10%;
+    left: -4rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    background: #a8f0c2;
+    animation-delay: -3s;
+  }
+
+  .b-bubble--3 {
+    bottom: 8%;
+    right: 6%;
+    width: 4.5rem;
+    height: 4.5rem;
+    background: #ff8f5a;
+    animation-delay: -2s;
+  }
+
+  .b-bubble--4 {
+    top: 8%;
+    right: 5%;
+    width: 2rem;
+    height: 2rem;
+    background: #f6b94a;
+    animation-delay: -4s;
+  }
+
+  .b-bubble--5 {
+    right: 7%;
+    bottom: 30%;
+    width: 1.2rem;
+    height: 1.2rem;
+    background: #a8f0c2;
+    animation-delay: -0.5s;
+  }
+
+  .b-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.25rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .b-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1.1rem;
+    padding: 0.42rem 0.9rem;
+    border: 2px solid #a8f0c2;
+    border-radius: 999px;
+    color: #a8f0c2;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .b-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f6b94a;
+  }
+
+  .b-hero-title {
+    color: #f7f2e8;
+    font-size: clamp(2.95rem, 13.5vw, 8.75rem);
+    line-height: 0.86;
+    letter-spacing: -0.04em;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .b-yellow {
+    display: inline-block;
+    color: #f6b94a;
+    transform: rotate(-2deg);
+    transform-origin: left center;
+  }
+
+  .b-hero-lead {
+    max-width: 29rem;
+    margin: 1.35rem 0 0;
+    color: #c9ddcd;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .b-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    margin-top: 1.65rem;
+  }
+
+  .b-menu-link {
+    color: #a8f0c2;
+  }
+
+  .b-hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
+    padding-bottom: 2.2rem;
+  }
+
+  .b-hero-photo {
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    border: 4px solid #a8f0c2;
+    border-radius: 999px 999px clamp(30px, 5vw, 44px) clamp(30px, 5vw, 44px);
+    background: #162a20;
+    box-shadow: 9px 9px 0 0 #f6b94a;
+    transform: rotate(1.5deg);
+  }
+
+  .b-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
+  .b-sticker {
+    position: absolute;
+    top: -1.1rem;
+    right: 0.2rem;
+    margin: 0;
+    padding: 0.55rem 1rem;
+    border: 2px solid #0d1b15;
+    border-radius: 999px;
+    background: #ff8f5a;
+    color: #0d1b15;
+    box-shadow: 4px 4px 0 0 #0d1b15;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1;
+    transform: rotate(6deg);
+  }
+
+  .b-badge {
+    position: absolute;
+    left: 0.6rem;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.6rem 0.95rem;
+    border: 2px solid #0d1b15;
+    border-radius: 20px;
+    background: #fffdf5;
+    color: #0d1b15;
+    box-shadow: 5px 5px 0 0 #67c98f;
+    font-family: var(--font-ui);
+    line-height: 1.15;
+    transform: rotate(-2deg);
+  }
+
+  .b-badge-num {
+    color: #136043;
+    font-family: var(--display);
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 0.9;
+  }
+
+  .b-badge-text {
+    font-size: 0.8125rem;
+  }
+
+  .b-badge-text strong {
+    font-weight: 800;
+  }
+
+  .b-marquee {
+    background: #f6b94a;
+    color: #0d1b15;
+    border-block: 3px solid #0d1b15;
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 2.6vw, 1.8rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .b-tick {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+  }
+
+  .b-tick-bubble {
+    width: 0.75em;
+    height: 0.75em;
+    border: 2px solid #0d1b15;
+    border-radius: 50%;
+    background: #a8f0c2;
+  }
+
+  .b-menu {
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    padding-block: var(--section);
+    border-radius: var(--radius-xl);
+    background: #a8f0c2;
+    color: #0d1b15;
+  }
+
+  .b-head {
+    max-width: 48rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .b-kicker {
+    margin: 0 0 0.65rem;
+    color: #136043;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .b-kicker--mint {
+    color: #a8f0c2;
+  }
+
+  .b-title {
+    color: #0d1b15;
+    font-size: clamp(2.55rem, 7.4vw, 5.6rem);
+    line-height: 0.92;
+  }
+
+  .b-title span {
+    color: #136043;
+  }
+
+  .b-title--light {
+    color: #f7f2e8;
+  }
+
+  .b-lead {
+    max-width: 38rem;
+    margin: 1rem 0 0;
+    color: #1e3529;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .b-lead--light {
+    color: #c9ddcd;
+  }
+
+  .b-cats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
+  .b-cat {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.65rem 1rem;
+    border: 2px solid #0d1b15;
+    border-radius: 999px;
+    color: #0d1b15;
+    font-family: var(--display);
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    box-shadow: 3px 3px 0 0 #0d1b15;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .b-cat:hover {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+
+  .b-cat--1 {
+    background: #fffdf5;
+    transform: rotate(-1deg);
+  }
+
+  .b-cat--2 {
+    background: #f6b94a;
+    transform: rotate(1.5deg);
+  }
+
+  .b-cat--3 {
+    background: #ff8f5a;
+    transform: rotate(-1.5deg);
+  }
+
+  .b-cat--4 {
+    background: #136043;
+    color: #fffdf5;
+    transform: rotate(1deg);
+  }
+
+  .b-drinks-label {
+    margin: 0 0 0.85rem;
+    color: #0d1b15;
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .b-drinks {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .b-drink {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(9.5rem, 18vw, 13rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 2px solid #0d1b15;
+    border-radius: clamp(26px, 4vw, 38px);
+    box-shadow: 6px 6px 0 0 #0d1b15;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .b-drink:hover {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+
+  .b-drink--1 {
+    background: #0d1b15;
+    color: #a8f0c2;
+  }
+
+  .b-drink--2 {
+    background: #f6b94a;
+    color: #0d1b15;
+  }
+
+  .b-drink--3 {
+    background: #ff8f5a;
+    color: #0d1b15;
+  }
+
+  .b-drink--4 {
+    background: #fffdf5;
+    color: #136043;
+  }
+
+  .b-drink-name {
+    position: relative;
+    z-index: 1;
+    max-width: 12ch;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(2rem, 4.6vw, 3.3rem);
+    font-weight: 800;
+    line-height: 0.92;
+  }
+
+  .b-drink-bubbles {
+    position: absolute;
+    top: -1.2rem;
+    right: -1.2rem;
+    width: 9rem;
+    height: 9rem;
+    pointer-events: none;
+  }
+
+  .b-drink-bubbles span {
+    position: absolute;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.24;
+  }
+
+  .b-drink-bubbles span:nth-child(1) {
+    top: 0;
+    right: 0;
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .b-drink-bubbles span:nth-child(2) {
+    top: 4.5rem;
+    right: 4.2rem;
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .b-drink-bubbles span:nth-child(3) {
+    top: 6rem;
+    right: 1.2rem;
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  .b-menu-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+    padding-top: 1.25rem;
+    border-top: 2px dashed rgb(13 27 21 / 0.35);
+  }
+
+  .b-menu-foot p {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(1.25rem, 2.4vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .b-menu-foot .btn {
+    background: #0d1b15;
+    border-color: #0d1b15;
+    color: #f7f2e8;
+    box-shadow: 5px 5px 0 0 #136043;
+  }
+
+  .b-about {
+    padding-block: var(--section);
+    background: #0d1b15;
+    color: #f7f2e8;
+  }
+
+  .b-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .b-big-year {
+    margin: 1rem 0 0;
+    color: #f6b94a;
+    font-family: var(--display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+  }
+
+  .b-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 2px dashed rgb(247 242 232 / 0.25);
+  }
+
+  .b-rating-num {
+    color: #a8f0c2;
+    font-family: var(--display);
+    font-size: clamp(3.2rem, 8vw, 4.6rem);
+    font-weight: 800;
+    line-height: 0.85;
+  }
+
+  .b-rating-text {
+    color: #c9ddcd;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .b-rating-text strong {
+    color: #f7f2e8;
+  }
+
+  .b-rating-link {
+    color: #a8f0c2;
+  }
+
+  .b-about-fig {
+    position: relative;
+    padding-bottom: 1rem;
+  }
+
+  .b-about-photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 4px solid #a8f0c2;
+    border-radius: clamp(30px, 5vw, 48px);
+    background: #162a20;
+    box-shadow: 10px 10px 0 0 #f6b94a;
+    transform: rotate(-2deg);
+  }
+
+  .b-about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .b-about-fig figcaption {
+    display: inline-block;
+    margin: 1.15rem 0 0 0.45rem;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid #a8f0c2;
+    border-radius: 999px;
+    color: #a8f0c2;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .b-gallery {
+    padding-block: var(--section);
+    background: #f5efdf;
+  }
+
+  .b-gallery-head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  .b-gallery-aside {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+
+  .b-gallery-aside .b-lead {
+    margin: 0;
+  }
+
+  .b-insta {
+    color: #136043;
+  }
+
+  .b-gallery-track {
+    display: flex;
+    gap: 0.9rem;
+    overflow-x: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.35rem var(--gutter) 1.1rem;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .b-gallery-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .b-shot {
+    flex: 0 0 min(76vw, 19rem);
+    scroll-snap-align: start;
+    padding: 0.65rem 0.65rem 0.9rem;
+    border: 2px solid #0d1b15;
+    border-radius: clamp(26px, 4vw, 34px);
+    color: #0d1b15;
+    box-shadow: 5px 5px 0 0 #0d1b15;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .b-shot:hover {
+    transform: translateY(-4px) rotate(-1.2deg);
+  }
+
+  .b-shot--mint {
+    background: #a8f0c2;
+  }
+
+  .b-shot--yellow {
+    background: #f6b94a;
+  }
+
+  .b-shot--coral {
+    background: #ff8f5a;
+  }
+
+  .b-shot--cream {
+    background: #fffdf5;
+  }
+
+  .b-shot-photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 2px solid #0d1b15;
+    border-radius: calc(clamp(26px, 4vw, 34px) - 8px);
+    background: #e7efd9;
+  }
+
+  .b-shot-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .b-shot figcaption {
+    padding: 0.7rem 0.3rem 0;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  @media (min-width: 600px) {
+    .b-drinks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 760px) {
+    .b-gallery-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+    }
+
+    .b-gallery-aside {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .b-hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    .b-hero-title {
+      font-size: clamp(4.4rem, 8.8vw, 7.8rem);
+    }
+
+    .b-hero-visual {
+      margin-inline: 0;
+      justify-self: end;
+    }
+
+    .b-about-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .b-gallery-track {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+      margin-inline: 0;
+      padding: 0.35rem 0;
+    }
+
+    .b-shot {
+      flex: none;
+    }
+
+    .b-shot:nth-child(2) {
+      margin-top: 1.75rem;
+    }
+
+    .b-shot:nth-child(3) {
+      margin-top: 0.5rem;
+    }
+
+    .b-shot:nth-child(4) {
+      margin-top: 2.25rem;
+    }
+  }
+</style>

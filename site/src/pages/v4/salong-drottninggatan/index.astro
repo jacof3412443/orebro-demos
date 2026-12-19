@@ -1,0 +1,930 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v4/salong-drottninggatan/');
+const title = 'Salong Drottninggatan – barbershop på Drottninggatan 21, Örebro';
+const description =
+  'Salong Drottninggatan på Drottninggatan 21 i Örebro. Herrklippning, skinfade och skäggtrim. Tio tjänster med priser enligt Bokadirekt. Öppet mån–fre 10–18, lör 10–16. Ring 019-611 00 66.';
+const ogImage = absoluteUrl('/og/salong-drottninggatan.jpg');
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Drottninggatan+21%2C+702+10+%C3%96rebro';
+const bookingUrl = 'https://www.bokadirekt.se/places/salongdrottninggatan-barbershop-55295';
+const instagram = 'https://www.instagram.com/salong_drottninggatan/';
+const phoneHref = 'tel:+46196110066';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/salong-skylt.webp'),
+  srcset: `${url('/logos/salong-skylt-240.webp')} 240w, ${url('/logos/salong-skylt-320.webp')} 320w, ${url('/logos/salong-skylt-480.webp')} 480w`,
+  sizes: '(max-width: 600px) 130px, 180px',
+  alt: 'Salong Drottninggatan Barbershop skylt',
+  width: 575,
+  height: 175
+};
+
+const hero = responsiveImage('/images/salongdrottninggatan/hero.webp', 886, imageWidths, '100vw');
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Rokkitt';src:url('${url('/fonts/rokkitt-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cabin';src:url('${url('/fonts/cabin-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Rokkitt fallback';src:local('Times New Roman'),local('Liberation Serif'),local('Noto Serif');size-adjust:101.56%;ascent-override:80.74%;descent-override:31.51%;line-gap-override:0%}
+@font-face{font-family:'Cabin fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:93.13%;ascent-override:104.15%;descent-override:26.84%;line-gap-override:0%}
+`;
+
+const themeCss = `
+:root{
+  --paper:#f5f1e8;
+  --paper-2:#ece6d8;
+  --card:#fffdf7;
+  --ink:#171614;
+  --ink-2:#3a3732;
+  --muted:#5f5a50;
+  --accent:#171614;
+  --accent-2:#e3d3a3;
+  --accent-3:#d0b577;
+  --focus:#171614;
+  --focus-dark:#e3d3a3;
+  --cta-bg:#e3d3a3;
+  --cta-ink:#171614;
+  --cta-border:#e3d3a3;
+  --cta-shadow:0 5px 0 0 rgba(0,0,0,.35);
+  --display:'Rokkitt','Rokkitt fallback',serif;
+  --body:'Cabin','Cabin fallback',sans-serif;
+  --display-weight:700;
+  --display-track:-0.025em;
+  --header-bg:#171614;
+  --header-ink:#f5f1e8;
+  --header-line:#e3d3a3;
+  --logo-h:clamp(34px,9vw,46px);
+  --logo-blend:normal;
+  --footer-bg:#171614;
+  --footer-ink:#f5f1e8;
+  --footer-muted:#c4bdb0;
+  --footer-line:rgba(245,241,232,.2);
+  --footer-accent:#e3d3a3;
+  --footer-btn-bg:#e3d3a3;
+  --footer-btn-ink:#171614;
+  --bar-bg:#171614;
+  --bar-ink:#f5f1e8;
+  --bar-border:#e3d3a3;
+  --bar-call-border:#e3d3a3;
+  --radius-xl:clamp(30px,5vw,52px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  '@id': `${canonical}#business`,
+  name: 'Salong Drottninggatan',
+  url: canonical,
+  telephone: '+46196110066',
+  image: absoluteUrl('/images/salongdrottninggatan/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Drottninggatan 21',
+    postalCode: '702 10',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, bookingUrl]
+};
+
+const prices = [
+  ['Herrklippning', '360 kr'],
+  ['Pensionär', '300 kr'],
+  ['Student/ungdom', '340 kr'],
+  ['Skäggtrimning', '290 kr'],
+  ['Klippning med skägg', '590 kr'],
+  ['Barn till 12 år', '300 kr'],
+  ['Maskinklippning', '250 kr'],
+  ['Skinfade', 'Från 360 kr'],
+  ['Herrklippning extra långt', '450 kr'],
+  ['Klippning med skägg pensionär', '490 kr']
+];
+
+const gallery = [
+  {
+    src: '/images/salongdrottninggatan/gallery-1.webp',
+    alt: 'Herrklippning med ljust hår stylat uppåt',
+    width: 640,
+    height: 640
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-2.webp',
+    alt: 'Svartvit bild av herrklippning bakifrån',
+    width: 820,
+    height: 820
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-3.webp',
+    alt: 'Svartvit bild av pojke med sidbena utomhus',
+    width: 820,
+    height: 820
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-4.webp',
+    alt: 'Fade och skäggstyling i profil',
+    width: 886,
+    height: 1182
+  },
+  {
+    src: '/images/salongdrottninggatan/gallery-5-shelf.webp',
+    alt: 'Hårvårdsprodukter i hyllan på salongen',
+    width: 640,
+    height: 300
+  }
+];
+
+const ticker = ['Herrklippning', 'Skinfade', 'Skäggtrimning', 'Barn och pensionär', 'Drottninggatan 21'];
+
+const nav = [
+  { label: 'Prislista', href: '#priser' },
+  { label: 'Om salongen', href: '#om' },
+  { label: 'Galleri', href: '#galleriet' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+
+const cta = { label: 'Boka tid', href: bookingUrl, external: true };
+
+const hours = [
+  { day: 'Måndag', time: '10–18' },
+  { day: 'Tisdag', time: '10–18' },
+  { day: 'Onsdag', time: '10–18' },
+  { day: 'Torsdag', time: '10–18' },
+  { day: 'Fredag', time: '10–18' },
+  { day: 'Lördag', time: '10–16' },
+  { day: 'Söndag', time: 'Stängt' }
+];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-salong.svg"
+  appleTouch="/logos/apple-touch-salong.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={['/fonts/rokkitt-400-700-latin.woff2', '/fonts/cabin-400-700-latin.woff2']}
+  preloadImage={hero}
+  brandName="Salong Drottninggatan"
+  brandWordmark="Salong Drottninggatan"
+  logo={logo}
+  {nav}
+  {cta}
+  footerTagline="Barbershop och frisör på Drottninggatan 21 i Örebro."
+  addressLines={['Drottninggatan 21', '702 10 Örebro']}
+  {mapUrl}
+  phoneLabel="019-611 00 66"
+  {phoneHref}
+  {hours}
+  hoursNote="Måndag–fredag 10–18, lördag 10–16. Söndag stängt. Tider enligt Bokadirekt."
+  directions="Buss 5 stannar vid Drottninggatan, nära salongen."
+  instagram={{ label: '@salong_drottninggatan på Instagram', href: instagram }}
+>
+  <section class="s-hero" aria-labelledby="hero-titel">
+    <div class="s-hero-stripe" aria-hidden="true"></div>
+    <div class="container s-hero-grid">
+      <div class="s-hero-copy reveal">
+        <p class="s-eyebrow">
+          <span>Salong Drottninggatan</span>
+          <span class="s-diamond" aria-hidden="true">◆</span>
+          <span>Örebro</span>
+        </p>
+        <h1 id="hero-titel" class="s-hero-title">Barbershop på Drottninggatan i Örebro</h1>
+        <p class="s-hero-lead">
+          Herrklippning, skinfade och skäggtrim på Drottninggatan 21. Frisören Rawa står bakom stolen.
+        </p>
+        <div class="s-hero-actions">
+          <a class="btn s-btn-ink" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link s-price-link" href="#priser">Se prislistan <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="s-hero-visual reveal reveal--zoom">
+        <span class="s-pole" aria-hidden="true"></span>
+        <div class="s-hero-photo">
+          <img
+            {...hero}
+            alt="Entrén till Salong Drottninggatan Barbershop på Drottninggatan 21"
+            width="886"
+            height="1182"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="s-badge">
+          <span class="s-badge-num">4,8</span>
+          <span class="s-badge-text"><strong>av 5 på Bokadirekt</strong><br />391 betyg</span>
+        </p>
+        <p class="s-sticker" aria-hidden="true">Öppet mån–fre 10–18</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="s-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {
+        ticker.map((word) => (
+          <span class="s-tick">
+            {word} <span class="s-tick-diamond" aria-hidden="true">◆</span>
+          </span>
+        ))
+      }
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {
+        ticker.map((word) => (
+          <span class="s-tick">
+            {word} <span class="s-tick-diamond">◆</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="s-prices" id="priser" aria-labelledby="priser-titel">
+    <div class="container">
+      <div class="s-head reveal">
+        <p class="s-kicker">Prislista</p>
+        <h2 id="priser-titel" class="s-title">Tio tjänster. <span>Tydliga priser.</span></h2>
+        <p class="s-lead">Tio tjänster, från maskinklippning till klippning med skägg. Priser enligt Bokadirekt.</p>
+      </div>
+
+      <div class="s-board reveal">
+        <ul class="s-price-list">
+          {
+            prices.map(([name, price]) => (
+              <li>
+                <span class="s-price-name">{name}</span>
+                <span class="s-price-val">{price}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="s-prices-foot reveal">
+        <a class="btn s-btn-gold" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
+        <a class="text-link s-board-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Se alla priser på Bokadirekt <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-about" id="om" aria-labelledby="om-titel">
+    <span class="s-about-mark" aria-hidden="true">SD</span>
+    <div class="container s-about-grid">
+      <div class="s-about-copy reveal">
+        <p class="s-kicker s-kicker--gold">Om salongen</p>
+        <h2 id="om-titel" class="s-title s-title--light">Frisören Rawa står bakom stolen.</h2>
+        <p class="s-lead s-lead--light">Herrklippning, skinfade och skäggtrim.</p>
+        <p class="s-about-address">Drottninggatan 21, 702 10 Örebro.</p>
+      </div>
+
+      <div class="s-ratings reveal reveal--right">
+        <div class="s-rating s-rating--gold">
+          <p class="s-rating-source">Bokadirekt</p>
+          <p class="s-rating-num">4,8</p>
+          <p class="s-rating-text"><strong>av 5</strong> på Bokadirekt, 391 betyg.</p>
+          <a class="text-link s-rating-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+            Se betyget <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+        </div>
+        <div class="s-rating s-rating--paper">
+          <p class="s-rating-source">Google</p>
+          <p class="s-rating-num">4,5</p>
+          <p class="s-rating-text"><strong>av 5</strong> på Google, 48 omdömen.</p>
+          <a class="text-link s-rating-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+            Se omdömen <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s-gallery" id="galleriet" aria-labelledby="galleriet-titel">
+    <div class="container">
+      <div class="s-gallery-head reveal">
+        <div>
+          <p class="s-kicker">Galleri</p>
+          <h2 id="galleriet-titel" class="s-title">Från salongen.</h2>
+        </div>
+        <p class="s-lead">Klippningar och miljö från salongen.</p>
+      </div>
+
+      <div class="s-gallery-grid">
+        {
+          gallery.map((image, index) => (
+            <figure class={`s-shot s-shot--${index + 1} reveal`} style={`--delay:${index * 0.06}s`}>
+              <img
+                {...responsiveImage(image.src, image.width, imageWidths, '(max-width: 767px) 92vw, 34vw, 480px')}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                decoding="async"
+              />
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .v4-header .brand img {
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px rgb(227 211 163 / 0.4);
+  }
+
+  .s-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(3.75rem, 8vw, 6.5rem);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    background: #e3d3a3;
+    color: #171614;
+  }
+
+  .s-hero-stripe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background: repeating-linear-gradient(
+      90deg,
+      #171614 0 28px,
+      #e3d3a3 28px 36px,
+      #9d3f2c 36px 64px,
+      #f5f1e8 64px 72px
+    );
+  }
+
+  .s-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .s-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 1.05rem;
+    padding: 0.42rem 0.9rem;
+    border: 2px solid #171614;
+    border-radius: 999px;
+    background: #f5f1e8;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .s-diamond {
+    color: #9d3f2c;
+    font-size: 0.65rem;
+  }
+
+  .s-hero-title {
+    color: #171614;
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 6.6vw, 7rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    text-wrap: wrap;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .s-hero-lead {
+    max-width: 31rem;
+    margin: 1.3rem 0 0;
+    color: #3a3732;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .s-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    margin-top: 1.6rem;
+  }
+
+  .s-btn-ink {
+    background: #171614;
+    border-color: #171614;
+    color: #f5f1e8;
+    box-shadow: 5px 5px 0 0 #f5f1e8;
+  }
+
+  .s-btn-gold {
+    background: #e3d3a3;
+    border-color: #171614;
+    color: #171614;
+  }
+
+  .s-price-link {
+    color: #171614;
+  }
+
+  .s-hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 23rem;
+    margin-inline: auto;
+    padding: 0 1.4rem 2.5rem 0;
+  }
+
+  .s-hero-visual::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 1.5rem;
+    width: 78%;
+    height: 86%;
+    border: 3px solid #171614;
+    border-radius: 999px 999px 32px 32px;
+    background: #f5f1e8;
+    transform: rotate(4deg);
+  }
+
+  .s-hero-photo {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border: 5px solid #171614;
+    border-radius: 999px 999px clamp(24px, 4vw, 34px) clamp(24px, 4vw, 34px);
+    background: #ece6d8;
+    box-shadow: 9px 9px 0 0 #171614;
+    transform: rotate(-1.5deg);
+  }
+
+  .s-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+
+  .s-pole {
+    position: absolute;
+    z-index: 2;
+    top: -1.25rem;
+    right: 0.15rem;
+    width: 0.85rem;
+    height: 8.5rem;
+    border: 2px solid #171614;
+    border-radius: 999px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #171614 0 7px,
+      #f5f1e8 7px 14px,
+      #9d3f2c 14px 21px,
+      #e3d3a3 21px 28px
+    );
+    box-shadow: 3px 3px 0 0 #171614;
+  }
+
+  .s-badge {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.6rem 0.9rem;
+    border: 2px solid #171614;
+    border-radius: 20px;
+    background: #f5f1e8;
+    color: #171614;
+    box-shadow: 5px 5px 0 0 #171614;
+    font-family: var(--font-ui);
+    line-height: 1.15;
+    transform: rotate(-2deg);
+  }
+
+  .s-badge-num {
+    color: #171614;
+    font-family: var(--display);
+    font-size: 2.3rem;
+    font-weight: 700;
+    line-height: 0.9;
+  }
+
+  .s-badge-text {
+    font-size: 0.8125rem;
+  }
+
+  .s-badge-text strong {
+    font-weight: 800;
+  }
+
+  .s-sticker {
+    position: absolute;
+    top: 0.6rem;
+    left: -0.4rem;
+    z-index: 2;
+    margin: 0;
+    padding: 0.5rem 0.85rem;
+    border: 2px solid #171614;
+    border-radius: 8px;
+    background: #171614;
+    color: #e3d3a3;
+    box-shadow: 4px 4px 0 0 #9d3f2c;
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    transform: rotate(-4deg);
+  }
+
+  .s-marquee {
+    background: #171614;
+    color: #e3d3a3;
+    border-block: 3px solid #171614;
+    font-family: var(--display);
+    font-size: clamp(1.2rem, 2.8vw, 1.9rem);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .s-tick {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    white-space: nowrap;
+  }
+
+  .s-tick-diamond {
+    color: #9d3f2c;
+    font-family: var(--font-ui);
+    font-size: 0.65em;
+  }
+
+  .s-prices {
+    padding-block: var(--section);
+    background: #f5f1e8;
+  }
+
+  .s-head {
+    max-width: 50rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .s-kicker {
+    margin: 0 0 0.65rem;
+    color: #171614;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .s-kicker--gold {
+    color: #e3d3a3;
+  }
+
+  .s-title {
+    color: #171614;
+    font-family: var(--display);
+    font-size: clamp(2.7rem, 7.8vw, 6rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+  }
+
+  .s-title span {
+    color: #9d3f2c;
+  }
+
+  .s-title--light {
+    color: #f5f1e8;
+  }
+
+  .s-lead {
+    max-width: 38rem;
+    margin: 1rem 0 0;
+    color: #3a3732;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .s-lead--light {
+    color: #c4bdb0;
+  }
+
+  .s-board {
+    padding: clamp(1.1rem, 3vw, 2.25rem);
+    border: 3px solid #171614;
+    border-radius: clamp(26px, 4.5vw, 40px);
+    background: #171614;
+    color: #f5f1e8;
+    box-shadow: 9px 9px 0 0 #e3d3a3;
+  }
+
+  .s-price-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .s-price-list li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding-block: 0.72rem;
+    border-bottom: 1px solid rgb(245 241 232 / 0.2);
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+
+  .s-price-name {
+    color: #f5f1e8;
+  }
+
+  .s-price-val {
+    flex: none;
+    color: #e3d3a3;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .s-prices-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.5rem;
+    margin-top: 1.75rem;
+  }
+
+  .s-board-link {
+    color: #171614;
+  }
+
+  .s-about {
+    position: relative;
+    overflow: hidden;
+    padding-block: var(--section);
+    border-radius: var(--radius-xl);
+    background: #171614;
+    color: #f5f1e8;
+  }
+
+  .s-about-mark {
+    position: absolute;
+    right: -1rem;
+    bottom: -4rem;
+    color: transparent;
+    font-family: var(--display);
+    font-size: clamp(15rem, 40vw, 32rem);
+    font-weight: 700;
+    line-height: 0.75;
+    -webkit-text-stroke: 2px rgb(227 211 163 / 0.16);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .s-about-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .s-about-address {
+    display: inline-flex;
+    margin: 1.1rem 0 0;
+    padding: 0.45rem 0.9rem;
+    border: 2px solid #e3d3a3;
+    border-radius: 999px;
+    color: #e3d3a3;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .s-ratings {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .s-rating {
+    padding: clamp(1.2rem, 3vw, 1.75rem);
+    border: 3px solid #171614;
+    border-radius: clamp(24px, 4vw, 32px);
+    color: #171614;
+    box-shadow: 6px 6px 0 0 #9d3f2c;
+  }
+
+  .s-rating--gold {
+    background: #e3d3a3;
+    transform: rotate(-1.2deg);
+  }
+
+  .s-rating--paper {
+    background: #f5f1e8;
+    transform: rotate(1.2deg);
+  }
+
+  .s-rating-source {
+    margin: 0;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .s-rating-num {
+    margin: 0.2rem 0 0;
+    color: #9d3f2c;
+    font-family: var(--display);
+    font-size: clamp(3.6rem, 10vw, 5.4rem);
+    font-weight: 700;
+    line-height: 0.82;
+  }
+
+  .s-rating-text {
+    margin: 0.65rem 0 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .s-rating-text strong {
+    font-weight: 700;
+  }
+
+  .s-rating-link {
+    color: #171614;
+  }
+
+  .s-gallery {
+    padding-block: var(--section);
+    border-radius: var(--radius-xl);
+    background: #e3d3a3;
+    color: #171614;
+  }
+
+  .s-gallery-head {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
+  }
+
+  .s-gallery-head .s-lead {
+    margin: 0;
+  }
+
+  .s-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .s-shot {
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 3px solid #171614;
+    border-radius: clamp(20px, 3.5vw, 28px);
+    background: #ece6d8;
+    box-shadow: 5px 5px 0 0 #171614;
+  }
+
+  .s-shot--1 {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+    border-radius: 999px 999px clamp(20px, 3.5vw, 28px) clamp(20px, 3.5vw, 28px);
+  }
+
+  .s-shot--4 {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .s-shot--5 {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+
+  .s-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease);
+  }
+
+  .s-shot:hover img {
+    transform: scale(1.05);
+  }
+
+  @media (min-width: 700px) {
+    .s-price-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .s-ratings {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .s-gallery-head {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 2rem;
+    }
+
+    .s-gallery-head .s-lead {
+      justify-self: end;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .s-hero-grid {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    .s-hero-visual {
+      margin-inline: 0;
+      justify-self: end;
+    }
+
+    .s-about-grid {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    }
+
+    .s-gallery-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .s-shot {
+      aspect-ratio: auto;
+    }
+
+    .s-shot--1 {
+      grid-column: span 5;
+      aspect-ratio: 4 / 5;
+    }
+
+    .s-shot--2 {
+      grid-column: span 4;
+      margin-top: 2.5rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+    }
+
+    .s-shot--3 {
+      grid-column: span 3;
+      margin-top: 0.75rem;
+      aspect-ratio: 3 / 4;
+    }
+
+    .s-shot--4 {
+      grid-column: span 4;
+      aspect-ratio: 4 / 5;
+    }
+
+    .s-shot--5 {
+      grid-column: span 8;
+      aspect-ratio: 2 / 1;
+      align-self: end;
+    }
+  }
+</style>

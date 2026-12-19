@@ -1,0 +1,900 @@
+---
+import V4Site from '../../../layouts/V4Site.astro';
+import { url, absoluteUrl } from '../../../utils/url';
+import { responsiveImage } from '../../../utils/images';
+
+const canonical = absoluteUrl('/v4/rs-barber/');
+const title = 'RS Barber – barbershop på Jakobsgatan 23B, Örebro';
+const description =
+  'RS Barber på Jakobsgatan 23B i Örebro. Klippning 250 kr, klippning med skägg 300 kr. Öppet alla dagar 10–20. Boka tid på Bokadirekt eller ring 070-047 62 36.';
+const ogImage = absoluteUrl('/og/rs-barber.jpg');
+const mapUrl =
+  'https://www.google.com/maps/search/?api=1&query=Jakobsgatan+23B%2C+703+54+%C3%96rebro';
+const bookingUrl = 'https://www.bokadirekt.se/places/rs-barber-134476';
+const instagram = 'https://www.instagram.com/rsbarber.1/';
+const phoneHref = 'tel:+46700476236';
+const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
+
+const logo = {
+  src: url('/logos/rs-barber-light.webp'),
+  srcset: `${url('/logos/rs-barber-light-80.webp')} 80w, ${url('/logos/rs-barber-light-120.webp')} 120w, ${url('/logos/rs-barber-light-180.webp')} 180w`,
+  sizes: '36px',
+  alt: 'RS Barber logotyp',
+  width: 236,
+  height: 420,
+  wordmark: true
+};
+
+const hero = responsiveImage('/images/rsbarber/hero.webp', 1200, imageWidths, '100vw');
+const aboutPhoto = responsiveImage(
+  '/images/rsbarber/about.webp',
+  900,
+  imageWidths,
+  '(max-width: 899px) 76vw, 32vw, 380px'
+);
+
+const fontCss = `
+@font-face{font-family:'Inter Tight';src:url('${url('/fonts/inter-tight-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Big Shoulders Display';src:url('${url('/fonts/big-shoulders-display-100-900-latin.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('${url('/fonts/ibm-plex-sans-400-600-latin.woff2')}') format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:'Big Shoulders Display fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:65.77%;ascent-override:149.02%;descent-override:31.93%;line-gap-override:0%}
+@font-face{font-family:'IBM Plex Sans fallback';src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Roboto');size-adjust:101.02%;ascent-override:101.96%;descent-override:27.72%;line-gap-override:0%}
+`;
+
+const themeCss = `
+:root{
+  --paper:#f3eee4;
+  --paper-2:#e6dccb;
+  --card:#fff8ef;
+  --ink:#1c1815;
+  --ink-2:#332d28;
+  --muted:#62584f;
+  --accent:#b83a24;
+  --accent-2:#ffa690;
+  --accent-3:#f0c36b;
+  --focus:#b83a24;
+  --focus-dark:#ffa690;
+  --cta-bg:#b83a24;
+  --cta-ink:#fff8ef;
+  --cta-border:#b83a24;
+  --cta-shadow:0 5px 0 0 rgba(0,0,0,.35);
+  --display:'Big Shoulders Display','Big Shoulders Display fallback',sans-serif;
+  --body:'IBM Plex Sans','IBM Plex Sans fallback',sans-serif;
+  --display-weight:900;
+  --display-track:-0.01em;
+  --brand-case:uppercase;
+  --brand-size:clamp(1.65rem,5.6vw,2.2rem);
+  --brand-track:0.01em;
+  --header-bg:#1c1815;
+  --header-ink:#f7f3eb;
+  --header-line:#b83a24;
+  --logo-h:40px;
+  --logo-blend:normal;
+  --footer-bg:#1c1815;
+  --footer-ink:#f7f3eb;
+  --footer-muted:#b8afa5;
+  --footer-line:rgba(247,243,235,.18);
+  --footer-accent:#ffa690;
+  --footer-btn-bg:#b83a24;
+  --footer-btn-ink:#fff8ef;
+  --bar-bg:#1c1815;
+  --bar-ink:#f7f3eb;
+  --bar-border:#b83a24;
+  --bar-call-border:#ffa690;
+  --radius-xl:clamp(24px,4vw,40px);
+}
+`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BarberShop',
+  '@id': `${canonical}#business`,
+  name: 'RS Barber',
+  url: canonical,
+  telephone: '+46700476236',
+  image: absoluteUrl('/images/rsbarber/hero.webp'),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jakobsgatan 23B',
+    postalCode: '703 54',
+    addressLocality: 'Örebro',
+    addressCountry: 'SE'
+  },
+  hasMap: mapUrl,
+  sameAs: [instagram, bookingUrl]
+};
+
+const prices = [
+  { name: 'Klippning', detail: '30 min', price: '250 kr', featured: false },
+  { name: 'Klippning + skägg', detail: '30 min', price: '300 kr', featured: true }
+];
+
+const gallery = [
+  {
+    src: '/images/rsbarber/gallery-1.webp',
+    alt: 'Kund med fade och lockigt hår i stolen hos RS Barber',
+    width: 541,
+    height: 450
+  },
+  {
+    src: '/images/rsbarber/gallery-2.webp',
+    alt: 'Barberare trimmar en fade med maskin',
+    width: 540,
+    height: 450
+  },
+  {
+    src: '/images/rsbarber/gallery-3.webp',
+    alt: 'Barberare klipper överkammen med maskin',
+    width: 540,
+    height: 450
+  },
+  {
+    src: '/images/rsbarber/gallery-4.webp',
+    alt: 'Interiör med spegel och handfat hos RS Barber',
+    width: 541,
+    height: 450
+  },
+  {
+    src: '/images/rsbarber/gallery-5.webp',
+    alt: 'Kund i RS Barber-kappa med logotypen på ryggen',
+    width: 541,
+    height: 457
+  }
+];
+
+const ticker = ['Klippning 250 kr', 'Klippning + skägg 300 kr', 'Alla dagar 10–20', 'Jakobsgatan 23B'];
+
+const nav = [
+  { label: 'Priser', href: '#priser' },
+  { label: 'Om RS Barber', href: '#om' },
+  { label: 'Galleri', href: '#galleri' },
+  { label: 'Hitta hit', href: '#hitta' }
+];
+
+const cta = { label: 'Boka tid', href: bookingUrl, external: true };
+
+const hours = [
+  { day: 'Måndag', time: '10–20' },
+  { day: 'Tisdag', time: '10–20' },
+  { day: 'Onsdag', time: '10–20' },
+  { day: 'Torsdag', time: '10–20' },
+  { day: 'Fredag', time: '10–20' },
+  { day: 'Lördag', time: '10–20' },
+  { day: 'Söndag', time: '10–20' }
+];
+---
+
+<V4Site
+  {title}
+  {description}
+  {canonical}
+  {ogImage}
+  favicon="/logos/favicon-rsbarber.svg"
+  appleTouch="/logos/apple-touch-rsbarber.png"
+  {themeCss}
+  {fontCss}
+  {jsonLd}
+  preloadFonts={['/fonts/big-shoulders-display-100-900-latin.woff2', '/fonts/ibm-plex-sans-400-600-latin.woff2']}
+  preloadImage={hero}
+  brandName="RS Barber"
+  brandWordmark="RS Barber"
+  logo={logo}
+  {nav}
+  {cta}
+  footerTagline="Klippning och skägg på Jakobsgatan 23B i Örebro. Öppet alla dagar 10–20."
+  addressLines={['Jakobsgatan 23B', '703 54 Örebro']}
+  {mapUrl}
+  phoneLabel="070-047 62 36"
+  {phoneHref}
+  {hours}
+  hoursNote="Alla dagar 10–20. Tider enligt Bokadirekt."
+  directions="Parkeringsplatser finns på Jakobsgatan 23 A–B."
+  instagram={{ label: '@rsbarber.1 på Instagram', href: instagram }}
+>
+  <section class="rs-hero" aria-labelledby="hero-titel">
+    <span class="rs-hero-mark" aria-hidden="true">RS</span>
+    <div class="container rs-hero-grid">
+      <div class="rs-hero-copy reveal">
+        <p class="rs-eyebrow">
+          <span>RS Barber</span>
+          <span class="rs-slash" aria-hidden="true">/</span>
+          <span>Jakobsgatan 23B</span>
+        </p>
+        <h1 id="hero-titel" class="rs-hero-title">Klippt. Skägg. <span class="rs-red">Klart.</span></h1>
+        <p class="rs-hero-lead">
+          RS Barber på Jakobsgatan 23B i Örebro. Öppet alla dagar 10–20. Boka tid på Bokadirekt.
+        </p>
+        <div class="rs-hero-actions">
+          <a class="btn btn--cta" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+            Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+          </a>
+          <a class="text-link rs-price-link" href="#priser">Se priser <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <div class="rs-hero-visual reveal reveal--zoom">
+        <div class="rs-hero-photo">
+          <img
+            {...hero}
+            alt="Fasaden till RS Barber på Jakobsgatan med skyltfönster och logotyp"
+            width="1200"
+            height="750"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <p class="rs-price-badge" aria-label="Klippning 250 kr">
+          <span class="rs-price-badge-small">Klippning</span>
+          <span class="rs-price-badge-big">250 kr</span>
+        </p>
+        <p class="rs-sticker" aria-hidden="true">Alla dagar 10–20</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rs-marquee marquee" role="presentation">
+    <div class="marquee-track">
+      {
+        ticker.map((word) => (
+          <span class="rs-tick">
+            {word} <span class="rs-tick-slash" aria-hidden="true">/</span>
+          </span>
+        ))
+      }
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      {
+        ticker.map((word) => (
+          <span class="rs-tick">
+            {word} <span class="rs-tick-slash">/</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="rs-prices" id="priser" aria-labelledby="priser-titel">
+    <div class="container">
+      <div class="rs-head reveal">
+        <p class="rs-kicker">Priser</p>
+        <h2 id="priser-titel" class="rs-title">Raka priser. <span>Rent snitt.</span></h2>
+        <p class="rs-lead">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
+      </div>
+
+      <div class="rs-price-grid">
+        {
+          prices.map((item, index) => (
+            <article class={`rs-card ${item.featured ? 'rs-card--featured' : ''} reveal`} style={`--delay:${index * 0.08}s`}>
+              <div class="rs-card-top">
+                <h3 class="rs-card-title">{item.name}</h3>
+                <span class="rs-card-time">{item.detail}</span>
+              </div>
+              <p class="rs-card-price">{item.price}</p>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="rs-prices-foot reveal">
+        <p class="rs-price-note">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
+        <a class="btn btn--ink" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+          Boka tid <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="rs-about" id="om" aria-labelledby="om-titel">
+    <div class="container rs-about-grid">
+      <div class="rs-about-copy reveal">
+        <p class="rs-kicker rs-kicker--dark">Om RS Barber</p>
+        <h2 id="om-titel" class="rs-title rs-title--light">Över sex års erfarenhet i branschen.</h2>
+        <p class="rs-lead rs-lead--light">Över sex års erfarenhet i branschen.</p>
+        <p class="rs-about-note">Skäggtrim och rakning finns. Fråga om pris vid bokning.</p>
+
+        <div class="rs-ratings">
+          <div class="rs-rating">
+            <p class="rs-rating-num">5,0</p>
+            <p class="rs-rating-text"><strong>av 5</strong> på Bokadirekt, 226 betyg.</p>
+            <a class="text-link rs-rating-link" href={bookingUrl} target="_blank" rel="noopener noreferrer">
+              Se betyget <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </div>
+          <div class="rs-rating">
+            <p class="rs-rating-num">5,0</p>
+            <p class="rs-rating-text"><strong>av 5</strong> på Google, 35 omdömen.</p>
+            <a class="text-link rs-rating-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+              Se omdömen <span aria-hidden="true">↗</span><span class="sr"> (öppnas i ny flik)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="rs-about-fig reveal reveal--right">
+        <div class="rs-about-photo">
+          <img
+            {...aboutPhoto}
+            alt="RS Barbers logotyp på mörk botten med tunna mässingsränder"
+            width="900"
+            height="1125"
+            decoding="async"
+          />
+        </div>
+        <figcaption>RS Barber, Jakobsgatan 23B.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="rs-gallery" id="galleri" aria-labelledby="galleri-titel">
+    <div class="container">
+      <div class="rs-head reveal">
+        <p class="rs-kicker rs-kicker--dark">Galleri</p>
+        <h2 id="galleri-titel" class="rs-title rs-title--light">Från stolen.</h2>
+        <p class="rs-lead rs-lead--light">Klippningar och interiör från salongen.</p>
+      </div>
+
+      <div class="rs-gallery-grid">
+        {
+          gallery.map((image, index) => (
+            <figure class={`rs-shot rs-shot--${index + 1} reveal`} style={`--delay:${index * 0.06}s`}>
+              <img
+                {...responsiveImage(image.src, image.width, imageWidths, '(max-width: 767px) 92vw, 34vw, 480px')}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                decoding="async"
+              />
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</V4Site>
+
+<style is:global>
+  .v4-header .brand {
+    gap: 0.7rem;
+  }
+
+  .rs-hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(2rem, 4.5vw, 3.75rem) clamp(3.5rem, 8vw, 6rem);
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    background: #1c1815;
+    color: #f7f3eb;
+  }
+
+  .rs-hero-mark {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -5.5rem;
+    color: transparent;
+    font-family: var(--display);
+    font-size: clamp(18rem, 52vw, 42rem);
+    font-weight: 900;
+    line-height: 0.7;
+    letter-spacing: -0.04em;
+    -webkit-text-stroke: 2px rgb(247 243 235 / 0.13);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .rs-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 3.5rem);
+    align-items: center;
+  }
+
+  .rs-eyebrow {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1rem;
+    color: #ffa690;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .rs-slash {
+    color: #f0c36b;
+  }
+
+  .rs-hero-title {
+    color: #f7f3eb;
+    font-family: var(--display);
+    font-size: clamp(3.7rem, 17vw, 12rem);
+    font-weight: 900;
+    line-height: 0.78;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+    overflow-wrap: normal;
+    hyphens: none;
+  }
+
+  .rs-red {
+    display: inline-block;
+    color: #b83a24;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+    text-shadow: 5px 5px 0 #f7f3eb;
+  }
+
+  .rs-hero-lead {
+    max-width: 30rem;
+    margin: 1.5rem 0 0;
+    color: #d6cdc2;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+
+  .rs-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    margin-top: 1.65rem;
+  }
+
+  .rs-price-link {
+    color: #f0c36b;
+  }
+
+  .rs-hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 35rem;
+    margin-inline: auto;
+    padding-bottom: 2.2rem;
+  }
+
+  .rs-hero-photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 5px solid #f7f3eb;
+    border-radius: clamp(22px, 4vw, 30px);
+    background: #2a241f;
+    box-shadow: 11px 11px 0 0 #b83a24;
+    transform: rotate(1.8deg);
+  }
+
+  .rs-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rs-price-badge {
+    position: absolute;
+    top: -1.7rem;
+    right: -0.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: clamp(6.2rem, 20vw, 8.2rem);
+    aspect-ratio: 1;
+    margin: 0;
+    border: 3px solid #1c1815;
+    border-radius: 50%;
+    background: #f0c36b;
+    color: #1c1815;
+    box-shadow: 5px 5px 0 0 #1c1815;
+    font-family: var(--display);
+    line-height: 0.85;
+    text-transform: uppercase;
+    transform: rotate(8deg);
+  }
+
+  .rs-price-badge-small {
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .rs-price-badge-big {
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
+    font-weight: 900;
+  }
+
+  .rs-sticker {
+    position: absolute;
+    left: 0.3rem;
+    bottom: 0;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid #1c1815;
+    border-radius: 10px;
+    background: #f7f3eb;
+    color: #1c1815;
+    box-shadow: 4px 4px 0 0 #f0c36b;
+    font-family: var(--display);
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: rotate(-3deg);
+  }
+
+  .rs-marquee {
+    background: #b83a24;
+    color: #fff8ef;
+    border-block: 3px solid #1c1815;
+    font-family: var(--display);
+    font-size: clamp(1.35rem, 3.2vw, 2.2rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .rs-tick {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .rs-tick-slash {
+    color: #f0c36b;
+  }
+
+  .rs-prices {
+    padding-block: var(--section);
+    background: #f3eee4;
+  }
+
+  .rs-head {
+    max-width: 52rem;
+    margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .rs-kicker {
+    margin: 0 0 0.65rem;
+    color: #b83a24;
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .rs-kicker--dark {
+    color: #f0c36b;
+  }
+
+  .rs-title {
+    color: #1c1815;
+    font-family: var(--display);
+    font-size: clamp(3rem, 8.6vw, 6.8rem);
+    font-weight: 900;
+    line-height: 0.84;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+
+  .rs-title span {
+    color: #b83a24;
+  }
+
+  .rs-title--light {
+    color: #f7f3eb;
+  }
+
+  .rs-lead {
+    max-width: 38rem;
+    margin: 1rem 0 0;
+    color: #332d28;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .rs-lead--light {
+    color: #d6cdc2;
+  }
+
+  .rs-price-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .rs-card {
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(13rem, 26vw, 19rem);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    border: 3px solid #1c1815;
+    border-radius: clamp(22px, 4vw, 30px);
+    background: #fff8ef;
+    color: #1c1815;
+    box-shadow: 8px 8px 0 0 #1c1815;
+    transition: transform 0.3s var(--ease);
+  }
+
+  .rs-card:hover {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+
+  .rs-card--featured {
+    background: #b83a24;
+    color: #fff8ef;
+  }
+
+  .rs-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .rs-card-title {
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(2.2rem, 5vw, 3.7rem);
+    font-weight: 900;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+
+  .rs-card-time {
+    flex: none;
+    padding: 0.35rem 0.7rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .rs-card-price {
+    margin: auto 0 0;
+    padding-top: 1.5rem;
+    color: inherit;
+    font-family: var(--display);
+    font-size: clamp(4.4rem, 13vw, 8.5rem);
+    font-weight: 900;
+    line-height: 0.78;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+
+  .rs-card--featured .rs-card-price {
+    color: #f0c36b;
+  }
+
+  .rs-prices-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 1.75rem;
+  }
+
+  .rs-price-note {
+    max-width: 32rem;
+    margin: 0;
+    color: #332d28;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .rs-prices-foot .btn--ink {
+    background: #1c1815;
+    border-color: #1c1815;
+    color: #f7f3eb;
+  }
+
+  .rs-about {
+    padding-block: var(--section);
+    border-radius: var(--radius-xl);
+    background: #b83a24;
+    color: #fff8ef;
+  }
+
+  .rs-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .rs-about-note {
+    max-width: 34rem;
+    margin: 1rem 0 0;
+    color: #ffe4da;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  .rs-ratings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 1.65rem;
+  }
+
+  .rs-rating {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border: 2px solid #1c1815;
+    border-radius: 22px;
+    background: #fff8ef;
+    color: #1c1815;
+    box-shadow: 5px 5px 0 0 #1c1815;
+  }
+
+  .rs-rating-num {
+    margin: 0;
+    color: #b83a24;
+    font-family: var(--display);
+    font-size: clamp(2.8rem, 8vw, 4.2rem);
+    font-weight: 900;
+    line-height: 0.8;
+  }
+
+  .rs-rating-text {
+    margin: 0.55rem 0 0;
+    color: #332d28;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .rs-rating-text strong {
+    color: #1c1815;
+  }
+
+  .rs-rating-link {
+    margin-top: auto;
+    padding-top: 0.35rem;
+    color: #1c1815;
+    font-size: 0.9375rem;
+  }
+
+  .rs-about-fig {
+    width: 100%;
+    max-width: 26rem;
+    margin-inline: auto;
+  }
+
+  .rs-about-photo {
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    border: 5px solid #fff8ef;
+    border-radius: clamp(22px, 4vw, 30px);
+    background: #1c1815;
+    box-shadow: 11px 11px 0 0 #1c1815;
+    transform: rotate(-2deg);
+  }
+
+  .rs-about-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rs-about-fig figcaption {
+    display: inline-block;
+    margin: 1.25rem 0 0 0.4rem;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid #1c1815;
+    border-radius: 10px;
+    background: #f0c36b;
+    color: #1c1815;
+    font-family: var(--display);
+    font-size: 1.05rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    transform: rotate(-1deg);
+  }
+
+  .rs-gallery {
+    padding-block: var(--section);
+    background: #1c1815;
+    color: #f7f3eb;
+  }
+
+  .rs-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .rs-shot {
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    border: 3px solid #f7f3eb;
+    border-radius: clamp(18px, 3vw, 26px);
+    background: #2a241f;
+  }
+
+  .rs-shot--1 {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+  }
+
+  .rs-shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease);
+  }
+
+  .rs-shot:hover img {
+    transform: scale(1.06) rotate(1deg);
+  }
+
+  .rs-shot:nth-child(even) {
+    transform: rotate(0.8deg);
+  }
+
+  .rs-shot:nth-child(odd) {
+    transform: rotate(-0.8deg);
+  }
+
+  @media (min-width: 620px) {
+    .rs-price-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 800px) {
+    .rs-gallery-grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-rows: 12rem;
+      gap: 1rem;
+    }
+
+    .rs-shot {
+      aspect-ratio: auto;
+    }
+
+    .rs-shot--1 {
+      grid-column: span 6;
+      grid-row: span 2;
+    }
+
+    .rs-shot--2,
+    .rs-shot--3,
+    .rs-shot--4,
+    .rs-shot--5 {
+      grid-column: span 3;
+      grid-row: span 1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .rs-hero-grid {
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(2rem, 5vw, 4rem);
+    }
+
+    .rs-hero-visual {
+      margin-inline: 0;
+      justify-self: end;
+    }
+
+    .rs-about-grid {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    }
+
+    .rs-about-fig {
+      justify-self: end;
+    }
+  }
+</style>
