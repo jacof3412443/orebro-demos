@@ -3,9 +3,9 @@ import { url, absoluteUrl } from '../../utils/url';
 import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/v4/');
-const title = 'Örebro-demos v4 – 35 lokala sidor med egna stilar';
+const title = 'Örebro-demos v4 – 60 lokala sidor med egna stilar';
 const description =
-  '35 demosidor i v4 för lokala bolag i Örebro med omnejd: kaféer, restauranger, frisörer, barberare, nagelstudior, hudvård och vintage. Ung, djärv och byggd för mobilen.';
+  '60 demosidor i v4 för lokala bolag i Örebro med omnejd: kaféer, restauranger, frisörer, barberare, nagelstudior, hudvård och vintage. Ung, djärv och byggd för mobilen.';
 const ogImage = absoluteUrl('/og/oversikt.jpg');
 
 const fontCss = `
@@ -639,6 +639,434 @@ const newestPages = [
   },
 ];
 
+const newestPages2 = [
+  {
+    name: 'Bara Vara',
+    kind: 'Café och kaffebar',
+    address: 'Köpmangatan 24',
+    hours: 'Mån–ons 10–20, lör 10–17, sön 12–18',
+    href: '/v4/bara-vara-coffeeshop/',
+    bg: '#2f4a3c',
+    ink: '#fbf6ea',
+    accent: '#f0c766',
+    btnInk: '#2f4a3c',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/bara-vara-coffeeshop/hero.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 646,
+    alt: 'Upptagen smörgås med ost, tomat och sallad hos Bara Vara'
+  },
+  {
+    name: 'Pizzeria Galejan',
+    kind: 'Pizzeria',
+    address: 'Ekersgatan 11',
+    hours: 'Mån–ons 10:50–20:45, fre–lör till 21:30',
+    href: '/v4/pizzeria-galejan/',
+    bg: '#b3261e',
+    ink: '#fff6e6',
+    accent: '#ffd466',
+    btnInk: '#b3261e',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/pizzeria-galejan/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 788,
+    alt: 'Pizza, pommes och kebab på bord hos Pizzeria Galejan'
+  },
+  {
+    name: 'Spicy Kitchen',
+    kind: 'Indisk restaurang',
+    address: 'Åstadalsvägen 1H',
+    hours: 'Mån 11–20:50, tis–fre 11–21, lör 13–21',
+    href: '/v4/spicy-kitchen/',
+    bg: '#7a1f1a',
+    ink: '#fff4df',
+    accent: '#ffbe55',
+    btnInk: '#7a1f1a',
+    font: "'Asap', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/spicy-kitchen/hero.webp', 1197, imageWidths, cardSizesNewest),
+    width: 1197,
+    height: 673,
+    alt: 'Indisk gryta med ris och sallad från Spicy Kitchen'
+  },
+  {
+    name: 'Wadköpings handelsbod',
+    kind: 'Handelsbod och glass',
+    address: 'Bertil Waldéns gata 5',
+    hours: 'Tis–sön 11–16',
+    href: '/v4/wadkopings-handelsbod/',
+    bg: '#a33a22',
+    ink: '#fff6e8',
+    accent: '#ffd67d',
+    btnInk: '#a33a22',
+    font: "'Rokkitt', serif",
+    fontClass: '',
+    image: responsiveImage('/images/wadkopings-handelsbod/hero.webp', 447, imageWidths, cardSizesNewest),
+    width: 447,
+    height: 447,
+    alt: 'Skyltfönster till Wadköpings handelsbod med varor i hyllorna'
+  },
+  {
+    name: 'Fröken S',
+    kind: 'Second hand',
+    address: 'Södermalmsallén 36',
+    hours: 'Tider varierar per vecka',
+    href: '/v4/frokens/',
+    bg: '#7a4b5c',
+    ink: '#fbf3ee',
+    accent: '#ffd1da',
+    btnInk: '#7a4b5c',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/frokens/hero.webp', 480, imageWidths, cardSizesNewest),
+    width: 480,
+    height: 638,
+    alt: 'Den röda tegelbyggnaden med Fröken S vid Södermalmsallén'
+  },
+  {
+    name: 'Hans & Håkan Skor',
+    kind: 'Skobutik',
+    address: 'Storgatan 47',
+    hours: 'Mån–tor 10–18, fre 10–17, lör 10–13',
+    href: '/v4/hans-hakanskor/',
+    bg: '#1f4b33',
+    ink: '#f7f4e8',
+    accent: '#f0c66b',
+    btnInk: '#1f4b33',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/hans-hakanskor/hero.webp', 402, imageWidths, cardSizesNewest),
+    width: 402,
+    height: 497,
+    alt: 'Svart känga med höstlöv hos Hans & Håkan Skor'
+  },
+  {
+    name: 'Rocking Retro',
+    kind: 'Vintage och retro',
+    address: 'Cajsa Wargs gränd 3',
+    hours: 'Tis–sön 11–16',
+    href: '/v4/rocking-retro/',
+    bg: '#2d4f6b',
+    ink: '#fdf5e4',
+    accent: '#f2c268',
+    btnInk: '#2d4f6b',
+    font: "'Rokkitt', serif",
+    fontClass: '',
+    image: responsiveImage('/images/rocking-retro/hero.webp', 480, imageWidths, cardSizesNewest),
+    width: 480,
+    height: 640,
+    alt: 'Blått hus med skylten till Rocking Retro i Wadköping'
+  },
+  {
+    name: 'Milia Jewellery',
+    kind: 'Guld och smycken',
+    address: 'Storgatan 8',
+    hours: 'Mån–fre 9:30–18, lör 10–16, sön 11–15',
+    href: '/v4/milia-jewellery/',
+    bg: '#141b33',
+    ink: '#fbf1d9',
+    accent: '#e8c474',
+    btnInk: '#141b33',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/milia-jewellery/hero.webp', 399, imageWidths, cardSizesNewest),
+    width: 399,
+    height: 501,
+    alt: 'Händer med guldringar från Milia Jewellery'
+  },
+  {
+    name: 'Stellarum',
+    kind: 'Vintagelampor',
+    address: 'Diedens allé 8',
+    hours: 'Tors–fre 13–18, lör 11–15',
+    href: '/v4/stellarum/',
+    bg: '#3c2340',
+    ink: '#fbf1e6',
+    accent: '#f3b56a',
+    btnInk: '#3c2340',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/stellarum/hero.webp', 387, imageWidths, cardSizesNewest),
+    width: 387,
+    height: 516,
+    alt: 'Golvlampa med fransad skärm hos Stellarum'
+  },
+  {
+    name: 'Gerdas Blomster',
+    kind: 'Blomsterbutik',
+    address: 'Bredgatan 4',
+    hours: 'Tors–fre 10–17, lör 11–14',
+    href: '/v4/gerdas-blomster/',
+    bg: '#4d6a3d',
+    ink: '#fbf5e8',
+    accent: '#f4c6a6',
+    btnInk: '#4d6a3d',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/gerdas-blomster/hero.webp', 480, imageWidths, cardSizesNewest),
+    width: 480,
+    height: 640,
+    alt: 'Bukett med hortensior och blommor hos Gerdas Blomster'
+  },
+  {
+    name: 'BLoMMeRieT',
+    kind: 'Blomsterbutik',
+    address: 'Spindelvägen 24',
+    hours: 'Tors 14–18, fre 12–17, lör–sön 10–18',
+    href: '/v4/blommeriet/',
+    bg: '#5a6b3c',
+    ink: '#fbf6e9',
+    accent: '#f4c2bb',
+    btnInk: '#5a6b3c',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/blommeriet/hero.webp', 480, imageWidths, cardSizesNewest),
+    width: 480,
+    height: 638,
+    alt: 'Bukett med blommor i vas på ett bord hos Blommeriet'
+  },
+  {
+    name: 'Glädje Design',
+    kind: 'Inredning och belysning',
+    address: 'Engelbrektsgatan 12',
+    hours: 'Ons–fre 10–18, lör 11–15',
+    href: '/v4/gladje-design/',
+    bg: '#7b2f2a',
+    ink: '#fbf3e7',
+    accent: '#ffd489',
+    btnInk: '#7b2f2a',
+    font: "'Cabin', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/gladje-design/hero.webp', 678, imageWidths, cardSizesNewest),
+    width: 678,
+    height: 452,
+    alt: 'Röd dörr med ljusslinga och skylt till Glädje Design'
+  },
+  {
+    name: 'Showcase Nails Örebro',
+    kind: 'Nagelstudio',
+    address: 'Järnvägsgatan 9',
+    hours: 'Mån–fre 10–19, lör 10–16',
+    href: '/v4/showcase-nails-orebro/',
+    bg: '#5b2338',
+    ink: '#fff2f5',
+    accent: '#ffc4d4',
+    btnInk: '#5b2338',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/showcase-nails-orebro/hero.webp', 900, imageWidths, cardSizesNewest),
+    width: 900,
+    height: 1200,
+    alt: 'Händer med färgade naglar hos Showcase Nails Örebro'
+  },
+  {
+    name: 'Mymy nails',
+    kind: 'Nagelstudio',
+    address: 'Västra Vintergatan 11',
+    hours: 'Mån–fre 10–18, lör–sön 10–16',
+    href: '/v4/mymy-nails/',
+    bg: '#8a2f3f',
+    ink: '#fff5f2',
+    accent: '#ffd0c2',
+    btnInk: '#8a2f3f',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/mymy-nails/hero.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 926,
+    alt: 'Händer med röda naglar och guldringar hos Mymy nails'
+  },
+  {
+    name: 'Studio.',
+    kind: 'Fransar, bryn och naglar',
+    address: 'Karlsdalsallén 14C',
+    hours: 'Mån–fre 10–18',
+    href: '/v4/studion/',
+    bg: '#25211f',
+    ink: '#f6f0e6',
+    accent: '#e6c88b',
+    btnInk: '#25211f',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/studion/hero.webp', 767, imageWidths, cardSizesNewest),
+    width: 767,
+    height: 1200,
+    alt: 'Ljus salong med spegel och stol hos Studio.'
+  },
+  {
+    name: 'KENZAI Beauty Clinic',
+    kind: 'Hudvårdsklinik',
+    address: 'Termikgatan 9',
+    hours: 'Mån–fre 10–18',
+    href: '/v4/kenzai-beauty-clinic/',
+    bg: '#3f4f41',
+    ink: '#f8f4ea',
+    accent: '#e6c98f',
+    btnInk: '#3f4f41',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/kenzai-beauty-clinic/hero.webp', 1020, imageWidths, cardSizesNewest),
+    width: 1020,
+    height: 638,
+    alt: 'Närbild på ansikte med fuktig hud hos KENZAI Beauty Clinic'
+  },
+  {
+    name: 'Beauty By S',
+    kind: 'Hudvård, spa och massage',
+    address: 'Rudbecksgatan 52F',
+    hours: 'Mån–fre 13–18:30, lör 11–17',
+    href: '/v4/beauty-by-s/',
+    bg: '#1c1c1c',
+    ink: '#f7f1e6',
+    accent: '#e0b977',
+    btnInk: '#1c1c1c',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/beauty-by-s/hero.webp', 940, imageWidths, cardSizesNewest),
+    width: 940,
+    height: 788,
+    alt: 'Porträtt av salongens grundare hos Beauty By S'
+  },
+  {
+    name: 'Setara Beauty Bar',
+    kind: 'Fransar, bryn och hudvård',
+    address: 'Köpmangatan 49',
+    hours: 'Mån–fre 10–20, lör 11–20, sön 11–18',
+    href: '/v4/setara-beauty-bar/',
+    bg: '#7c5f4a',
+    ink: '#fbf5ec',
+    accent: '#f6d3a7',
+    btnInk: '#7c5f4a',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/setara-beauty-bar/hero.webp', 1080, imageWidths, cardSizesNewest),
+    width: 1080,
+    height: 1080,
+    alt: 'Närbild på ögonbryn och fransar hos Setara Beauty Bar'
+  },
+  {
+    name: 'Fix M Beauty Station',
+    kind: 'Naglar, fransar och hudvård',
+    address: 'Södra Strandgatan 3',
+    hours: 'Mån–fre 10:30–19, lör–sön 10:30–14',
+    href: '/v4/fix-m-beauty-station/',
+    bg: '#2b2622',
+    ink: '#fbf3e3',
+    accent: '#f0c98b',
+    btnInk: '#2b2622',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/fix-m-beauty-station/hero.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 750,
+    alt: 'Färgade naglar på händer hos Fix M Beauty Station'
+  },
+  {
+    name: 'Evin\'s Beauty',
+    kind: 'Fransar, löshår och bryn',
+    address: 'Järnvägsgatan 34',
+    hours: 'Mån–tor 8–18, fre 8–15, lör–sön 8–14',
+    href: '/v4/evinsbeauty/',
+    bg: '#59514b',
+    ink: '#fbf5ee',
+    accent: '#efd2b4',
+    btnInk: '#59514b',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/evinsbeauty/hero.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 750,
+    alt: 'Öga med långa fransar hos Evin\'s Beauty'
+  },
+  {
+    name: 'Goldfinger Barber',
+    kind: 'Barbershop',
+    address: 'Trädgårdsgatan 3B',
+    hours: 'Mån–lör 10–18',
+    href: '/v4/goldfinger-barber/',
+    bg: '#151310',
+    ink: '#f7f1e3',
+    accent: '#e3bd74',
+    btnInk: '#151310',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/goldfinger-barber/hero.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 750,
+    alt: 'Kund med nymodig fade i stolen hos Goldfinger Barber'
+  },
+  {
+    name: 'AB Barbershop Väster',
+    kind: 'Barbershop',
+    address: 'Kilsgatan 8',
+    hours: 'Mån–lör 10–19',
+    href: '/v4/ab-barbershop-vaster/',
+    bg: '#141a2b',
+    ink: '#f2efe6',
+    accent: '#e5c07a',
+    btnInk: '#141a2b',
+    font: "'Rokkitt', serif",
+    fontClass: '',
+    image: responsiveImage('/images/ab-barbershop-vaster/hero.webp', 757, imageWidths, cardSizesNewest),
+    width: 757,
+    height: 1200,
+    alt: 'Barberare och kund i salongen hos AB Barbershop Väster'
+  },
+  {
+    name: 'Studio Svahn',
+    kind: 'Massage och Pilates',
+    address: 'Nygatan 38',
+    hours: 'Mån–fre 9–19, sön 8:30–14:30',
+    href: '/v4/studio-svahn/',
+    bg: '#2f6f75',
+    ink: '#fbf4ec',
+    accent: '#f6cdb8',
+    btnInk: '#2f6f75',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/studio-svahn/hero.webp', 810, imageWidths, cardSizesNewest),
+    width: 810,
+    height: 506,
+    alt: 'Behandlingsrum med massagebänk hos Studio Svahn'
+  },
+  {
+    name: 'Southcut Barbershop',
+    kind: 'Barbershop',
+    address: 'Rudbecksgatan 1',
+    hours: 'Bokning via Valei',
+    href: '/v4/southcut-barbershop/',
+    bg: '#1b1b1b',
+    ink: '#f4efe5',
+    accent: '#e98b73',
+    btnInk: '#1b1b1b',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/southcut-barbershop/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 789,
+    alt: 'Bild från Southcut Barbershop på Rudbecksgatan 1'
+  },
+  {
+    name: 'Essenza Clinic & Head Spa',
+    kind: 'Head spa och hårvård',
+    address: 'Vallare Walls gata 22',
+    hours: 'Mån–fre 10–20, lör 11–16',
+    href: '/v4/essenza-clinic-head-spa/',
+    bg: '#3a2b33',
+    ink: '#fbf2e8',
+    accent: '#f2c59f',
+    btnInk: '#3a2b33',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/essenza-clinic-head-spa/hero.webp', 960, imageWidths, cardSizesNewest),
+    width: 960,
+    height: 600,
+    alt: 'Kund som får head spa-behandling hos Essenza Clinic & Head Spa'
+  },
+];
+
 const ticker = [
   'Kafé Karsbjer',
   'Bai Cha',
@@ -674,7 +1102,32 @@ const ticker = [
   'LevelUp',
   'Stallbacken Design',
   'Återbruket',
-  'ContinYou'
+  'ContinYou',
+  'Bara Vara',
+  'Pizzeria Galejan',
+  'Spicy Kitchen',
+  'Wadköpings handelsbod',
+  'Fröken S',
+  'Hans & Håkan Skor',
+  'Rocking Retro',
+  'Milia Jewellery',
+  'Stellarum',
+  'Gerdas Blomster',
+  'Blommeriet',
+  'Glädje Design',
+  'Showcase Nails',
+  'Mymy nails',
+  'Studio.',
+  'KENZAI Beauty Clinic',
+  'Beauty By S',
+  'Setara Beauty Bar',
+  'Fix M',
+  "Evin's Beauty",
+  'Goldfinger Barber',
+  'AB Barbershop Väster',
+  'Studio Svahn',
+  'Southcut Barbershop',
+  'Essenza Head Spa'
 ];
 ---
 
@@ -1637,12 +2090,12 @@ const ticker = [
         <div class="container ov-hero-grid">
           <div class="ov-reveal">
             <p class="ov-eyebrow">Version 4 · Örebro · December 2026</p>
-            <h1 id="ov-hero-title" class="ov-hero-title">35 bolag. 35 <span>helt egna</span> sidor.</h1>
+            <h1 id="ov-hero-title" class="ov-hero-title">60 bolag. 60 <span>helt egna</span> sidor.</h1>
             <p class="ov-hero-lead">
               Ung, djärv och byggd för mobilen. Varje sida har sin egen stil, sina färger och sitt tempo.
             </p>
             <div class="ov-hero-actions">
-              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla 35 <span aria-hidden="true">↓</span></a>
+              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla 60 <span aria-hidden="true">↓</span></a>
               <a class="ov-btn ov-btn--outline-light" href="#stilen">Så känns v4</a>
             </div>
           </div>
@@ -1683,7 +2136,7 @@ const ticker = [
         <div class="container">
           <div class="ov-head ov-reveal">
             <p class="ov-kicker">Sidorna i v4</p>
-            <h2 id="sidorna-title" class="ov-title">35 sidor. Noll mallkänsla.</h2>
+            <h2 id="sidorna-title" class="ov-title">60 sidor. Noll mallkänsla.</h2>
             <p class="ov-lead">
               Öppna en sida. Varje bolag har fått sin egen stil, sina egna färgblock och sina egna bilder.
             </p>
@@ -1809,6 +2262,49 @@ const ticker = [
               ))
             }
           </div>
+
+          <div class="ov-head ov-more-head ov-reveal">
+            <p class="ov-kicker">Fler nya i december</p>
+            <h2 class="ov-title">Tjugofem nya sidor.</h2>
+            <p class="ov-lead">
+              Caféer, pizzerior, barbershoppar, nagelstudior, hudvård, blomsterbutiker och småbutiker. Tillsammans med de tidigare sidorna blir det 60 sidor i v4.
+            </p>
+          </div>
+
+          <div class="ov-grid ov-grid--more">
+            {
+              newestPages2.map((page, index) => (
+                <article
+                  class={`ov-card ${page.fontClass} ov-reveal`}
+                  style={`--card-bg:${page.bg};--card-ink:${page.ink};--card-accent:${page.accent};--card-btn-ink:${page.btnInk};--card-font:${page.font};--delay:${(index % 2) * 0.08}s`}
+                >
+                  <a class="ov-card-link" href={url(page.href)} aria-label={`Öppna ${page.name}`}>
+                    <div class="ov-card-head">
+                      <p class="ov-card-kind">{page.kind}</p>
+                      <p class="ov-card-hours">{page.hours}</p>
+                    </div>
+                    <div class="ov-card-photo">
+                      <img
+                        {...page.image}
+                        alt={page.alt}
+                        width={page.width}
+                        height={page.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ov-card-body">
+                      <h2 class="ov-card-name">{page.name}</h2>
+                      <p class="ov-card-address">{page.address}</p>
+                      <span class="ov-card-cta">
+                        Öppna sidan <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))
+            }
+          </div>
         </div>
       </section>
 
@@ -1839,7 +2335,7 @@ const ticker = [
             </article>
             <article class="ov-feature ov-feature--3 ov-reveal" style="--delay:0.16s">
               <p class="ov-feature-num">Egna röster</p>
-              <h3>35 bolag, 35 uttryck.</h3>
+              <h3>60 bolag, 60 uttryck.</h3>
               <p>
                 Karsbjer är varmt och bakat. Bai Cha är neon och bubbligt. Varje sida känns som sitt bolag.
               </p>
@@ -1854,7 +2350,7 @@ const ticker = [
         <div class="ov-footer-top">
           <p class="ov-footer-name">Örebro-demos <span>v4</span></p>
           <nav class="ov-footer-links" aria-label="Sidorna i v4">
-            {[...pages, ...morePages, ...newestPages].map((page) => <a href={url(page.href)}>{page.name}</a>)}
+            {[...pages, ...morePages, ...newestPages, ...newestPages2].map((page) => <a href={url(page.href)}>{page.name}</a>)}
           </nav>
         </div>
         <p class="ov-legal">Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
