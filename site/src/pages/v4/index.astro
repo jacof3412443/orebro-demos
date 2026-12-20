@@ -3,9 +3,9 @@ import { url, absoluteUrl } from '../../utils/url';
 import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/v4/');
-const title = 'Örebro-demos v4 – femton lokala sidor med egna stilar';
+const title = 'Örebro-demos v4 – 35 lokala sidor med egna stilar';
 const description =
-  'Femton demosidor i v4 för lokala bolag i Örebro med omnejd: kaféer, restauranger, frisörer, nagelstudior, bageri och skivbutik. Ung, djärv och byggd för mobilen.';
+  '35 demosidor i v4 för lokala bolag i Örebro med omnejd: kaféer, restauranger, frisörer, barberare, nagelstudior, hudvård och vintage. Ung, djärv och byggd för mobilen.';
 const ogImage = absoluteUrl('/og/oversikt.jpg');
 
 const fontCss = `
@@ -16,6 +16,10 @@ const fontCss = `
 @font-face{font-family:'Big Shoulders Display';src:url('${url('/fonts/big-shoulders-display-100-900-latin.woff2')}') format('woff2');font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Rokkitt';src:url('${url('/fonts/rokkitt-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:'Cabin';src:url('${url('/fonts/cabin-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Jost';src:url('${url('/fonts/jost-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Karla';src:url('${url('/fonts/karla-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'Asap';src:url('${url('/fonts/asap-400-700-latin.woff2')}') format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('${url('/fonts/ibm-plex-sans-400-600-latin.woff2')}') format('woff2');font-weight:400 600;font-style:normal;font-display:swap}
 `;
 
 const imageWidths = [320, 480, 640, 720, 800, 960, 1200];
@@ -289,6 +293,352 @@ const morePages = [
   }
 ];
 
+
+const cardSizesNewest = '(max-width: 767px) calc(100vw - 36px), (max-width: 1023px) 46vw, 46vw, 620px';
+
+const newestPages = [
+  {
+    name: 'T&T Nails',
+    kind: 'Nagelstudio',
+    address: 'Skolgatan 40',
+    hours: 'Mån–fre 09–19, lör 12–17, sön 11–16',
+    href: '/v4/tt-nails/',
+    bg: '#ffd9e8',
+    ink: '#2a1522',
+    accent: '#e64c8a',
+    btnInk: '#fff4f7',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/tt-nails/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 875,
+    alt: 'Hand med gulfärgade naglar och blommor hos T&T Nails'
+  },
+  {
+    name: 'GH Nails i Örebro',
+    kind: 'Nagelstudio',
+    address: 'Åstadalsvägen 1H',
+    hours: 'Mån–fre 09–19, lör 10–17, sön 11–16',
+    href: '/v4/gh-nails/',
+    bg: '#17150f',
+    ink: '#f7f3ea',
+    accent: '#d8b862',
+    btnInk: '#17150f',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/gh-nails/hero.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 750,
+    alt: 'Ljus fransk manikyr med mandelformade naglar hos GH Nails'
+  },
+  {
+    name: 'Mia Vu Beauty',
+    kind: 'Fransar, bryn och naglar',
+    address: 'Olaigatan 7',
+    hours: 'Mån–fre 09–18.30, lör 10–15.30',
+    href: '/v4/mia-vu-beauty/',
+    bg: '#8c2f39',
+    ink: '#fbeee4',
+    accent: '#f2c9a8',
+    btnInk: '#2b1418',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/mia-vu-beauty/hero.webp', 1399, imageWidths, cardSizesNewest),
+    width: 1399,
+    height: 749,
+    alt: 'Fransk manikyr på händer hos Mia Vu Beauty'
+  },
+  {
+    name: 'Skönhetsstuga',
+    kind: 'Hudvård och skönhet',
+    address: 'Fatbursgatan 2',
+    hours: 'Alla dagar 09–20',
+    href: '/v4/skonhetsstuga/',
+    bg: '#dfe8dc',
+    ink: '#1d2b24',
+    accent: '#3f6652',
+    btnInk: '#f6f4ec',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/skonhetsstuga/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1690,
+    alt: 'Behandlingsrummet med apparat hos Skönhetsstuga'
+  },
+  {
+    name: 'Sadaf Brows&beauty',
+    kind: 'PMU, bryn och fransar',
+    address: 'Ekersgatan 5',
+    hours: 'Mån–lör 08–18',
+    href: '/v4/sadaf-brows-beauty/',
+    bg: '#0f4c4c',
+    ink: '#fff7ec',
+    accent: '#e6a15c',
+    btnInk: '#12201f',
+    font: "'Rokkitt', serif",
+    fontClass: '',
+    image: responsiveImage('/images/sadaf-brows-beauty/hero.webp', 640, imageWidths, cardSizesNewest),
+    width: 640,
+    height: 640,
+    alt: 'Bryn och fransar i närbild hos Sadaf Brows&beauty'
+  },
+  {
+    name: 'Amazing',
+    kind: 'Salong, hudvård och klänningar',
+    address: 'Kungsgatan 29',
+    hours: 'Mån–fre 09–18, helg efter bokning',
+    href: '/v4/amazing-orebro/',
+    bg: '#ffcf24',
+    ink: '#141414',
+    accent: '#141414',
+    btnInk: '#ffcf24',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/amazing-orebro/hero.webp', 886, imageWidths, cardSizesNewest),
+    width: 886,
+    height: 1182,
+    alt: 'Blont, vågigt hår stylat hos Amazing'
+  },
+  {
+    name: 'Klippstugan – Zina Frisör',
+    kind: 'Frisör',
+    address: 'Landbotorpsallén 24',
+    hours: 'Mån–fre 10–19, lör 11–18, sön 12–18',
+    href: '/v4/klippstugan-zina/',
+    bg: '#f6dfc8',
+    ink: '#2b1a12',
+    accent: '#b24a2e',
+    btnInk: '#fff4e8',
+    font: "'Bree Serif', serif",
+    fontClass: 'ov-card--wide',
+    image: responsiveImage('/images/klippstugan-zina/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 876,
+    alt: 'Långt, vågigt blont hår färgat hos Klippstugan'
+  },
+  {
+    name: 'TAREES BARBERSHOP',
+    kind: 'Barbershop',
+    address: 'Folkungagatan 5A',
+    hours: 'Mån–ons 11–18, tors–fre 11–20, lör 11–18',
+    href: '/v4/tarees-barbershop/',
+    bg: '#101010',
+    ink: '#f1eee6',
+    accent: '#f5d547',
+    btnInk: '#101010',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/tarees-barbershop/hero.webp', 1242, imageWidths, cardSizesNewest),
+    width: 1242,
+    height: 776,
+    alt: 'Kund med fade sittande i stolen hos Tarees Barbershop'
+  },
+  {
+    name: 'Diyar barbershop',
+    kind: 'Barbershop',
+    address: 'Rudbecksgatan 133',
+    hours: 'Mån–fre 10–18, lör 10–15',
+    href: '/v4/diyar-barbershop/',
+    bg: '#12224a',
+    ink: '#f2f0e8',
+    accent: '#e0b23a',
+    btnInk: '#0e1320',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/diyar-barbershop/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 875,
+    alt: 'Kund med fade från sidan hos Diyar barbershop'
+  },
+  {
+    name: 'Piercing Örebro',
+    kind: 'Piercingstudio och smyckesbutik',
+    address: 'Norrgatan 31C',
+    hours: 'Tis–fre efter schema, sön 12–16.30',
+    href: '/v4/piercing-orebro/',
+    bg: '#b8ff3d',
+    ink: '#0b0b0b',
+    accent: '#0b0b0b',
+    btnInk: '#b8ff3d',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/piercing-orebro/hero.webp', 640, imageWidths, cardSizesNewest),
+    width: 640,
+    height: 640,
+    alt: 'Smycken i väggmontret hos Piercing Örebro'
+  },
+  {
+    name: 'Terazza',
+    kind: 'Café och konditori',
+    address: 'Drottninggatan 45',
+    hours: 'Mån–fre 09–17, lör 08–15',
+    href: '/v4/terazza/',
+    bg: '#b3261e',
+    ink: '#fff4e8',
+    accent: '#ffd98a',
+    btnInk: '#2a1810',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/terazza/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1051,
+    alt: 'Cafémiljön med bord och stolar hos Terazza'
+  },
+  {
+    name: "Wasa källar'n",
+    kind: 'Restaurang och bar',
+    address: 'Ringgatan 10',
+    hours: 'Ons–tors 17–22, fre 17–23, lör 15–23',
+    href: '/v4/wasa-kallarn/',
+    bg: '#2a0d12',
+    ink: '#f4e9db',
+    accent: '#c9a253',
+    btnInk: '#1e1114',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/wasa-kallarn/mat-1.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 1600,
+    alt: "Mat på tallrik hos Wasa källar'n"
+  },
+  {
+    name: 'Mona Pizzeria',
+    kind: 'Pizzeria och kebab',
+    address: 'Skolgatan 44B',
+    hours: 'Mån–tors 11–21, fre–lör 11–03, sön 11–21',
+    href: '/v4/mona-pizzeria/',
+    bg: '#c8321c',
+    ink: '#fff5e9',
+    accent: '#f2c14e',
+    btnInk: '#29140e',
+    font: "'Baloo 2', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/mona-pizzeria/pizza-1.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 675,
+    alt: 'Fasaden till Mona Pizzeria på Skolgatan'
+  },
+  {
+    name: 'Café Mitt i smeten',
+    kind: 'Café i Haga',
+    address: 'Vaktelvägen 2',
+    hours: 'Mån 09–16, tis–ons 09–17, tors–fre 09–16',
+    href: '/v4/cafe-mitt-i-smeten/',
+    bg: '#f8ddd2',
+    ink: '#2c1a16',
+    accent: '#c9563d',
+    btnInk: '#fff6ef',
+    font: "'Baloo 2', sans-serif",
+    fontClass: 'ov-card--wide',
+    image: responsiveImage('/images/cafe-mitt-i-smeten/hero.webp', 664, imageWidths, cardSizesNewest),
+    width: 664,
+    height: 800,
+    alt: 'Smörgåsar med ägg och sallad hos Café Mitt i smeten'
+  },
+  {
+    name: 'FM Bistro',
+    kind: 'Bistro i Marieberg Galleria',
+    address: 'Varuvägen 12',
+    hours: 'Mån–fre 10–20, lör 10–18, sön 11–18',
+    href: '/v4/fm-bistro/',
+    bg: '#1f4d36',
+    ink: '#f7f3e7',
+    accent: '#e2a25e',
+    btnInk: '#16261d',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/fm-bistro/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1750,
+    alt: 'Kamal Kashania med maträtter bakom disken hos FM Bistro'
+  },
+  {
+    name: 'Restaurang Erbil',
+    kind: 'Kurdisk restaurang',
+    address: 'Drottninggatan 39',
+    hours: 'Mån–fre 11–19.15, lör 13–18.30',
+    href: '/v4/restaurang-erbil/',
+    bg: '#8f1f1a',
+    ink: '#fff5e8',
+    accent: '#e3b04b',
+    btnInk: '#2a1410',
+    font: "'Rokkitt', serif",
+    fontClass: '',
+    image: responsiveImage('/images/restaurang-erbil/fasad.webp', 900, imageWidths, cardSizesNewest),
+    width: 900,
+    height: 696,
+    alt: 'Entrén till Restaurang Erbil på Drottninggatan'
+  },
+  {
+    name: 'LevelUp',
+    kind: 'Spelbutik och retrospel',
+    address: 'Nygatan 19',
+    hours: 'Mån och tors 16.30–20, lör 12–16',
+    href: '/v4/levelup/',
+    bg: '#5b2bd9',
+    ink: '#f4f2ff',
+    accent: '#45e0c8',
+    btnInk: '#17122b',
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: 'ov-card--caps',
+    image: responsiveImage('/images/levelup/hero.webp', 640, imageWidths, cardSizesNewest),
+    width: 640,
+    height: 640,
+    alt: 'Neonskylten LevelUp i butiken'
+  },
+  {
+    name: 'Stallbacken Design',
+    kind: 'Inredningsbutik',
+    address: 'Kungsgatan 1',
+    hours: 'Mån–fre 10–18, lör 10–15',
+    href: '/v4/stallbacken-design/',
+    bg: '#e9def4',
+    ink: '#1d1630',
+    accent: '#5a3d8a',
+    btnInk: '#f8f4fb',
+    font: "'Jost', sans-serif",
+    fontClass: '',
+    image: responsiveImage('/images/stallbacken-design/hero.webp', 384, imageWidths, cardSizesNewest),
+    width: 384,
+    height: 384,
+    alt: 'Fjärilsdekoration i butiken hos Stallbacken Design'
+  },
+  {
+    name: 'Återbruket i Lindbacka',
+    kind: 'Återbruk och vintage',
+    address: 'Lindbacka',
+    hours: 'Lör–sön 11–14, kan variera',
+    href: '/v4/aterbruket-lindbacka/',
+    bg: '#2f5a3a',
+    ink: '#f6f2e2',
+    accent: '#e0b94a',
+    btnInk: '#1b2418',
+    font: "'Bree Serif', serif",
+    fontClass: '',
+    image: responsiveImage('/images/aterbruket-lindbacka/hero.webp', 640, imageWidths, cardSizesNewest),
+    width: 640,
+    height: 640,
+    alt: 'Möbler och lampor i den gamla fabriken hos Återbruket i Lindbacka'
+  },
+  {
+    name: 'ContinYou Design & Vintage',
+    kind: 'Vintage och design',
+    address: 'Lindbacka bruk',
+    hours: 'Helgöppet, se Instagram',
+    href: '/v4/continyou-design-vintage/',
+    bg: '#8a4b5c',
+    ink: '#fbf1ea',
+    accent: '#e9d48f',
+    btnInk: '#241a1c',
+    font: "'Bodoni Moda', serif",
+    fontClass: '',
+    image: responsiveImage('/images/continyou-design-vintage/lindbacka-1.webp', 1200, imageWidths, cardSizesNewest),
+    width: 1200,
+    height: 994,
+    alt: 'Ljus sal med bord och växter på Lindbacka bruk'
+  },
+];
+
 const ticker = [
   'Kafé Karsbjer',
   'Bai Cha',
@@ -304,7 +654,27 @@ const ticker = [
   'Kabuls Hörn',
   'Jennys Bageri',
   'Kavalkad',
-  'Nya Bananamoon'
+  'Nya Bananamoon',
+  'T&T Nails',
+  'GH Nails',
+  'Mia Vu Beauty',
+  'Skönhetsstuga',
+  'Sadaf Brows&beauty',
+  'Amazing',
+  'Klippstugan',
+  'Tarees Barbershop',
+  'Diyar barbershop',
+  'Piercing Örebro',
+  'Terazza',
+  "Wasa källar'n",
+  'Mona Pizzeria',
+  'Café Mitt i smeten',
+  'FM Bistro',
+  'Restaurang Erbil',
+  'LevelUp',
+  'Stallbacken Design',
+  'Återbruket',
+  'ContinYou'
 ];
 ---
 
@@ -1267,12 +1637,12 @@ const ticker = [
         <div class="container ov-hero-grid">
           <div class="ov-reveal">
             <p class="ov-eyebrow">Version 4 · Örebro · December 2026</p>
-            <h1 id="ov-hero-title" class="ov-hero-title">Femton bolag. Femton <span>helt egna</span> sidor.</h1>
+            <h1 id="ov-hero-title" class="ov-hero-title">35 bolag. 35 <span>helt egna</span> sidor.</h1>
             <p class="ov-hero-lead">
               Ung, djärv och byggd för mobilen. Varje sida har sin egen stil, sina färger och sitt tempo.
             </p>
             <div class="ov-hero-actions">
-              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla femton <span aria-hidden="true">↓</span></a>
+              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla 35 <span aria-hidden="true">↓</span></a>
               <a class="ov-btn ov-btn--outline-light" href="#stilen">Så känns v4</a>
             </div>
           </div>
@@ -1313,7 +1683,7 @@ const ticker = [
         <div class="container">
           <div class="ov-head ov-reveal">
             <p class="ov-kicker">Sidorna i v4</p>
-            <h2 id="sidorna-title" class="ov-title">Femton sidor. Noll mallkänsla.</h2>
+            <h2 id="sidorna-title" class="ov-title">35 sidor. Noll mallkänsla.</h2>
             <p class="ov-lead">
               Öppna en sida. Varje bolag har fått sin egen stil, sina egna färgblock och sina egna bilder.
             </p>
@@ -1396,6 +1766,49 @@ const ticker = [
               ))
             }
           </div>
+
+          <div class="ov-head ov-more-head ov-reveal">
+            <p class="ov-kicker">Fler nya i december</p>
+            <h2 class="ov-title">Tjugo nya sidor.</h2>
+            <p class="ov-lead">
+              Fyra nagelstudior, frisörer, barberare, caféer, restauranger, en spelbutik och två butiker i Lindbacka. Varje sida har egna färger, egna bilder och egen text.
+            </p>
+          </div>
+
+          <div class="ov-grid ov-grid--more">
+            {
+              newestPages.map((page, index) => (
+                <article
+                  class={`ov-card ${page.fontClass} ov-reveal`}
+                  style={`--card-bg:${page.bg};--card-ink:${page.ink};--card-accent:${page.accent};--card-btn-ink:${page.btnInk};--card-font:${page.font};--delay:${(index % 2) * 0.08}s`}
+                >
+                  <a class="ov-card-link" href={url(page.href)} aria-label={`Öppna ${page.name}`}>
+                    <div class="ov-card-head">
+                      <p class="ov-card-kind">{page.kind}</p>
+                      <p class="ov-card-hours">{page.hours}</p>
+                    </div>
+                    <div class="ov-card-photo">
+                      <img
+                        {...page.image}
+                        alt={page.alt}
+                        width={page.width}
+                        height={page.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ov-card-body">
+                      <h2 class="ov-card-name">{page.name}</h2>
+                      <p class="ov-card-address">{page.address}</p>
+                      <span class="ov-card-cta">
+                        Öppna sidan <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))
+            }
+          </div>
         </div>
       </section>
 
@@ -1426,7 +1839,7 @@ const ticker = [
             </article>
             <article class="ov-feature ov-feature--3 ov-reveal" style="--delay:0.16s">
               <p class="ov-feature-num">Egna röster</p>
-              <h3>Femton bolag, femton uttryck.</h3>
+              <h3>35 bolag, 35 uttryck.</h3>
               <p>
                 Karsbjer är varmt och bakat. Bai Cha är neon och bubbligt. Varje sida känns som sitt bolag.
               </p>
@@ -1441,7 +1854,7 @@ const ticker = [
         <div class="ov-footer-top">
           <p class="ov-footer-name">Örebro-demos <span>v4</span></p>
           <nav class="ov-footer-links" aria-label="Sidorna i v4">
-            {[...pages, ...morePages].map((page) => <a href={url(page.href)}>{page.name}</a>)}
+            {[...pages, ...morePages, ...newestPages].map((page) => <a href={url(page.href)}>{page.name}</a>)}
           </nav>
         </div>
         <p class="ov-legal">Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>

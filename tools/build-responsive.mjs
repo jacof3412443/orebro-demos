@@ -39,7 +39,7 @@ function walk(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) walk(full);
-    else if (entry.name.endsWith('.webp')) {
+    else if (entry.name.endsWith('.webp') && !/-(?:320|480|640|720|800|960|1200)\.webp$/.test(entry.name)) {
       const rel = path.relative(ROOT, full).split(path.sep).join('/');
       files.push(rel);
     }
