@@ -1,9 +1,10 @@
 // Tar DM-skärmbilder (1080x1350) av demosidorna på GitHub Pages och lägger dem i site/dist/dm-bilder.
+// Örebro (10-25) ligger direkt i dm-bilder/, Göteborg (01-40) i dm-bilder/gbg/.
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const items = [
+const orebro = [
   [10, 'gerdas-blomster', 'Gerdas Blomster', '@gerdasblomster'],
   [11, 'blommeriet', 'BLoMMeRieT', '@blommeriet'],
   [12, 'gladje-design', 'Glädje Design', '@gladje_design'],
@@ -22,32 +23,104 @@ const items = [
   [25, 'essenza-clinic-head-spa', 'Essenza Clinic & Head Spa', '@essenzaclinicheadspa']
 ];
 
+const goteborg = [
+  [1, 'cafe-rosa-mi', 'Café Rosa Mi'],
+  [2, 'brogyllen', 'Brogyllen'],
+  [3, 'bhoga', 'Bhoga'],
+  [4, 'berzelius-bar-matsal', 'Berzelius Bar & Matsal'],
+  [5, 'buenos-aires-steakhouse', 'Buenos Aires Argentine Steakhouse'],
+  [6, 'cong-tai', 'Cong Tai'],
+  [7, 'contrast-public-house', 'Contrast Public House'],
+  [8, 'danilo-restaurang', 'Danilo Restaurang'],
+  [9, 'epoque', 'Epoque'],
+  [10, 'fiskekrogen', 'Fiskekrogen'],
+  [11, 'fontana-di-trevi', 'Fontana Di Trevi'],
+  [12, 'la-terrazza', 'La Terrazza'],
+  [13, 'piazzarella', 'Piazzarella'],
+  [14, 'sjomagasinet', 'Sjömagasinet'],
+  [15, 'smultron-tang', 'Smultron & Tång'],
+  [16, 'vra', 'VRÅ'],
+  [17, 'push', 'PUSH'],
+  [18, 'blondify', 'Blondify'],
+  [19, 'frisormastarn', "Frisörmästar'n"],
+  [20, 'hos-tina', 'Hos Tina'],
+  [21, 'joci-hairstudio', 'JoCi HairStudio'],
+  [22, 'klipphuset', 'Klipphuset'],
+  [23, 'lycka', 'Lycka'],
+  [24, 'made-by-individ', 'Made by Individ'],
+  [25, 'studio-bonbon', 'Studio Bonbon'],
+  [26, 'sultan-barbershop', 'Sultan Barbershop'],
+  [27, 'studio-kruna', 'Studio Kruna'],
+  [28, 'albrekts-guld', 'Albrekts Guld'],
+  [29, 'claessons-tratjara', 'Claessons Trätjära'],
+  [30, 'floras', "Flora's i Göteborg"],
+  [31, 'farg-tapetspecialisten', 'Färg & Tapetspecialisten'],
+  [32, 'goteborgs-zoologiska', 'Göteborgs Zoologiska'],
+  [33, 'holmens-marknad', 'Holmens Marknad'],
+  [34, 'joakims-mynt-guld', 'Joakims Mynt & Guld'],
+  [35, 'la-fleuriste', 'La Fleuriste'],
+  [36, 'runerstrand', 'Runerstrand'],
+  [37, 'solglantan', 'Solgläntan'],
+  [38, 'thorensinterior', 'Thorensinterior'],
+  [39, 'remanns', 'Remanns Högtidkläder'],
+  [40, 'tinna', 'Tinna']
+];
+
+const pad = (n) => String(n).padStart(2, '0');
 const outDir = path.resolve('dist/dm-bilder');
+const gbgDir = path.join(outDir, 'gbg');
 fs.mkdirSync(outDir, { recursive: true });
+fs.mkdirSync(gbgDir, { recursive: true });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 const page = await ctx.newPage();
 
-for (const [n, slug] of items) {
+async function shoot(slug, file) {
   const url = `https://jacof3412443.github.io/orebro-demos/v4/${slug}/`;
   await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
   await page.evaluate(() => document.fonts.ready);
   await page.addStyleTag({ content: '::-webkit-scrollbar{display:none!important} html{scrollbar-width:none!important}' });
   await page.waitForTimeout(900);
-  const file = path.join(outDir, `${n}-${slug}.jpg`);
   await page.screenshot({ path: file, type: 'jpeg', quality: 82 });
   console.log('Skärmbild:', file);
 }
+
+for (const [n, slug] of orebro) {
+  await shoot(slug, path.join(outDir, `${n}-${slug}.jpg`));
+}
+for (const [n, slug] of goteborg) {
+  await shoot(slug, path.join(gbgDir, `${pad(n)}-${slug}.jpg`));
+}
 await browser.close();
 
-const rows = items
-  .map(
-    ([n, slug, name, ig]) =>
-      `<li><div class="t"><b>${n}. ${name}</b><span>${ig}</span></div><a href="${n}-${slug}.jpg" download="${n}-${slug}.jpg"><img src="${n}-${slug}.jpg" alt="${name}" loading="lazy"></a><a class="dl" href="${n}-${slug}.jpg" download="${n}-${slug}.jpg">Ladda ner ${n}-${slug}.jpg</a></li>`
-  )
-  .join('\n');
+function section(id, title, intro, items, prefix, cssClass) {
+  const rows = items
+    .map(([n, slug, name, extra]) => {
+      const label = `${prefix}${cssClass === 'gbg' ? pad(n) : n}-${slug}.jpg`;
+      return `<li><div class="t"><b>${n}. ${name}</b>${extra ? `<span>${extra}</span>` : ''}</div><a href="${label}" download="${label}"><img src="${label}" alt="${name}" loading="lazy"></a><a class="dl" href="${label}" download="${label}">Ladda ner ${label}</a></li>`;
+    })
+    .join('\n');
+  return `<section id="${id}"><h2>${title}</h2><p class="intro">${intro}</p><ul>${rows}</ul></section>`;
+}
 
-const html = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Com4t DM-bilder 10-25</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f1e8;color:#1b1b1b}header{padding:20px;background:#1b1b1b;color:#fff}header p{margin:6px 0 0;font-size:14px;opacity:.8}ul{list-style:none;padding:16px;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}li{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px}.t{display:flex;flex-direction:column;margin-bottom:8px}.t span{font-size:13px;color:#666}img{width:100%;height:auto;display:block;border-radius:6px}.dl{display:block;margin-top:8px;font-size:14px}</style></head><body><header><h1>Com4t, DM-bilder 10-25</h1><p>Skärmbilder 1080×1350 av demosidorna. Tryck på en bild eller länken för att ladda ner och bifoga i DM.</p></header><ul>${rows}</ul></body></html>`;
+const orebroHtml = section(
+  'orebro',
+  'Örebro, 10–25',
+  'Skärmbilder 1080×1350 av demosidorna. Tryck på en bild eller länken för att ladda ner och bifoga i DM.',
+  orebro,
+  '',
+  'orebro'
+);
+const gbgHtml = section(
+  'goteborg',
+  'Göteborg, 1–40',
+  'Skärmbilder 1080×1350 av demosidorna. Tryck på en bild eller länken för att ladda ner och bifoga i DM.',
+  goteborg,
+  'gbg/',
+  'gbg'
+);
+
+const html = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Com4t DM-bilder</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f1e8;color:#1b1b1b}header{padding:20px;background:#1b1b1b;color:#fff}header p{margin:6px 0 0;font-size:14px;opacity:.8}header a{color:#ffd489;font-weight:600}section{padding:0 0 8px}h2{margin:24px 16px 4px;font-size:22px}.intro{margin:0 16px 4px;font-size:14px;color:#555}ul{list-style:none;padding:16px;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}li{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px}.t{display:flex;flex-direction:column;margin-bottom:8px}.t span{font-size:13px;color:#666}img{width:100%;height:auto;display:block;border-radius:6px}.dl{display:block;margin-top:8px;font-size:14px}</style></head><body><header><h1>Com4t, DM-bilder</h1><p>Skärmbilder per bolag. <a href="#orebro">Örebro (10–25)</a> · <a href="#goteborg">Göteborg (1–40)</a></p></header>${orebroHtml}${gbgHtml}</body></html>`;
 fs.writeFileSync(path.join(outDir, 'index.html'), html);
 console.log('Klar:', outDir);
