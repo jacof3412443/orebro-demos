@@ -38,7 +38,7 @@ jobs:
         run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - name: Ta skärmbilder
         working-directory: site
-        run: node ../tools/dm-bilder.mjs
+        run: cp ../tools/dm-bilder.mjs ./dm-bilder.tmp.mjs && node ./dm-bilder.tmp.mjs && rm ./dm-bilder.tmp.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site/dist
