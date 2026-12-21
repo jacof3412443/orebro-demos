@@ -1,0 +1,28 @@
+name: Importera källkod
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    if: "!contains(github.event.head_commit.message || '', 'importera Astro-källkod v4 GBG')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ladda ner arkiv
+        run: |
+          curl -fsSL -o /tmp/src.tar.gz "https://pomf2.lain.la/f/r07georg.tar.gz"
+          echo "ce68f702f9965e7408ef89e6a68f81714e2a049542f84b6488d938752dbe2faf  /tmp/src.tar.gz" | sha256sum -c -
+      - name: Packa upp
+        run: tar -xzf /tmp/src.tar.gz
+      - name: Committa
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898216+github-actions[bot]@users.noreply.github.com"
+          git add -A site tools
+          git commit -m "chore: importera Astro-källkod v4 GBG"
+          git push
