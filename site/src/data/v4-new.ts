@@ -3,6 +3,7 @@ import { sitesA } from './v4-new-a';
 import { sitesB } from './v4-new-b';
 import { sitesC } from './v4-new-c';
 import { sitesD } from './v4-new-d';
+import { gbgSites } from './gbg-new';
 
 export type Img = {
   name: string;
@@ -133,7 +134,7 @@ export type Site = {
   deco: string;
 };
 
-export const allSites: Site[] = [...sitesA, ...sitesB, ...sitesC, ...sitesD];
+export const allSites: Site[] = [...sitesA, ...sitesB, ...sitesC, ...sitesD, ...gbgSites];
 
 export const getSite = (slug: string): Site => {
   const found = allSites.find((x) => x.slug === slug);

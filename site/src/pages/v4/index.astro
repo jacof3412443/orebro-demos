@@ -3,9 +3,9 @@ import { url, absoluteUrl } from '../../utils/url';
 import { responsiveImage } from '../../utils/images';
 
 const canonical = absoluteUrl('/v4/');
-const title = 'Örebro-demos v4 – 60 lokala sidor med egna stilar';
+const title = 'Örebro-demos v4 – 100 lokala sidor med egna stilar';
 const description =
-  '60 demosidor i v4 för lokala bolag i Örebro med omnejd: kaféer, restauranger, frisörer, barberare, nagelstudior, hudvård och vintage. Ung, djärv och byggd för mobilen.';
+  '100 demosidor i v4 för lokala bolag i Örebro och Göteborg: kaféer, restauranger, frisörer, barberare, nagelstudior, hudvård och butiker. Ung, djärv och byggd för mobilen.';
 const ogImage = absoluteUrl('/og/oversikt.jpg');
 
 const fontCss = `
@@ -1067,6 +1067,689 @@ const newestPages2 = [
   },
 ];
 
+const gbgPages = [
+  {
+    name: "Café Rosa Mi",
+    kind: "Café och lunch",
+    address: "Nansensgatan 2",
+    hours: "Mån–tors 06–14, lör 08–14",
+    href: "/v4/cafe-rosa-mi/",
+    bg: "#8a2547",
+    ink: "#fff7f0",
+    accent: "#ffd166",
+    btnInk: "#8a2547",
+    font: "'Bree Serif', serif",
+    fontClass: "",
+    image: responsiveImage('/images/cafe-rosa-mi/hero.webp', 1024, imageWidths, cardSizesNewest),
+    width: 1024,
+    height: 1536,
+    alt: "Fasaden till Café Rosa Mi med skylt över entrén och trappa upp till dörren"
+  },
+  {
+    name: "Brogyllen",
+    kind: "Bageri och konditori",
+    address: "Västra Hamngatan 2",
+    hours: "Mån–fre 07–19, lör–sön 08–18",
+    href: "/v4/brogyllen/",
+    bg: "#3e2a1c",
+    ink: "#fdf4e3",
+    accent: "#e9bd6f",
+    btnInk: "#3e2a1c",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/brogyllen/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 543,
+    alt: "Färgglada tårtor och bakelser från Brogyllen uppställda på rad"
+  },
+  {
+    name: "Bhoga",
+    kind: "Nordisk restaurang",
+    address: "Norra Hamngatan 10",
+    hours: "Tis–lör 17–23",
+    href: "/v4/bhoga/",
+    bg: "#243128",
+    ink: "#f6f0e2",
+    accent: "#d9b36a",
+    btnInk: "#243128",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/bhoga/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 934,
+    alt: "Rätter serverade på mörk tallrik hos Bhoga"
+  },
+  {
+    name: "Berzelius Bar & Matsal",
+    kind: "Brasserie och bar",
+    address: "Södra Vägen 20",
+    hours: "Mån–tis 11:30–sent, fre–lör till 00",
+    href: "/v4/berzelius-bar-matsal/",
+    bg: "#22332b",
+    ink: "#f7f1e4",
+    accent: "#e3b45f",
+    btnInk: "#22332b",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/berzelius-bar-matsal/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1867,
+    alt: "Serverad rätt på tallrik hos Berzelius Bar & Matsal"
+  },
+  {
+    name: "Buenos Aires Argentine Steakhouse",
+    kind: "Argentinsk steakhouse",
+    address: "Berzeliigatan 19",
+    hours: "Tis–tors 11:30–22, fre–lör till 23",
+    href: "/v4/buenos-aires-steakhouse/",
+    bg: "#1d1410",
+    ink: "#fbf1e0",
+    accent: "#e6893a",
+    btnInk: "#1d1410",
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/buenos-aires-steakhouse/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 588,
+    alt: "Grillat kött med potatis och grönsaker på tallrik hos Buenos Aires"
+  },
+  {
+    name: "Cong Tai",
+    kind: "Vietnamesisk restaurang",
+    address: "Vasagatan 11",
+    hours: "Ons–tors 11–21, fre–lör till 23",
+    href: "/v4/cong-tai/",
+    bg: "#5b1f52",
+    ink: "#fdf5ea",
+    accent: "#f4c95d",
+    btnInk: "#5b1f52",
+    font: "'Baloo 2', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/cong-tai/hero.webp', 974, imageWidths, cardSizesNewest),
+    width: 974,
+    height: 1024,
+    alt: "Bord med flera vietnamesiska rätter och dryck hos Cong Tai"
+  },
+  {
+    name: "Contrast Public House",
+    kind: "Restaurang och cocktailbar",
+    address: "Tredje Långgatan 16",
+    hours: "Tis–tors 15–01, fre–lör 13–02:30",
+    href: "/v4/contrast-public-house/",
+    bg: "#2a1f1c",
+    ink: "#f7efe2",
+    accent: "#e3a34d",
+    btnInk: "#2a1f1c",
+    font: "'Cabin', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/contrast-public-house/hero.webp', 1010, imageWidths, cardSizesNewest),
+    width: 1010,
+    height: 544,
+    alt: "Serverad rätt med grönsaker på ljus tallrik hos Contrast Public House"
+  },
+  {
+    name: "Danilo Restaurang",
+    kind: "Restaurang och bar",
+    address: "Skånegatan 16B",
+    hours: "Mån–tors 16–21, fre–lör till 23",
+    href: "/v4/danilo-restaurang/",
+    bg: "#26332c",
+    ink: "#fbf2e2",
+    accent: "#e8b45a",
+    btnInk: "#26332c",
+    font: "'Asap', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/danilo-restaurang/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 933,
+    alt: "Matsal med dukade bord och stolar hos Danilo Restaurang"
+  },
+  {
+    name: "Epoque",
+    kind: "Restaurang och vinbar",
+    address: "Södra Vägen 8",
+    hours: "Tis–tors 17–22:30, fre–lör till 23:30",
+    href: "/v4/epoque/",
+    bg: "#1f2a25",
+    ink: "#faf4e6",
+    accent: "#e0b467",
+    btnInk: "#1f2a25",
+    font: "'Jost', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/epoque/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 933,
+    alt: "Matsal med vinvägg och dukade bord hos Epoque"
+  },
+  {
+    name: "Fiskekrogen",
+    kind: "Fisk och skaldjur",
+    address: "Lilla torget 1",
+    hours: "Mån–fre 11:30–23:30, lör–sön från 13–14",
+    href: "/v4/fiskekrogen/",
+    bg: "#132a35",
+    ink: "#f8f1e3",
+    accent: "#e2bd80",
+    btnInk: "#132a35",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/fiskekrogen/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 966,
+    alt: "Fiskrätt med grönsaker och sås på tallrik hos Fiskekrogen"
+  },
+  {
+    name: "Fontana Di Trevi",
+    kind: "Italiensk restaurang",
+    address: "Kungsgatan 6B",
+    hours: "Tis–tors 17–22, fre från 15, lör från 14",
+    href: "/v4/fontana-di-trevi/",
+    bg: "#6e1b20",
+    ink: "#fdf4e4",
+    accent: "#f0c36a",
+    btnInk: "#6e1b20",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/fontana-di-trevi/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 933,
+    alt: "Matsal med dukade bord och fönster mot gatan hos Fontana Di Trevi"
+  },
+  {
+    name: "La Terrazza",
+    kind: "Italiensk restaurang",
+    address: "Sten Sturegatan 19",
+    hours: "Tis–fre 16:30–00, lör 12–00",
+    href: "/v4/la-terrazza/",
+    bg: "#8f3426",
+    ink: "#fdf6e8",
+    accent: "#f2c66d",
+    btnInk: "#8f3426",
+    font: "'Bree Serif', serif",
+    fontClass: "",
+    image: responsiveImage('/images/la-terrazza/hero.webp', 1000, imageWidths, cardSizesNewest),
+    width: 1000,
+    height: 563,
+    alt: "Matsal med dukade bord hos La Terrazza"
+  },
+  {
+    name: "Piazzarella",
+    kind: "Pizzeria",
+    address: "Lindholmshamnen 30",
+    hours: "Mån–tors 10:30–20:30, fre–lör 11–21, sön 12–20:30",
+    href: "/v4/piazzarella/",
+    bg: "#1d4e89",
+    ink: "#fdf7ea",
+    accent: "#f7c948",
+    btnInk: "#1d4e89",
+    font: "'Baloo 2', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/piazzarella/hero.webp', 800, imageWidths, cardSizesNewest),
+    width: 800,
+    height: 618,
+    alt: "Pizza med ruccola och ost på tallrik hos Piazzarella"
+  },
+  {
+    name: "Sjömagasinet",
+    kind: "Fisk och skaldjur",
+    address: "Adolf Edelsvärds gata 5",
+    hours: "Mån–fre 11:30–23, lör–sön 13–23",
+    href: "/v4/sjomagasinet/",
+    bg: "#0f2a3a",
+    ink: "#fbf3e2",
+    accent: "#e8c37a",
+    btnInk: "#0f2a3a",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/sjomagasinet/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1400,
+    alt: "Skaldjurstallrik med languster och räkor hos Sjömagasinet"
+  },
+  {
+    name: "Smultron & Tång",
+    kind: "Pub och restaurang i Grundsund",
+    address: "Västra Kajen 11",
+    hours: "Stängt för säsongen 2026",
+    href: "/v4/smultron-tang/",
+    bg: "#1f5d73",
+    ink: "#fbf7ea",
+    accent: "#f3cf7a",
+    btnInk: "#1f5d73",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/smultron-tang/hero.webp', 962, imageWidths, cardSizesNewest),
+    width: 962,
+    height: 697,
+    alt: "Matsal med träbord och ljusa gardiner hos Smultron & Tång"
+  },
+  {
+    name: "VRÅ",
+    kind: "Nordisk-japansk restaurang",
+    address: "Drottningtorget 10",
+    hours: "Tis–lör 17–22",
+    href: "/v4/vra/",
+    bg: "#161d26",
+    ink: "#f6f1e7",
+    accent: "#e0b36f",
+    btnInk: "#161d26",
+    font: "'Jost', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/vra/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 933,
+    alt: "Matsal med hyllor och dukade bord hos VRÅ"
+  },
+  {
+    name: "PUSH",
+    kind: "Nattklubb",
+    address: "Kungsportsavenyen 11",
+    hours: "Fre 22–03, lör 22–04",
+    href: "/v4/push/",
+    bg: "#0b0b0b",
+    ink: "#f5f5f0",
+    accent: "#c6ff4a",
+    btnInk: "#0b0b0b",
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/push/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 788,
+    alt: "PUSH Göteborg i vit text på svart bakgrund från klubbens webbplats"
+  },
+  {
+    name: "Blondify",
+    kind: "Frisör och blondspecialist",
+    address: "Götabergsgatan 20A",
+    hours: "Mån–fre 10–18, lör 10–16",
+    href: "/v4/blondify/",
+    bg: "#2b2024",
+    ink: "#fbf3ef",
+    accent: "#f0c2a2",
+    btnInk: "#2b2024",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/blondify/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1867,
+    alt: "Kvinna med ljust blond hår framifrån hos Blondify"
+  },
+  {
+    name: "Frisörmästar'n",
+    kind: "Frisörsalong",
+    address: "Karl Johansgatan 15",
+    hours: "Mån–fre 09:30–18, lör 09:30–15",
+    href: "/v4/frisormastarn/",
+    bg: "#17324f",
+    ink: "#f8f3e7",
+    accent: "#e8c27a",
+    btnInk: "#17324f",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/frisormastarn/hero.webp', 600, imageWidths, cardSizesNewest),
+    width: 600,
+    height: 600,
+    alt: "Kund med ljust hår porträtterad hos Frisörmästar'n"
+  },
+  {
+    name: "Hos Tina",
+    kind: "Frisör i Tuve",
+    address: "Arvesgärde 7-8",
+    hours: "Mån–tors 9–18, fre 9–15, lör 9–14",
+    href: "/v4/hos-tina/",
+    bg: "#2a211b",
+    ink: "#fbf4e8",
+    accent: "#f0c46a",
+    btnInk: "#2a211b",
+    font: "'Bree Serif', serif",
+    fontClass: "",
+    image: responsiveImage('/images/hos-tina/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 933,
+    alt: "Kvinna med vågigt hår i sidoprofil hos Hos Tina"
+  },
+  {
+    name: "JoCi HairStudio",
+    kind: "Frisör på Eriksberg",
+    address: "Monsungatan 52",
+    hours: "Mån–fre 10–18",
+    href: "/v4/joci-hairstudio/",
+    bg: "#1f3a3d",
+    ink: "#f7f2e8",
+    accent: "#e8b47a",
+    btnInk: "#1f3a3d",
+    font: "'Jost', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/joci-hairstudio/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 506,
+    alt: "Ljus salong med speglar och frisörstolar hos JoCi HairStudio"
+  },
+  {
+    name: "Klipphuset",
+    kind: "Frisör på Hisingen",
+    address: "Hallegatan 13",
+    hours: "Mån–fre 10–18",
+    href: "/v4/klipphuset/",
+    bg: "#5a2a22",
+    ink: "#fbf3e4",
+    accent: "#f0c36a",
+    btnInk: "#5a2a22",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/klipphuset/hero.webp', 550, imageWidths, cardSizesNewest),
+    width: 550,
+    height: 339,
+    alt: "Klipphusets skyltfönster mot gatan med skylten Herr och Dam"
+  },
+  {
+    name: "Lycka",
+    kind: "Frisör och butik",
+    address: "Odinsgatan 28",
+    hours: "Mån–fre 09–18",
+    href: "/v4/lycka/",
+    bg: "#5c2a3d",
+    ink: "#fff5ee",
+    accent: "#f6c56f",
+    btnInk: "#5c2a3d",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/lycka/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 773,
+    alt: "Blont hår formas med stylingredskap hos Lycka"
+  },
+  {
+    name: "Made by Individ",
+    kind: "Frisör på Linnégatan",
+    address: "Linnégatan 31",
+    hours: "Mån–fre 10–18, lör 10–14",
+    href: "/v4/made-by-individ/",
+    bg: "#2b2523",
+    ink: "#fbf5ee",
+    accent: "#e2b48a",
+    btnInk: "#2b2523",
+    font: "'Bree Serif', serif",
+    fontClass: "",
+    image: responsiveImage('/images/made-by-individ/hero.webp', 768, imageWidths, cardSizesNewest),
+    width: 768,
+    height: 769,
+    alt: "Långt hår med ljust brunt och blont balayage bakifrån i salongen"
+  },
+  {
+    name: "Studio Bonbon",
+    kind: "Frisör i Linné",
+    address: "Linnégatan 5",
+    hours: "Mån–fre från 07, lör 09–14",
+    href: "/v4/studio-bonbon/",
+    bg: "#171314",
+    ink: "#f8f1e7",
+    accent: "#f0a8b8",
+    btnInk: "#171314",
+    font: "'Baloo 2', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/studio-bonbon/hero.webp', 1152, imageWidths, cardSizesNewest),
+    width: 1152,
+    height: 1536,
+    alt: "Kvinna med rött och rosa hår porträtterad i salongen hos Studio Bonbon"
+  },
+  {
+    name: "Sultan Barbershop",
+    kind: "Barberare och herrfrisör",
+    address: "Drottninggatan 71",
+    hours: "Tis–fre 09–18, lör–sön till 18",
+    href: "/v4/sultan-barbershop/",
+    bg: "#1b1410",
+    ink: "#f7efe0",
+    accent: "#d9a441",
+    btnInk: "#1b1410",
+    font: "'Big Shoulders Display', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/sultan-barbershop/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1512,
+    alt: "Kund med nyklippt fade bakifrån i barberarstolen hos Sultan Barbershop"
+  },
+  {
+    name: "Studio Kruna",
+    kind: "Frisör och barberare",
+    address: "Vasaplatsen 8",
+    hours: "Mån–fre 10–18, lör 10–16",
+    href: "/v4/studio-kruna/",
+    bg: "#2a2320",
+    ink: "#f8f0e2",
+    accent: "#e6c48f",
+    btnInk: "#2a2320",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/studio-kruna/hero.webp', 968, imageWidths, cardSizesNewest),
+    width: 968,
+    height: 1290,
+    alt: "Långt, vågigt blont hår bakifrån hos Studio Kruna"
+  },
+  {
+    name: "Albrekts Guld",
+    kind: "Guldsmed och smycken",
+    address: "Kungsgatan 44",
+    hours: "Mån–fre 10–19, lör 10–17, sön 12–16",
+    href: "/v4/albrekts-guld/",
+    bg: "#5a1220",
+    ink: "#fdf4e3",
+    accent: "#f1c56d",
+    btnInk: "#5a1220",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/albrekts-guld/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 733,
+    alt: "Förlovningsringar och diamanter i vitt och gult guld på ljus bakgrund"
+  },
+  {
+    name: "Claessons Trätjära",
+    kind: "Trätjära och linolja",
+    address: "Stenkolsgatan 5",
+    hours: "Mån–fre 08–17",
+    href: "/v4/claessons-tratjara/",
+    bg: "#2b1a12",
+    ink: "#f7ead6",
+    accent: "#f0b35c",
+    btnInk: "#2b1a12",
+    font: "'Cabin', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/claessons-tratjara/hero.webp', 1024, imageWidths, cardSizesNewest),
+    width: 1024,
+    height: 1024,
+    alt: "Tjärad trävägg med tjärdrev och pensel från Claessons Trätjära"
+  },
+  {
+    name: "Flora's i Göteborg",
+    kind: "Blomsterbutik i Högsbotorp",
+    address: "Guldmyntsgatan 42",
+    hours: "Tis–fre 10–18, lör 10–15, sön 11–15",
+    href: "/v4/floras/",
+    bg: "#2e3b2b",
+    ink: "#fbf6ef",
+    accent: "#f3a9bd",
+    btnInk: "#2e3b2b",
+    font: "'Bree Serif', serif",
+    fontClass: "",
+    image: responsiveImage('/images/floras/hero.webp', 1284, imageWidths, cardSizesNewest),
+    width: 1284,
+    height: 1971,
+    alt: "Bukett med lila anemone och tulpaner från Flora's i Göteborg"
+  },
+  {
+    name: "Färg & Tapetspecialisten",
+    kind: "Färg- och tapetbutik",
+    address: "Backavägen 1",
+    hours: "Mån–fre 07–18, lör 10–16, sön 11–15",
+    href: "/v4/farg-tapetspecialisten/",
+    bg: "#173b57",
+    ink: "#fbf6ec",
+    accent: "#f2b544",
+    btnInk: "#173b57",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/farg-tapetspecialisten/hero.webp', 800, imageWidths, cardSizesNewest),
+    width: 800,
+    height: 475,
+    alt: "Hyllor med färgburkar i butiken hos Färg & Tapetspecialisten"
+  },
+  {
+    name: "Göteborgs Zoologiska",
+    kind: "Zoobutik och reptilrum",
+    address: "Kaggeledstorget 2",
+    hours: "Mån–fre 11–18, lör–sön 11–15",
+    href: "/v4/goteborgs-zoologiska/",
+    bg: "#1b3a24",
+    ink: "#f8f6ea",
+    accent: "#a7d857",
+    btnInk: "#1b3a24",
+    font: "'Baloo 2', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/goteborgs-zoologiska/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1106,
+    alt: "Rödögd trädgroda på en gren i terrarium"
+  },
+  {
+    name: "Holmens Marknad",
+    kind: "Vintage och second hand",
+    address: "Ryttmästaregatan 3",
+    hours: "Vardagar 11–18, helgdagar 11–16",
+    href: "/v4/holmens-marknad/",
+    bg: "#14294f",
+    ink: "#fdf8e8",
+    accent: "#ffd23f",
+    btnInk: "#14294f",
+    font: "'Rokkitt', serif",
+    fontClass: "",
+    image: responsiveImage('/images/holmens-marknad/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 948,
+    alt: "Kund som tittar på plagg i en rosa klänning hos Holmens Marknad"
+  },
+  {
+    name: "Joakims Mynt & Guld",
+    kind: "Guld, silver och mynt",
+    address: "Linnégatan 52",
+    hours: "Mån–fre 11–17, lör 11–15",
+    href: "/v4/joakims-mynt-guld/",
+    bg: "#0f2f38",
+    ink: "#fbf3e1",
+    accent: "#e8bd6a",
+    btnInk: "#0f2f38",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/joakims-mynt-guld/hero.webp', 900, imageWidths, cardSizesNewest),
+    width: 900,
+    height: 968,
+    alt: "Man som granskar ett mynt med lupp hos Joakims Mynt & Guld"
+  },
+  {
+    name: "La Fleuriste",
+    kind: "Blomsterbutik",
+    address: "Aschebergsgatan 17",
+    hours: "Mån–fre 10–18, lör 10–17, sön 12–16",
+    href: "/v4/la-fleuriste/",
+    bg: "#243d31",
+    ink: "#fbf5ea",
+    accent: "#f0c9a8",
+    btnInk: "#243d31",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/la-fleuriste/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1050,
+    alt: "Färgstark bukett med rosor och blommor hos La Fleuriste"
+  },
+  {
+    name: "Runerstrand",
+    kind: "Nätbutik med designeraccessoarer",
+    address: "Vestagatan 9",
+    hours: "Nätbutik, kundservice mån–fre 09–21",
+    href: "/v4/runerstrand/",
+    bg: "#161616",
+    ink: "#f8f3ea",
+    accent: "#d6b37a",
+    btnInk: "#161616",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/runerstrand/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 1231,
+    alt: "Kvinna i blå kostym med designerväska"
+  },
+  {
+    name: "Solgläntan",
+    kind: "Inredningsbutik",
+    address: "Skårsgatan 48",
+    hours: "Tis–tors 11–18, fre 11–17, lör 11–14",
+    href: "/v4/solglantan/",
+    bg: "#7a5a42",
+    ink: "#fbf4e8",
+    accent: "#f2d9a8",
+    btnInk: "#7a5a42",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/solglantan/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 933,
+    alt: "Ljust matrum med vit duk, kristallkrona och stolar hos Solgläntan"
+  },
+  {
+    name: "Thorensinterior",
+    kind: "Gardiner och solskydd",
+    address: "Södra Långvägen 23",
+    hours: "Efter bokning",
+    href: "/v4/thorensinterior/",
+    bg: "#3f4c45",
+    ink: "#f8f4eb",
+    accent: "#e2cfa6",
+    btnInk: "#3f4c45",
+    font: "'Jost', sans-serif",
+    fontClass: "",
+    image: responsiveImage('/images/thorensinterior/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 935,
+    alt: "Vardagsrum med långa spetsgardiner och utsikt över vattnet"
+  },
+  {
+    name: "Remanns Högtidkläder",
+    kind: "Högtidskläder och skrädderi",
+    address: "Linnégatan 2–4",
+    hours: "Mån–fre 10–18, lör 11–15",
+    href: "/v4/remanns/",
+    bg: "#1c241f",
+    ink: "#f9f4e9",
+    accent: "#d8c08a",
+    btnInk: "#1c241f",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/remanns/hero.webp', 1400, imageWidths, cardSizesNewest),
+    width: 1400,
+    height: 987,
+    alt: "Brud i vit spetsklänning bredvid en häst vid havet"
+  },
+  {
+    name: "Tinna",
+    kind: "Inredning och presenter",
+    address: "Kungsgatan 56",
+    hours: "Mån–fre 10–18, lör 10–17, sön 11–16",
+    href: "/v4/tinna/",
+    bg: "#223c38",
+    ink: "#faf5e8",
+    accent: "#e9c96a",
+    btnInk: "#223c38",
+    font: "'Bodoni Moda', serif",
+    fontClass: "",
+    image: responsiveImage('/images/tinna/hero.webp', 960, imageWidths, cardSizesNewest),
+    width: 960,
+    height: 960,
+    alt: "Butiksinteriör med mönstrade tapeter och brickbord hos Tinna"
+  }
+];
+
 const ticker = [
   'Kafé Karsbjer',
   'Bai Cha',
@@ -2089,13 +2772,13 @@ const ticker = [
         <span class="ov-blob ov-blob--2" aria-hidden="true"></span>
         <div class="container ov-hero-grid">
           <div class="ov-reveal">
-            <p class="ov-eyebrow">Version 4 · Örebro · December 2026</p>
-            <h1 id="ov-hero-title" class="ov-hero-title">60 bolag. 60 <span>helt egna</span> sidor.</h1>
+            <p class="ov-eyebrow">Version 4 · Örebro och Göteborg · December 2026</p>
+            <h1 id="ov-hero-title" class="ov-hero-title">100 bolag. 100 <span>helt egna</span> sidor.</h1>
             <p class="ov-hero-lead">
               Ung, djärv och byggd för mobilen. Varje sida har sin egen stil, sina färger och sitt tempo.
             </p>
             <div class="ov-hero-actions">
-              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla 60 <span aria-hidden="true">↓</span></a>
+              <a class="ov-btn ov-btn--lime" href="#sidorna">Se alla 100 <span aria-hidden="true">↓</span></a>
               <a class="ov-btn ov-btn--outline-light" href="#stilen">Så känns v4</a>
             </div>
           </div>
@@ -2136,7 +2819,7 @@ const ticker = [
         <div class="container">
           <div class="ov-head ov-reveal">
             <p class="ov-kicker">Sidorna i v4</p>
-            <h2 id="sidorna-title" class="ov-title">60 sidor. Noll mallkänsla.</h2>
+            <h2 id="sidorna-title" class="ov-title">100 sidor. Noll mallkänsla.</h2>
             <p class="ov-lead">
               Öppna en sida. Varje bolag har fått sin egen stil, sina egna färgblock och sina egna bilder.
             </p>
@@ -2267,13 +2950,55 @@ const ticker = [
             <p class="ov-kicker">Fler nya i december</p>
             <h2 class="ov-title">Tjugofem nya sidor.</h2>
             <p class="ov-lead">
-              Caféer, pizzerior, barbershoppar, nagelstudior, hudvård, blomsterbutiker och småbutiker. Tillsammans med de tidigare sidorna blir det 60 sidor i v4.
+              Caféer, pizzerior, barbershoppar, nagelstudior, hudvård, blomsterbutiker och småbutiker. Tillsammans med de tidigare sidorna blir det 60 sidor i v4, och med Göteborgs-batchen 100.
             </p>
           </div>
 
           <div class="ov-grid ov-grid--more">
             {
               newestPages2.map((page, index) => (
+                <article
+                  class={`ov-card ${page.fontClass} ov-reveal`}
+                  style={`--card-bg:${page.bg};--card-ink:${page.ink};--card-accent:${page.accent};--card-btn-ink:${page.btnInk};--card-font:${page.font};--delay:${(index % 2) * 0.08}s`}
+                >
+                  <a class="ov-card-link" href={url(page.href)} aria-label={`Öppna ${page.name}`}>
+                    <div class="ov-card-head">
+                      <p class="ov-card-kind">{page.kind}</p>
+                      <p class="ov-card-hours">{page.hours}</p>
+                    </div>
+                    <div class="ov-card-photo">
+                      <img
+                        {...page.image}
+                        alt={page.alt}
+                        width={page.width}
+                        height={page.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="ov-card-body">
+                      <h2 class="ov-card-name">{page.name}</h2>
+                      <p class="ov-card-address">{page.address}</p>
+                      <span class="ov-card-cta">
+                        Öppna sidan <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
+                  </a>
+                </article>
+              ))
+            }
+          </div>
+          <div class="ov-head ov-more-head ov-reveal">
+            <p class="ov-kicker">Nya i december · Göteborg</p>
+            <h2 class="ov-title">Fyrtio nya sidor i Göteborg.</h2>
+            <p class="ov-lead">
+              Femton restauranger, tretton småbutiker, tio frisörer, ett café och ett bageri. Varje sida har egna färger, egna bilder och egen text.
+            </p>
+          </div>
+
+          <div class="ov-grid ov-grid--more">
+            {
+              gbgPages.map((page, index) => (
                 <article
                   class={`ov-card ${page.fontClass} ov-reveal`}
                   style={`--card-bg:${page.bg};--card-ink:${page.ink};--card-accent:${page.accent};--card-btn-ink:${page.btnInk};--card-font:${page.font};--delay:${(index % 2) * 0.08}s`}
@@ -2335,7 +3060,7 @@ const ticker = [
             </article>
             <article class="ov-feature ov-feature--3 ov-reveal" style="--delay:0.16s">
               <p class="ov-feature-num">Egna röster</p>
-              <h3>60 bolag, 60 uttryck.</h3>
+              <h3>100 bolag, 100 uttryck.</h3>
               <p>
                 Karsbjer är varmt och bakat. Bai Cha är neon och bubbligt. Varje sida känns som sitt bolag.
               </p>
@@ -2350,7 +3075,7 @@ const ticker = [
         <div class="ov-footer-top">
           <p class="ov-footer-name">Örebro-demos <span>v4</span></p>
           <nav class="ov-footer-links" aria-label="Sidorna i v4">
-            {[...pages, ...morePages, ...newestPages, ...newestPages2].map((page) => <a href={url(page.href)}>{page.name}</a>)}
+            {[...pages, ...morePages, ...newestPages, ...newestPages2, ...gbgPages].map((page) => <a href={url(page.href)}>{page.name}</a>)}
           </nav>
         </div>
         <p class="ov-legal">Demoversion. Uppgifterna är hämtade från publika källor, december 2026.</p>
