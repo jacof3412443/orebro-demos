@@ -30,12 +30,12 @@ jobs:
       - name: Installera beroenden
         working-directory: site
         run: npm ci
-      - name: Bygg sajten
-        working-directory: site
-        run: npm run build
       - name: Installera Playwright
         working-directory: site
         run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Bygg sajten
+        working-directory: site
+        run: npm run build
       - name: Ta skärmbilder
         working-directory: site
         run: cp ../tools/dm-bilder.mjs ./dm-bilder.tmp.mjs && node ./dm-bilder.tmp.mjs && rm ./dm-bilder.tmp.mjs

@@ -28,6 +28,9 @@ jobs:
       - name: Installera beroenden
         working-directory: site
         run: npm ci
+      - name: Installera Playwright
+        working-directory: site
+        run: npm i --no-save playwright && npx playwright install --with-deps chromium
       - name: Kontrollera typer
         working-directory: site
         run: npm run check
