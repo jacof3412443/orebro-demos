@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "prebuild": "node ../tools/gbg2-prep.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
