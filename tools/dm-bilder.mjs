@@ -66,11 +66,56 @@ const goteborg = [
   [40, 'tinna', 'Tinna']
 ];
 
+const goteborg2 = [
+  [1, 'bageri-glutenco', 'Bageri Gluten&Co', '@glutenochco'],
+  [2, 'bullen-brodet', 'Bullen & Brödet', '@bullenobrodet'],
+  [3, 'boulangerie-ducoin', 'Boulangerie Ducoin', '@koopmansgatansbageri'],
+  [4, 'skorpan-surdegen', 'Skorpan & Surdegen', '@skorpanosurdegen'],
+  [5, 'borgskogs', 'Borgskogs', '@borgskogs'],
+  [6, 'cafe-biscotti', 'Café Biscotti', '@cafe._biscotti'],
+  [7, 'deli-and-coffee', 'Deli and Coffee', '@deliandcoffee'],
+  [8, 'gaetanos-gelato', 'Gaetanos Gelato Italiano', '@gaetanos_gelato_italiano'],
+  [9, 'gelaterian-goteborg', 'Gelaterian Göteborg', '@gelateriangoteborg'],
+  [10, 'gerd', 'Gerd', '@gerd_gbg'],
+  [11, 'rada-gelato', 'Råda Gelato', '@radagelato'],
+  [12, 'cafe-hebbe-lelle', 'Café Hebbe Lelle', '@cafehebbelelle'],
+  [13, 'cafe-med-mera', 'Café med mera', '@cafemedmera'],
+  [14, 'cafe-havanna', 'Café Havanna', '@cafe.havanna.gbg'],
+  [15, 'frid-och-frojd', 'Frid & Fröjd', '@fridochfrojdcafe'],
+  [16, 'sol-bageri', 'Sol Bageri och Kaffe', '@sol_bageri'],
+  [17, 'torps-cafe', 'Torps Café', '@torpscafe'],
+  [18, 'noller', 'Nöller', '@nollerespressobar'],
+  [19, '3-sma-rum', '3 små rum', '@3smarum'],
+  [20, 'blue-brunch', 'Blue Brunch & Bar', '@blue_gbg'],
+  [21, 'chicki-chicki', 'Chicki Chicki', '@chickichicki.gbg'],
+  [22, 'crippas-cafe', 'Crippas Café', '@crippascafe'],
+  [23, 'le-20eme', 'Le 20ème', '@le20eme.gbg'],
+  [24, 'akaikoi-sushi', 'Akaikoi Sushi', '@akaikoi_sushi'],
+  [25, 'buono-pizza', 'Buono Pizza', '@buonopizzagbg'],
+  [26, 'gaetanos-pizza', 'Gaetanos Pizza Italiana', '@gaetanos_sveagatan_goeteborg'],
+  [27, 'fadeyard', 'Fadeyard', '@fade_yard'],
+  [28, 'pinchers-barbershop', "Pincher's Barbershop", '@pinchersbarbershop'],
+  [29, 'reko-barbershop', 'Reko Barbershop', '@reko_barbershop'],
+  [30, 'sanaas-hairteam', 'Sanaas Hairteam', '@sanaashairteam'],
+  [31, 'vip-hair-design', 'VIP Hair Design', '@viphairdesign'],
+  [32, 'vasa-har-stil', 'Vasa Hår & Stil', '@vasa.har.och.stil'],
+  [33, 'avi-lena-design', 'Avi & Lena Design', '@aviochlena'],
+  [34, 'linnegatans-blomsterhandel', 'Linnégatans Blomsterhandel', '@linnegatansblomsterhandel'],
+  [35, 'majornas-saker', 'Majornas Saker Från Förr', '@majornassaker'],
+  [36, 'mariaplans-bokhandel', 'Mariaplans Bokhandel', '@mariaplansbokhandel'],
+  [37, 'nordic-dressup', 'Nordic Dressup', '@nordicdressup'],
+  [38, 'papeterie', 'Papeterie', '@papeterie_nordstan'],
+  [39, 'aveny-blommor', 'Aveny Blommor Eriksberg', '@avenyblommoreriksberg'],
+  [40, 'gudagott', 'Gudagott', '@gudagott']
+];
+
 const pad = (n) => String(n).padStart(2, '0');
 const outDir = path.resolve('dist/dm-bilder');
 const gbgDir = path.join(outDir, 'gbg');
+const gbg2Dir = path.join(outDir, 'gbg-utan-hemsida');
 fs.mkdirSync(outDir, { recursive: true });
 fs.mkdirSync(gbgDir, { recursive: true });
+fs.mkdirSync(gbg2Dir, { recursive: true });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
@@ -92,12 +137,15 @@ for (const [n, slug] of orebro) {
 for (const [n, slug] of goteborg) {
   await shoot(slug, path.join(gbgDir, `${pad(n)}-${slug}.jpg`));
 }
+for (const [n, slug] of goteborg2) {
+  await shoot(slug, path.join(gbg2Dir, `${pad(n)}-${slug}.jpg`));
+}
 await browser.close();
 
 function section(id, title, intro, items, prefix, cssClass) {
   const rows = items
     .map(([n, slug, name, extra]) => {
-      const label = `${prefix}${cssClass === 'gbg' ? pad(n) : n}-${slug}.jpg`;
+      const label = `${prefix}${cssClass === 'orebro' ? n : pad(n)}-${slug}.jpg`;
       return `<li><div class="t"><b>${n}. ${name}</b>${extra ? `<span>${extra}</span>` : ''}</div><a href="${label}" download="${label}"><img src="${label}" alt="${name}" loading="lazy"></a><a class="dl" href="${label}" download="${label}">Ladda ner ${label}</a></li>`;
     })
     .join('\n');
@@ -112,6 +160,14 @@ const orebroHtml = section(
   '',
   'orebro'
 );
+const gbg2Html = section(
+  'goteborg-utan-hemsida',
+  'Göteborg utan hemsida, 1–40',
+  'Skärmbilder 1080×1350 av demosidorna för bolag som bara finns på Instagram. Tryck på en bild eller länken för att ladda ner och bifoga i DM.',
+  goteborg2,
+  'gbg-utan-hemsida/',
+  'gbg2'
+);
 const gbgHtml = section(
   'goteborg',
   'Göteborg, 1–40',
@@ -121,6 +177,6 @@ const gbgHtml = section(
   'gbg'
 );
 
-const html = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Com4t DM-bilder</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f1e8;color:#1b1b1b}header{padding:20px;background:#1b1b1b;color:#fff}header p{margin:6px 0 0;font-size:14px;opacity:.8}header a{color:#ffd489;font-weight:600}section{padding:0 0 8px}h2{margin:24px 16px 4px;font-size:22px}.intro{margin:0 16px 4px;font-size:14px;color:#555}ul{list-style:none;padding:16px;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}li{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px}.t{display:flex;flex-direction:column;margin-bottom:8px}.t span{font-size:13px;color:#666}img{width:100%;height:auto;display:block;border-radius:6px}.dl{display:block;margin-top:8px;font-size:14px}</style></head><body><header><h1>Com4t, DM-bilder</h1><p>Skärmbilder per bolag. <a href="#orebro">Örebro (10–25)</a> · <a href="#goteborg">Göteborg (1–40)</a></p></header>${orebroHtml}${gbgHtml}</body></html>`;
+const html = `<!doctype html><html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Com4t DM-bilder</title><style>body{font-family:system-ui,sans-serif;margin:0;background:#f5f1e8;color:#1b1b1b}header{padding:20px;background:#1b1b1b;color:#fff}header p{margin:6px 0 0;font-size:14px;opacity:.8}header a{color:#ffd489;font-weight:600}section{padding:0 0 8px}h2{margin:24px 16px 4px;font-size:22px}.intro{margin:0 16px 4px;font-size:14px;color:#555}ul{list-style:none;padding:16px;margin:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}li{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px}.t{display:flex;flex-direction:column;margin-bottom:8px}.t span{font-size:13px;color:#666}img{width:100%;height:auto;display:block;border-radius:6px}.dl{display:block;margin-top:8px;font-size:14px}</style></head><body><header><h1>Com4t, DM-bilder</h1><p>Skärmbilder per bolag. <a href="#orebro">Örebro (10–25)</a> · <a href="#goteborg">Göteborg (1–40)</a> · <a href="#goteborg-utan-hemsida">Göteborg utan hemsida (1–40)</a></p></header>${orebroHtml}${gbgHtml}${gbg2Html}</body></html>`;
 fs.writeFileSync(path.join(outDir, 'index.html'), html);
 console.log('Klar:', outDir);
